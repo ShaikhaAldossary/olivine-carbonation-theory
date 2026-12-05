@@ -1,27 +1,27 @@
 {
   "category": "synthetic-source-specialization-consistency-not-PDE-verification",
   "original_source_current_status": {
-    "/home/jfoster/projects/research/reactive_transport/multicomponent_reactive_flow/main.tex": "matching",
-    "/home/jfoster/projects/research/reactive_transport/multicomponent_reactive_flow/defs.tex": "matching",
-    "/home/jfoster/projects/research/reactive_transport/multicomponent_reactive_flow/sections/material_mass.tex": "matching",
-    "/home/jfoster/projects/research/reactive_transport/multicomponent_reactive_flow/sections/virtual_power_derivation.tex": "matching",
-    "/home/jfoster/projects/research/reactive_transport/multicomponent_reactive_flow/sections/multicomponent_solids.tex": "matching",
-    "/home/jfoster/projects/research/reactive_transport/multicomponent_reactive_flow/sections/pulled_back_solid_skeleton.tex": "matching",
-    "/home/jfoster/projects/research/reactive_transport/multicomponent_reactive_flow/sections/technical_setting.tex": "matching",
-    "/home/jfoster/projects/research/reactive_transport/multicomponent_reactive_flow/sections/appendix_component_potential_derivation.tex": "matching",
-    "/home/jfoster/projects/research/reactive_transport/multicomponent_reactive_flow/sections/conservation_of_charge.tex": "matching",
-    "/home/jfoster/Documents/LaTeX/ReactingMixture/main.tex": "matching",
-    "/home/jfoster/Documents/LaTeX/ReactingMixture/defs.tex": "matching",
-    "/home/jfoster/Documents/LaTeX/FourPhaseReactingMixture/main.tex": "matching",
-    "/home/jfoster/Documents/LaTeX/FourPhaseReactingMixture/defs.tex": "matching",
-    "/home/jfoster/Documents/LaTeX/FourPhaseReactingMixture/variational_principle_appendix.tex": "matching",
-    "/home/jfoster/Documents/LaTeX/FourPhaseReactingMixture/coleman_noll_appendix.tex": "matching",
-    "/home/jfoster/projects/research/reactive_transport/finite-strain-biot-poromechanics/paper/main.tex": "matching",
-    "/home/jfoster/projects/research/reactive_transport/finite-strain-biot-poromechanics/paper/defs.tex": "matching",
-    "/home/jfoster/projects/research/reactive_transport/finite-strain-biot-poromechanics/paper/sections/finite_deformation_biot.tex": "matching"
+    "/home/jfoster/projects/research/reactive_transport/multicomponent_reactive_flow/main.tex": "not-available-in-this-environment",
+    "/home/jfoster/projects/research/reactive_transport/multicomponent_reactive_flow/defs.tex": "not-available-in-this-environment",
+    "/home/jfoster/projects/research/reactive_transport/multicomponent_reactive_flow/sections/material_mass.tex": "not-available-in-this-environment",
+    "/home/jfoster/projects/research/reactive_transport/multicomponent_reactive_flow/sections/virtual_power_derivation.tex": "not-available-in-this-environment",
+    "/home/jfoster/projects/research/reactive_transport/multicomponent_reactive_flow/sections/multicomponent_solids.tex": "not-available-in-this-environment",
+    "/home/jfoster/projects/research/reactive_transport/multicomponent_reactive_flow/sections/pulled_back_solid_skeleton.tex": "not-available-in-this-environment",
+    "/home/jfoster/projects/research/reactive_transport/multicomponent_reactive_flow/sections/technical_setting.tex": "not-available-in-this-environment",
+    "/home/jfoster/projects/research/reactive_transport/multicomponent_reactive_flow/sections/appendix_component_potential_derivation.tex": "not-available-in-this-environment",
+    "/home/jfoster/projects/research/reactive_transport/multicomponent_reactive_flow/sections/conservation_of_charge.tex": "not-available-in-this-environment",
+    "/home/jfoster/Documents/LaTeX/ReactingMixture/main.tex": "not-available-in-this-environment",
+    "/home/jfoster/Documents/LaTeX/ReactingMixture/defs.tex": "not-available-in-this-environment",
+    "/home/jfoster/Documents/LaTeX/FourPhaseReactingMixture/main.tex": "not-available-in-this-environment",
+    "/home/jfoster/Documents/LaTeX/FourPhaseReactingMixture/defs.tex": "not-available-in-this-environment",
+    "/home/jfoster/Documents/LaTeX/FourPhaseReactingMixture/variational_principle_appendix.tex": "not-available-in-this-environment",
+    "/home/jfoster/Documents/LaTeX/FourPhaseReactingMixture/coleman_noll_appendix.tex": "not-available-in-this-environment",
+    "/home/jfoster/projects/research/reactive_transport/finite-strain-biot-poromechanics/paper/main.tex": "not-available-in-this-environment",
+    "/home/jfoster/projects/research/reactive_transport/finite-strain-biot-poromechanics/paper/defs.tex": "not-available-in-this-environment",
+    "/home/jfoster/projects/research/reactive_transport/finite-strain-biot-poromechanics/paper/sections/finite_deformation_biot.tex": "not-available-in-this-environment"
   },
   "command": "python3 verification/check_theory.py",
-  "python": "3.10.12",
+  "python": "3.14.0",
   "historical_rejected_checks_credited": 0,
   "checks": [
     {
@@ -207,7 +207,7 @@
     {
       "name": "piola_flux_surface_invariance",
       "category": "algebraic-consistency",
-      "error": 1.3877787807814457e-17,
+      "error": 6.938893903907228e-18,
       "tolerance": 1e-13,
       "passed": true,
       "details": null
@@ -279,7 +279,7 @@
     {
       "name": "solid_single_prime_energy_gradient",
       "category": "algebraic-consistency",
-      "error": 1.308162878871859e-09,
+      "error": 6.601842640380409e-10,
       "tolerance": 2e-08,
       "passed": true,
       "details": {
@@ -311,7 +311,7 @@
     {
       "name": "scalar_distention_coleman_noll_trace",
       "category": "algebraic-consistency",
-      "error": 6.38251721467456e-10,
+      "error": 7.566123696975913e-10,
       "tolerance": 2e-07,
       "passed": true,
       "details": null
@@ -319,7 +319,7 @@
     {
       "name": "true_deformation_trace_matches_distention",
       "category": "algebraic-consistency",
-      "error": 2.6733938297034043e-11,
+      "error": 2.6736319881779985e-11,
       "tolerance": 2e-08,
       "passed": true,
       "details": null
@@ -327,7 +327,7 @@
     {
       "name": "intrinsic_mineral_mean_stress",
       "category": "algebraic-consistency",
-      "error": 2.50262156369728e-15,
+      "error": 6.673657503192718e-15,
       "tolerance": 1e-12,
       "passed": true,
       "details": null
@@ -335,7 +335,7 @@
     {
       "name": "solid_constituent_mass_potential",
       "category": "algebraic-consistency",
-      "error": 1.5799969384840004e-11,
+      "error": 1.579744588615431e-11,
       "tolerance": 2e-07,
       "passed": true,
       "details": null
@@ -359,7 +359,7 @@
     {
       "name": "one_solid_matched_log_energy_exact",
       "category": "algebraic-consistency",
-      "error": 1.1381290816997894e-16,
+      "error": 0.0,
       "tolerance": 1e-14,
       "passed": true,
       "details": null
@@ -367,7 +367,7 @@
     {
       "name": "drained_matched_log_energy",
       "category": "algebraic-consistency",
-      "error": 2.27777189821422e-16,
+      "error": 1.138885949107116e-16,
       "tolerance": 1e-13,
       "passed": true,
       "details": null
@@ -375,7 +375,7 @@
     {
       "name": "three_solid_total_stress_pressure_tangent",
       "category": "algebraic-consistency",
-      "error": 9.914291609902648e-14,
+      "error": 9.903189379656396e-14,
       "tolerance": 2e-08,
       "passed": true,
       "details": null
@@ -483,7 +483,7 @@
     {
       "name": "source_fluid_transfer_offset",
       "category": "algebraic-consistency",
-      "error": 2.168404344971009e-19,
+      "error": 1.6263032587282567e-19,
       "tolerance": 1e-15,
       "passed": true,
       "details": null
@@ -515,7 +515,7 @@
     {
       "name": "reaction_entropy_production",
       "category": "algebraic-consistency",
-      "error": 1.0339757656912846e-25,
+      "error": 2.0679515313825692e-25,
       "tolerance": 1e-15,
       "passed": true,
       "details": null
@@ -571,7 +571,7 @@
     {
       "name": "overall_insertion_force_cancellation",
       "category": "algebraic-consistency",
-      "error": 1.1102230246251565e-16,
+      "error": 5.551115123125783e-17,
       "tolerance": 1e-15,
       "passed": true,
       "details": null
