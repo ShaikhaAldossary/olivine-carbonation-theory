@@ -100,21 +100,22 @@ def baseline(name, contact):
     return run(name,contact,.252,.004900,0,{'matrix':1})
 
 
-c0,c1=.048,.065
-d0=baseline('fit0',c0)
-for i in range(1,12):
-    d1=baseline('fit'+str(i),c1)
-    if abs(d1-PRE)<.002:
-        break
-    c0,c1,d0=c1,c1-(d1-PRE)*(c1-c0)/(d1-d0),d1
-else:
-    raise RuntimeError('Step II fit did not converge')
-mag=.1427
-sil=mag*60.083/(2*84.313)
-results={'pre':d1,'contact':c1}
-for name,weights in [('geometry',{'matrix':1}),('magnesite',{'matrix':1-mag,'magnesite':mag}),
-                     ('retained_silica',{'matrix':1-mag-sil,'magnesite':mag,'silica':sil})]:
-    results[name]=run(name,c1,.173,.004892,1e7,weights)
-results['observed']=1.3040798718106745*60
-Path('comparison.json').write_text(json.dumps(results,indent=2))
-print(json.dumps(results,indent=2),flush=True)
+if __name__ == '__main__':
+    c0,c1=.048,.065
+    d0=baseline('fit0',c0)
+    for i in range(1,12):
+        d1=baseline('fit'+str(i),c1)
+        if abs(d1-PRE)<.002:
+            break
+        c0,c1,d0=c1,c1-(d1-PRE)*(c1-c0)/(d1-d0),d1
+    else:
+        raise RuntimeError('Step II fit did not converge')
+    mag=.1427
+    sil=mag*60.083/(2*84.313)
+    results={'pre':d1,'contact':c1}
+    for name,weights in [('geometry',{'matrix':1}),('magnesite',{'matrix':1-mag,'magnesite':mag}),
+                         ('retained_silica',{'matrix':1-mag-sil,'magnesite':mag,'silica':sil})]:
+        results[name]=run(name,c1,.173,.004892,1e7,weights)
+    results['observed']=1.3040798718106745*60
+    Path('comparison.json').write_text(json.dumps(results,indent=2))
+    print(json.dumps(results,indent=2),flush=True)
