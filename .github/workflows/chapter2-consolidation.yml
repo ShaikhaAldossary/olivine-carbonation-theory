@@ -20,7 +20,10 @@ jobs:
           image=ghcr.io/johntfoster/olivine-carbonation-theory@sha256:6350bd312e30c9d591026a9f9b7fc5eecbf9fb0754e63d0ee6eea735f566c48f
           git rev-parse HEAD > evidence/application-revision.txt
           echo "$image" > evidence/runtime.txt
-          docker run --rm --user "$(id -u):$(id -g)" --entrypoint bash -v "$PWD:/work" -w /work "$image" -ec '
+          docker pull "$image"
+          build_uid=$(docker run --rm --entrypoint id "$image" -u vscode)
+          sudo chown -R "$build_uid" moose_app evidence
+          docker run --rm --user vscode --entrypoint bash -v "$PWD:/work" -w /work "$image" -ec '
             export MOOSE_DIR=/opt/moose
             with-moose make -C moose_app -j2 MOOSE_DIR=/opt/moose
             with-moose python3 scripts/check_consolidation.py --output evidence/reference
