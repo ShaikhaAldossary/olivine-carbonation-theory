@@ -1,7 +1,7 @@
-name: Chapter 2 OL-11 held-out comparison
+name: Chapter 2 OL-11 phase comparison
 on:
   push:
-    branches: [shaikha/chapter2-ol11-holdout]
+    branches: [shaikha/chapter2-ol11-minerals]
 permissions:
   contents: read
 jobs:
@@ -32,10 +32,10 @@ jobs:
             app=/work/moose_app/olivine_carbonation-opt
             input=/work/moose_app/test/tests/consolidation/reacted_stiffness.i
             with-moose "$app" -i "$input" --check-input
-            with-moose python3 /work/scripts/run_ol11.py "$app" "$input"
+            with-moose python3 /work/scripts/run_ol11_minerals.py "$app" "$input"
           ' 2>&1 | tee evidence/solver.log | tail -90
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: chapter2-ol11-holdout
+          name: chapter2-ol11-minerals
           path: evidence/
