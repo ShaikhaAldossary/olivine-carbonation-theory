@@ -72,7 +72,7 @@
   []
 []
 [Executioner]
-  start_time := -0.025
-  dt := 0.025
+  start_time := -0.03125
+  dt := 0.03125
   end_time := 32
 []
