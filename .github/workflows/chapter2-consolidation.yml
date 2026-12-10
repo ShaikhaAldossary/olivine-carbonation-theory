@@ -22,7 +22,9 @@ jobs:
           echo "$image" > evidence/runtime.txt
           docker pull "$image"
           build_uid=$(docker run --rm --entrypoint id "$image" -u vscode)
+          touch evidence/solver.log
           sudo chown -R "$build_uid" moose_app evidence
+          sudo chown "$(id -u)" evidence/solver.log
           docker run --rm --user vscode --entrypoint bash -v "$PWD:/work" -w /work "$image" -ec '
             export MOOSE_DIR=/opt/moose
             with-moose make -C moose_app -j2 MOOSE_DIR=/opt/moose
@@ -38,7 +40,7 @@ jobs:
               with-moose "$app" -i "$input" Mesh/nx="$nx" Executioner/dt="$dt" Executioner/start_time="-$dt" Outputs/file_base="/work/evidence/$case"
               with-moose python3 scripts/compare_consolidation.py "evidence/$case.csv" > "evidence/$case-checks.json"
             done
-          ' 2>&1 | tee evidence/solver.log
+          ' 2>&1 | tee evidence/solver.log | tail -90
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
