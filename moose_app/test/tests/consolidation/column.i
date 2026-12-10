@@ -8,11 +8,14 @@
 []
 [Variables]
   [u]
+    scaling = 0.0001
     order = SECOND
   []
   [p]
+    scaling = 1e5
   []
   [phi]
+    scaling = 1e4
     initial_condition = 0.75
   []
 []
@@ -190,6 +193,12 @@
     mat_prop = water_mass
   []
 []
+[Preconditioning]
+  [fully_coupled]
+    type = SMP
+    full = true
+  []
+[]
 [Executioner]
   type = Transient
   solve_type = NEWTON
@@ -197,11 +206,11 @@
   start_time = -0.05420833333333334
   dt = 0.05420833333333334
   end_time = 65.05
-  automatic_scaling = true
+  automatic_scaling = false
   nl_rel_tol = 1e-10
-  nl_abs_tol = 1e-12
-  petsc_options_iname = '-pc_type'
-  petsc_options_value = 'lu'
+  nl_abs_tol = 1e-8
+  petsc_options_iname = '-ksp_type -pc_type'
+  petsc_options_value = 'preonly lu'
 []
 [Outputs]
   csv = true
