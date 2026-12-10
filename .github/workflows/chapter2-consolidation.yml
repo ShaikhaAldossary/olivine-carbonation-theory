@@ -29,8 +29,9 @@ jobs:
             export MOOSE_DIR=/opt/moose
             with-moose make -C moose_app -j2 MOOSE_DIR=/opt/moose
             with-moose python3 scripts/check_consolidation.py --output evidence/reference
-            app=moose_app/olivine_carbonation-opt
-            input=moose_app/test/tests/consolidation/reaction_drainage.i
+            cd /work/evidence
+            app=/work/moose_app/olivine_carbonation-opt
+            input=/work/moose_app/test/tests/consolidation/reaction_drainage.i
             with-moose "$app" -i "$input" --check-input
             for case in sealed drained fine_space fine_time half control; do
               enabled=true; nx=40; dt=0.025; amplitude=1; mode=
@@ -42,7 +43,7 @@ jobs:
                 control) amplitude=0 ;;
               esac
               with-moose "$app" -i "$input" Mesh/nx="$nx" Executioner/start_time="-$dt" Executioner/dt="$dt" BCs/drain_top/enable="$enabled" Functions/extent/symbol_values="$amplitude" Outputs/file_base="/work/evidence/$case"
-              with-moose python3 scripts/check_reaction_drainage.py "evidence/$case.csv" $mode --amplitude "$amplitude" > "evidence/$case-checks.json"
+              with-moose python3 /work/scripts/check_reaction_drainage.py "$case.csv" $mode --amplitude "$amplitude" > "$case-checks.json"
             done
           ' 2>&1 | tee evidence/solver.log | tail -90
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
