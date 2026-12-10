@@ -1,0 +1,37 @@
+name: Chapter 2 consolidation
+on:
+  push:
+    branches: [shaikha/chapter2-lab-benchmark]
+permissions:
+  contents: read
+jobs:
+  consolidation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build the application and check the confined column
+        shell: bash
+        run: |
+          set -eu -o pipefail
+          mkdir evidence
+          image=ghcr.io/johntfoster/olivine-carbonation-theory@sha256:6350bd312e30c9d591026a9f9b7fc5eecbf9fb0754e63d0ee6eea735f566c48f
+          git rev-parse HEAD > evidence/application-revision.txt
+          echo "$image" > evidence/runtime.txt
+          docker run --rm --user "$(id -u):$(id -g)" --entrypoint bash -v "$PWD:/work" -w /work "$image" -ec '
+            export MOOSE_DIR=/opt/moose
+            with-moose make -C moose_app -j2 MOOSE_DIR=/opt/moose
+            with-moose python3 scripts/check_consolidation.py --output evidence/reference
+            app=moose_app/olivine_carbonation-opt
+            input=moose_app/test/tests/consolidation/column.i
+            with-moose "$app" -i "$input" --check-input
+            with-moose "$app" -i "$input" Outputs/file_base=/work/evidence/column
+            with-moose python3 scripts/compare_consolidation.py evidence/column.csv > evidence/comparison.json
+          ' 2>&1 | tee evidence/solver.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: chapter2-consolidation
+          path: evidence/
