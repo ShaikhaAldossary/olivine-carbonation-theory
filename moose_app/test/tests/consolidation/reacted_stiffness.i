@@ -17,13 +17,17 @@
   []
 []
 [Materials]
-  [load]
-    type := ADGenericFunctionVectorMaterial
-    prop_values := 'traction_probe 0 0'
+  [probe_load]
+    type = ADGenericFunctionVectorMaterial
+    prop_names = probe_traction
+    prop_values = 'traction_probe 0 0'
   []
 []
 [BCs]
   inactive = drain_top
+  [load_top]
+    traction := probe_traction
+  []
   [uniform_pressure]
     type = FunctionDirichletBC
     variable = p
@@ -38,8 +42,5 @@
   []
 []
 [Executioner]
-  start_time := -0.25
-  dt := 0.25
-  end_time := 16
   nl_abs_tol := 1e-10
 []

@@ -38,7 +38,7 @@ jobs:
                 pulse) amplitude=1 ;;
                 sensitivity) amplitude=33000 ;;
               esac
-              with-moose "$app" -i "$input" Functions/extent/symbol_values="$amplitude" Outputs/file_base="/work/evidence/$case"
+              with-moose "$app" -i "$input" Executioner/start_time=-0.25 Executioner/dt=0.25 Executioner/end_time=16 Functions/extent/symbol_values="$amplitude" Outputs/file_base="/work/evidence/$case"
             done
             with-moose python3 /work/scripts/check_reacted_stiffness.py /work/evidence
           ' 2>&1 | tee evidence/solver.log | tail -90
