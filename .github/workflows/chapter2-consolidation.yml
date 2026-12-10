@@ -1,7 +1,7 @@
-name: Chapter 2 consolidation
+name: Chapter 2 reaction and drainage
 on:
   push:
-    branches: [shaikha/chapter2-lab-benchmark]
+    branches: [shaikha/chapter2-reaction-drainage]
 permissions:
   contents: read
 jobs:
@@ -30,19 +30,23 @@ jobs:
             with-moose make -C moose_app -j2 MOOSE_DIR=/opt/moose
             with-moose python3 scripts/check_consolidation.py --output evidence/reference
             app=moose_app/olivine_carbonation-opt
-            input=moose_app/test/tests/consolidation/column.i
+            input=moose_app/test/tests/consolidation/reaction_drainage.i
             with-moose "$app" -i "$input" --check-input
-            for case in baseline fine_space fine_time; do
-              nx=40
-              dt=0.05420833333333334
-              if [ "$case" = fine_space ]; then nx=80; fi
-              if [ "$case" = fine_time ]; then dt=0.02710416666666667; fi
-              with-moose "$app" -i "$input" Mesh/nx="$nx" Executioner/dt="$dt" Executioner/start_time="-$dt" Outputs/file_base="/work/evidence/$case"
-              with-moose python3 scripts/compare_consolidation.py "evidence/$case.csv" > "evidence/$case-checks.json"
+            for case in sealed drained fine_space fine_time half control; do
+              enabled=true; nx=40; dt=0.025; amplitude=1; mode=
+              case "$case" in
+                sealed) enabled=false; mode=--sealed ;;
+                fine_space) nx=80 ;;
+                fine_time) dt=0.0125 ;;
+                half) amplitude=0.5 ;;
+                control) amplitude=0 ;;
+              esac
+              with-moose "$app" -i "$input" Mesh/nx="$nx" Executioner/start_time="-$dt" Executioner/dt="$dt" BCs/drain_top/enable="$enabled" Functions/extent/symbol_values="$amplitude" Outputs/file_base="/work/evidence/$case"
+              with-moose python3 scripts/check_reaction_drainage.py "evidence/$case.csv" $mode --amplitude "$amplitude" > "evidence/$case-checks.json"
             done
           ' 2>&1 | tee evidence/solver.log | tail -90
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: chapter2-consolidation
+          name: chapter2-reaction-drainage
           path: evidence/
