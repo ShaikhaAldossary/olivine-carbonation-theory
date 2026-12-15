@@ -43,7 +43,7 @@ def state(sample,post):
     matrix_density=(1-mag)/(1/density-mag/3000)
     return h,por,1e7,matrix_density,mag
 
-def span(contact,st,frame):
+def span(contact,st,frame,low_mpa=80,high_mpa=140):
     h,por,p,density,mag=st
     volumes=[(1-mag)/density,mag/3000]
     fractions=[(1-por)*v/sum(volumes) for v in volumes]
@@ -59,7 +59,7 @@ def span(contact,st,frame):
                 value+=f/j*contact*(g*j**(-2/3)*(j*j-1)*2/3+k*(math.log(j)-x)/(1-contact))
             return value
         return root(residual,.75,1.06)
-    return frame*60+h*1e6*(stretch(80e6)-stretch(140e6))
+    return frame*(high_mpa-low_mpa)+h*1e6*(stretch(low_mpa*1e6)-stretch(high_mpa*1e6))
 
 def fit(target,st,frame):
     return root(lambda c:span(c,st,frame)-target,.012,.85)
@@ -97,3 +97,4 @@ def main():
     Path('transfer.json').write_text(json.dumps(data,indent=2))
     print(json.dumps(data,indent=2))
 if __name__=='__main__':main()
+
