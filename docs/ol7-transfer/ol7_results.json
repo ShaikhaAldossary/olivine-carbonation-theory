@@ -1,0 +1,24 @@
+{
+  "beta": 3.7473873105540405,
+  "pre_80_140_um": 79.81415395877345,
+  "pre_contact": 0.09497008574336067,
+  "post_contact": 0.13621738394217198,
+  "predicted_post_80_140_um": 73.74418838010197,
+  "observed_post_165_190_um": 29.192524128222605,
+  "predicted_post_165_190_um": 30.693754493079037,
+  "signed_difference_um": 1.5012303648564327,
+  "external_relative_error_pct": 5.142516482173875,
+  "frame_um": 26,
+  "inferred_specimen_obs_um": 3.1925241282226047,
+  "predicted_specimen_um": 4.693754493079037,
+  "observed_two_pixel_range_um": [
+    25.913835603632442,
+    32.47121265281277
+  ],
+  "pre_pick_propagated_prediction_range_um": [
+    29.810563139266467,
+    31.576690849658405
+  ],
+  "moose_post_165_190_um": 30.693754493058997,
+  "moose_post_80_140_um": 73.74418838513401
+}
