@@ -19,25 +19,28 @@ HIGH=[float(r["upper_m"]) for r in TABLE]
 def vector(values):
     return " ".join(str(v) for v in values)
 
-def cycle(wet, pore_capacity=False):
-    prefix = "wet_pore_capacity" if pore_capacity else "wet" if wet else "dry"
+def cycle(wet, pore_capacity=False, *, closure_multiplier=1.0, output_prefix=None, peak_total_mpa=250):
+    prefix = output_prefix or ("wet_pore_capacity" if pore_capacity else "wet" if wet else "dry")
     s=SAMPLES["OL10R"]
     height,por,fluid,density,_=state(s,wet)
     # One sensitivity motivated by the measured pore volume: keep the maximum
     # mobilizable fraction of pore-column height fixed from the dry fit.
     scale = height*por/(s.initial_h*s.initial_por) if pore_capacity else 1.0
+    if closure_multiplier <= 0:
+        raise ValueError("Closure multiplier must be positive")
+    scale *= closure_multiplier
     lower = [v*scale for v in LOW]
     upper = [v*scale for v in HIGH]
     PHASES["matrix"]=(density,128.2e9,80.5e9)
     run(prefix+"_ref",PAR[0],por,height,fluid,{"matrix":1.0})
     deck=Path(prefix+"_ref.i").read_text()
     floor=13.7 if wet else 3.4
-    prep=[0,25 if wet else 3.4,250,250,floor]
+    prep=[0,25 if wet else 3.4,peak_total_mpa,peak_total_mpa,floor]
     if not wet:prep.extend([250,floor])
     # Score on the stress range supported by the digitization. Add a full reversal.
     grid=list(range(15,236,1))
     stage=[q+fluid/1e6 for q in grid]
-    loads=prep+stage+[250]+stage[::-1]+[floor]
+    loads=prep+stage+[peak_total_mpa]+stage[::-1]+[floor]
     times=list(range(len(loads)))
     pp=[0]+[fluid/1e6]*(len(loads)-1)
     functions=[block("load_func",type="PiecewiseLinear",x=vector(times),y=vector(-q*1e6 for q in loads)),

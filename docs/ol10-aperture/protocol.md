@@ -1,0 +1,11 @@
+# Hydraulic evidence for OL-10 contact opening
+
+The wet displacement observations and earlier transfer errors are already known. Freeze this retrospective test specification before computing new scores. Keep the dry coefficients, closure table, stiffness, observed stress bands, frame compliance and digitization fixed. No optimization or selection by wet mechanical error is permitted.
+
+**Primary test.** Figure 6e–f shows local microcracks and increased pore space around reacted grains. For a geometrically similar family of slit-like conducting openings at fixed spacing, orientation and connectivity, the ideal bulk hydraulic conductance scales as the cube of aperture. Table 2 gives end-of-water and end-of-reactive-flow permeabilities of 3.0 and 8.2 × 10⁻¹⁷ m². Scale the wet hysteretic contact displacement bounds by (8.2/3.0)^(1/3). The hypothesis is that their mobilizable mechanical closure scales with relative hydraulic aperture. The cubic law itself only describes flow. Neither a fitted amplitude nor a fitted exponent is allowed. Input permeability is a measured endpoint.
+
+**Cross-check.** Use the same rule with Table 8's tabulated Q/ΔP values as a separate estimate. Hold viscosity and geometry common, following the authors' Darcy calculation. These rates and pressure differences need not reproduce the Table 2 endpoint estimates exactly.
+
+**Counterfactual.** Raise only the wet preload and reversal peak from 250 to 260 MPa total. That restores a 250 MPa effective peak at 10 MPa pore pressure. This tests the simulated source of narrowing. Use the experimental 250 MPa total peak for both hydraulic predictions.
+
+**Evaluation.** Compare each wet prediction with Figure 3d at the exact common stress rows previously accepted. Report median wet loop widths, paired wet-minus-dry changes at 100–110 and 125–135 MPa, and each limb's 80–140 MPa displacement increment. Compare both bands with the frozen model and report any adverse limb result. Treat the measured permeability change as a limiting aperture scenario: connectivity changes, a changing number of flow paths, matrix flow, or apparatus hysteresis can break the hydraulic-to-mechanical mapping. The 15 MPa effective flow stage and subsequent high-load wet cycle probe different states.
