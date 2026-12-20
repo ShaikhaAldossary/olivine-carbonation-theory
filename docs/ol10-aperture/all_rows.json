@@ -1,0 +1,15 @@
+{
+  "rows": 32,
+  "errors": {
+    "frozen": {
+      "wet_width_mae_um": 14.46971620561774,
+      "wet_width_mape_pct": 24.209655945453925,
+      "paired_change_mae_um": 19.11787084297309
+    },
+    "aperture": {
+      "wet_width_mae_um": 3.824818148107854,
+      "wet_width_mape_pct": 6.204700539799102,
+      "paired_change_mae_um": 1.1096231832254158
+    }
+  }
+}

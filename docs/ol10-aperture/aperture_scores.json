@@ -1,0 +1,128 @@
+{
+  "hydraulic_ratio": 2.7333333333333334,
+  "conductance_ratio": 2.37051282051282,
+  "closure_factors": {
+    "frozen": 1.0,
+    "peak_only": 1.0,
+    "aperture": 1.3981835853750963,
+    "flow_check": 1.3333600422000165
+  },
+  "bands": {
+    "100-110": {
+      "n": 10,
+      "dry_observed_um": 44.4672131147541,
+      "dry_predicted_um": 51.3793132112274,
+      "wet_observed_um": 62.295081967213115,
+      "paired_observed_um": 18.032786885245905,
+      "cases": {
+        "frozen": {
+          "wet_width_um": 49.69234926905477,
+          "wet_error_pct": -20.23070248914892,
+          "paired_change_um": -1.6869639421726248,
+          "change_error_um": -19.71975082741853
+        },
+        "peak_only": {
+          "wet_width_um": 51.37931321122788,
+          "wet_error_pct": -17.522681424081554,
+          "paired_change_um": -9.947598300641403e-14,
+          "change_error_um": -18.032786885246004
+        },
+        "aperture": {
+          "wet_width_um": 69.47902706671238,
+          "wet_error_pct": 11.532122396564603,
+          "paired_change_um": 18.09971385548498,
+          "change_error_um": 0.06692697023907357
+        },
+        "flow_check": {
+          "wet_width_um": 66.25779291840048,
+          "wet_error_pct": 6.3611938953271,
+          "paired_change_um": 14.878479707173085,
+          "change_error_um": -3.15430717807282
+        }
+      }
+    },
+    "125-135": {
+      "n": 6,
+      "dry_observed_um": 44.26229508196722,
+      "dry_predicted_um": 45.30902116722254,
+      "wet_observed_um": 56.96721311475411,
+      "paired_observed_um": 13.114754098360685,
+      "cases": {
+        "frozen": {
+          "wet_width_um": 40.31233801237602,
+          "wet_error_pct": -29.235895863167293,
+          "paired_change_um": -4.996683154846522,
+          "change_error_um": -18.111437253207207
+        },
+        "peak_only": {
+          "wet_width_um": 45.30902116722005,
+          "wet_error_pct": -20.464739821570564,
+          "paired_change_um": 2.984279490192421e-13,
+          "change_error_um": -13.114754098360386
+        },
+        "aperture": {
+          "wet_width_um": 56.36404929698884,
+          "wet_error_pct": -1.0587911621203316,
+          "paired_change_um": 11.0550281297663,
+          "change_error_um": -2.0597259685943854
+        },
+        "flow_check": {
+          "wet_width_um": 53.750860713356474,
+          "wet_error_pct": -5.645971121877857,
+          "paired_change_um": 8.441839546133934,
+          "change_error_um": -4.67291455222675
+        }
+      }
+    }
+  },
+  "wet_branch_spans_um": {
+    "frozen": {
+      "load": {
+        "observed": 89.8662909836066,
+        "predicted": 85.18220827573136,
+        "error_pct": -5.212279995765845
+      },
+      "unload": {
+        "observed": 78.64491184658219,
+        "predicted": 64.44217657497056,
+        "error_pct": -18.059318699877036
+      }
+    },
+    "peak_only": {
+      "load": {
+        "observed": 89.8662909836066,
+        "predicted": 85.18220827573019,
+        "error_pct": -5.212279995767133
+      },
+      "unload": {
+        "observed": 78.64491184658219,
+        "predicted": 74.13775672538563,
+        "error_pct": -5.731019356966116
+      }
+    },
+    "aperture": {
+      "load": {
+        "observed": 89.8662909836066,
+        "predicted": 93.44071201006038,
+        "error_pct": 3.9774880962938797
+      },
+      "unload": {
+        "observed": 78.64491184658219,
+        "predicted": 64.4421765749698,
+        "error_pct": -18.05931869987799
+      }
+    },
+    "flow_check": {
+      "load": {
+        "observed": 89.8662909836066,
+        "predicted": 92.09624304387063,
+        "error_pct": 2.4814110339446582
+      },
+      "unload": {
+        "observed": 78.64491184658219,
+        "predicted": 64.44217657497242,
+        "error_pct": -18.059318699874673
+      }
+    }
+  }
+}
