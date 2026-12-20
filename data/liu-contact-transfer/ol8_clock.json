@@ -1,0 +1,14 @@
+{
+  "nominal": {
+    "tau_h": 15.553323268704672,
+    "bins": 24,
+    "offset_pct": 0.09081664187092857,
+    "amplitude_pct": 0.37523395573859,
+    "rmse_percentage_points": 0.02048279959868958
+  },
+  "visible_columns": 179,
+  "sensitivity_tau_h": [
+    13.918806181637617,
+    16.101831669327282
+  ]
+}
