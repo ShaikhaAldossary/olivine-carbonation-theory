@@ -27,7 +27,7 @@ def main():
     branches={}
     held={}
     pred_widths={}
-    for stage,tag in [('dry','pre'),('wet','post')]:
+    for stage,tag in [('dry','pre'),('wet','post'),('wet_pore_capacity','post')]:
         raw=read(Path(stage+'_prediction.csv'))
         curves={side:{float(r['stress_mpa']):float(r['external_um']) for r in raw if r['side']==side}
                 for side in ('load','unload')}
@@ -56,7 +56,8 @@ def main():
     for lower,upper in [(100,110),(125,135)]:
         idx=[i for i,p in enumerate(obs['rows']) if lower<=p<=upper]
         changes[str(lower)]=dict(observed_um=median(obs['post'][i]-obs['pre'][i] for i in idx),
-                    predicted_um=median(pred_widths['wet'][i]-pred_widths['dry'][i] for i in idx))
+                    predicted_um=median(pred_widths['wet'][i]-pred_widths['dry'][i] for i in idx),
+                    pore_capacity_prediction_um=median(pred_widths['wet_pore_capacity'][i]-pred_widths['dry'][i] for i in idx))
     results=dict(band_widths=bands,wet_minus_dry_width=changes,branch_spans=branches,
                  dry_external_errors=held)
     txt=json.dumps(results,indent=2)

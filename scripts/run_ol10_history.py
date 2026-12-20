@@ -19,10 +19,15 @@ HIGH=[float(r["upper_m"]) for r in TABLE]
 def vector(values):
     return " ".join(str(v) for v in values)
 
-def cycle(wet):
-    prefix="wet" if wet else "dry"
+def cycle(wet, pore_capacity=False):
+    prefix = "wet_pore_capacity" if pore_capacity else "wet" if wet else "dry"
     s=SAMPLES["OL10R"]
     height,por,fluid,density,_=state(s,wet)
+    # One sensitivity motivated by the measured pore volume: keep the maximum
+    # mobilizable fraction of pore-column height fixed from the dry fit.
+    scale = height*por/(s.initial_h*s.initial_por) if pore_capacity else 1.0
+    lower = [v*scale for v in LOW]
+    upper = [v*scale for v in HIGH]
     PHASES["matrix"]=(density,128.2e9,80.5e9)
     run(prefix+"_ref",PAR[0],por,height,fluid,{"matrix":1.0})
     deck=Path(prefix+"_ref.i").read_text()
@@ -38,8 +43,8 @@ def cycle(wet):
     functions=[block("load_func",type="PiecewiseLinear",x=vector(times),y=vector(-q*1e6 for q in loads)),
                block("p_func",type="PiecewiseLinear",x=vector(times),y=vector(q*1e6 for q in pp)),
                block("effective",type="PiecewiseLinear",x=vector(times),y=vector(q-p for q,p in zip(loads,pp))),
-               block("loading_bound",type="PiecewiseLinear",x=vector(GRID),y=vector(LOW)),
-               block("unloading_bound",type="PiecewiseLinear",x=vector(GRID),y=vector(HIGH))]
+               block("loading_bound",type="PiecewiseLinear",x=vector(GRID),y=vector(lower)),
+               block("unloading_bound",type="PiecewiseLinear",x=vector(GRID),y=vector(upper))]
     start=deck.index("[Functions]")
     end=deck.index("[Materials]",start)
     deck=deck[:start]+"[Functions]\n"+"\n".join(functions)+"\n[]\n"+deck[end:]
@@ -70,7 +75,7 @@ def cycle(wet):
     output=[]
     for t,(q,pore) in enumerate(zip(loads,pp)):
         eff=q-pore
-        closure=min(max(closure,interpolate(eff,LOW)),interpolate(eff,HIGH))
+        closure=min(max(closure,interpolate(eff,lower)),interpolate(eff,upper))
         r=rows[t]
         maxdiff=max(maxdiff,abs(closure+float(r["support_u"])))
         assert abs(float(r["force"])-1e6*q)<12
@@ -91,3 +96,4 @@ def cycle(wet):
 if __name__=="__main__":
     cycle(False)
     cycle(True)
+    cycle(True, pore_capacity=True)
