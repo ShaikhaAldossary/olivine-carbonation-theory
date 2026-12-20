@@ -1,0 +1,157 @@
+{
+  "hydraulic_bounds": {
+    "exponential": {
+      "g_required_at_observed_k": 0.31796918097835514,
+      "minimum_worst_relative_error_pct": 36.741321507447225,
+      "g_at_bound": 0.3377908422096021,
+      "k_at_assayed_mass": 1.3603777971823875e-22
+    },
+    "series": {
+      "g_required_at_observed_k": 0.10216247163839169,
+      "minimum_worst_relative_error_pct": 56.25175254257575,
+      "g_at_bound": 0.23360837921356753,
+      "k_at_assayed_mass": 3.8284261456170516e-21
+    },
+    "g_required_for_gain_without_export": 0.3505857532379002,
+    "equivalent_whole_disc_wt_pct_for_gain_without_export": 9.368940492728493
+  },
+  "solid_budget": {
+    "specimens": {
+      "OL-5": {
+        "magnesite_g": 0.45692119999999997,
+        "dry_gain_g": 0.17100000000000026,
+        "retained_CO2_as_MgCO3_g": 0.23850535518840507,
+        "CO2_equivalent_minus_measured_gain_g": 0.06750535518840481,
+        "conditional_donor_gain_g": 0.17100000000000026,
+        "original_absolute_error_g": 0.06750535518840481,
+        "donor_absolute_error_g": 0.0
+      },
+      "OL-6": {
+        "magnesite_g": 0.40141920000000003,
+        "dry_gain_g": 0.14300000000000068,
+        "retained_CO2_as_MgCO3_g": 0.20953422357169119,
+        "CO2_equivalent_minus_measured_gain_g": 0.0665342235716905,
+        "conditional_donor_gain_g": 0.15022871164655988,
+        "original_absolute_error_g": 0.0665342235716905,
+        "donor_absolute_error_g": 0.007228711646559194
+      },
+      "OL-7": {
+        "magnesite_g": 0.5008687,
+        "dry_gain_g": 0.1459999999999999,
+        "retained_CO2_as_MgCO3_g": 0.2614452277466108,
+        "CO2_equivalent_minus_measured_gain_g": 0.11544522774661087,
+        "conditional_donor_gain_g": 0.18744708649981687,
+        "original_absolute_error_g": 0.11544522774661087,
+        "donor_absolute_error_g": 0.04144708649981696
+      },
+      "OL-8": {
+        "magnesite_g": 0.2308394,
+        "dry_gain_g": 0.06700000000000017,
+        "retained_CO2_as_MgCO3_g": 0.12049437208971332,
+        "CO2_equivalent_minus_measured_gain_g": 0.05349437208971315,
+        "conditional_donor_gain_g": 0.08639025153571352,
+        "original_absolute_error_g": 0.05349437208971315,
+        "donor_absolute_error_g": 0.019390251535713346
+      },
+      "OL-10": {
+        "magnesite_g": 0.0,
+        "dry_gain_g": -0.16699999999999982,
+        "retained_CO2_as_MgCO3_g": 0.0,
+        "CO2_equivalent_minus_measured_gain_g": 0.16699999999999982,
+        "conditional_donor_gain_g": 0.0,
+        "original_absolute_error_g": 0.16699999999999982,
+        "donor_absolute_error_g": 0.16699999999999982
+      },
+      "OL-11": {
+        "magnesite_g": 0.5339834,
+        "dry_gain_g": 0.18299999999999983,
+        "retained_CO2_as_MgCO3_g": 0.27873055678246533,
+        "CO2_equivalent_minus_measured_gain_g": 0.0957305567824655,
+        "conditional_donor_gain_g": 0.19984006301305376,
+        "original_absolute_error_g": 0.0957305567824655,
+        "donor_absolute_error_g": 0.016840063013053935
+      }
+    },
+    "donor_net_gain_g_per_g_magnesite": 0.3742439615408527,
+    "conditional_transfer_MAE_g": 0.02122652817378586,
+    "original_MAE_g": 0.08280109504762001
+  },
+  "postflow_inventory_scale": {
+    "pore_volume_ml": 0.25,
+    "mag_g_from_one_feed_strength_pore_volume": 0.026053961743646797,
+    "missing_mag_g": 0.21601421902164486,
+    "feed_volume_equivalent_ml": 2.0727578894438143,
+    "pore_volume_equivalents": 8.291031557775257
+  },
+  "darcy_k_from_table8_m2": {
+    "water": 3.137316553179159e-17,
+    "reactive": 1.9291378776877427e-20
+  },
+  "model_implied_solid_gain_g": 0.19183584091890932,
+  "matched_25h_windows": [
+    {
+      "start_h": 0,
+      "n": 2,
+      "strain_share": 0.17991967871485945,
+      "modeled_strain_share_at_same_log_k_progress": 0.3645114072942382,
+      "log_permeability_loss_share": 0.36660421698889095,
+      "adverse_gap_at_2px": -0.2630204500631104
+    },
+    {
+      "start_h": 25,
+      "n": 0
+    },
+    {
+      "start_h": 50,
+      "n": 24,
+      "strain_share": 0.8706827309236947,
+      "modeled_strain_share_at_same_log_k_progress": 0.5772560281548134,
+      "log_permeability_loss_share": 0.5794945417894792,
+      "adverse_gap_at_2px": 0.21485227734513654
+    },
+    {
+      "start_h": 75,
+      "n": 39,
+      "strain_share": 0.9269076305220885,
+      "modeled_strain_share_at_same_log_k_progress": 0.6301937272763548,
+      "log_permeability_loss_share": 0.6323396578747322,
+      "adverse_gap_at_2px": 0.21823206085827726
+    },
+    {
+      "start_h": 100,
+      "n": 28,
+      "strain_share": 0.910843373493976,
+      "modeled_strain_share_at_same_log_k_progress": 0.6892435605562791,
+      "log_permeability_loss_share": 0.6912242157982983,
+      "adverse_gap_at_2px": 0.14328324590659877
+    },
+    {
+      "start_h": 125,
+      "n": 39,
+      "strain_share": 0.9590361445783134,
+      "modeled_strain_share_at_same_log_k_progress": 0.7574606770402296,
+      "log_permeability_loss_share": 0.7591679364793373,
+      "adverse_gap_at_2px": 0.12353229630989714
+    },
+    {
+      "start_h": 150,
+      "n": 39,
+      "strain_share": 1.0232931726907633,
+      "modeled_strain_share_at_same_log_k_progress": 0.854636341965955,
+      "log_permeability_loss_share": 0.8557990058923712,
+      "adverse_gap_at_2px": 0.09115825500931306
+    },
+    {
+      "start_h": 175,
+      "n": 33,
+      "strain_share": 0.9911646586345382,
+      "modeled_strain_share_at_same_log_k_progress": 0.9154659625638143,
+      "log_permeability_loss_share": 0.9161934242755166,
+      "adverse_gap_at_2px": -0.0013646774300574305
+    },
+    {
+      "start_h": 200,
+      "n": 0
+    }
+  ]
+}

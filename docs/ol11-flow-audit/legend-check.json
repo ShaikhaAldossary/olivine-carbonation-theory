@@ -1,0 +1,20 @@
+[
+  {
+    "rgb_distance": 25,
+    "paired_columns": 39,
+    "shortening_share": 0.9269076305220885,
+    "log_permeability_loss_share": 0.6323396578747319
+  },
+  {
+    "rgb_distance": 40,
+    "paired_columns": 39,
+    "shortening_share": 0.910843373493976,
+    "log_permeability_loss_share": 0.6323396578747319
+  },
+  {
+    "rgb_distance": 55,
+    "paired_columns": 37,
+    "shortening_share": 0.910843373493976,
+    "log_permeability_loss_share": 0.6353593787938884
+  }
+]

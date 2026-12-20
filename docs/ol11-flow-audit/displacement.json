@@ -1,0 +1,7 @@
+{
+  "time_points": 513,
+  "top_travel_um": 5.839822099398799,
+  "imposed_base_travel_um": 5.2471230557607,
+  "mesh_shortening_um": 0.592699043638099,
+  "max_difference_in_mesh_shortening_between_runs_um": 1.6000452373633733e-12
+}
