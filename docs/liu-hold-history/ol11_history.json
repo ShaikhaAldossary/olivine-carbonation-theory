@@ -1,0 +1,42 @@
+{
+  "zero": {
+    "added_modulus_GPa": 0.0,
+    "lock_stretch": 0.9801920232360661,
+    "hold_travel_um": 53.22051663597,
+    "first_wet_span_um": 86.661913862537,
+    "wet_span_um": 86.661913862537,
+    "reactive_shortening_um": 7.873496032892801,
+    "final_permeability_m2": 6.366959976319049e-21,
+    "final_carbonate_g": 0.36751318436127184
+  },
+  "first_unload_gain": {
+    "added_modulus_GPa": 2.585749735630864,
+    "lock_stretch": 0.9801920232360661,
+    "hold_travel_um": 53.22051663597,
+    "first_wet_span_um": 82.31200325231002,
+    "wet_span_um": 82.31200325231002,
+    "reactive_shortening_um": 7.873496032892801,
+    "final_permeability_m2": 6.366959976319049e-21,
+    "final_carbonate_g": 0.36751318436127184
+  },
+  "coarse": {
+    "added_modulus_GPa": 5.836565817807515,
+    "lock_stretch": 0.9801920232360661,
+    "hold_travel_um": 53.22051663596,
+    "first_wet_span_um": 78.67176783692001,
+    "wet_span_um": 78.67176783692001,
+    "reactive_shortening_um": 7.873496032892801,
+    "final_permeability_m2": 6.366959976319049e-21,
+    "final_carbonate_g": 0.36751318436127184
+  },
+  "refined": {
+    "added_modulus_GPa": 5.836565817807515,
+    "lock_stretch": 0.9801920232360661,
+    "hold_travel_um": 53.22051663596,
+    "first_wet_span_um": 78.67176783692001,
+    "wet_span_um": 78.67176783692001,
+    "reactive_shortening_um": 7.873496032892801,
+    "final_permeability_m2": 6.366959976319049e-21,
+    "final_carbonate_g": 0.36751318436127184
+  }
+}

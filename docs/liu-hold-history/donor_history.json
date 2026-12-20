@@ -1,0 +1,16 @@
+{
+  "OL9": {
+    "dry_span_um": 84.20700237132095,
+    "no_history_wet_span_um": 84.205371778129,
+    "wet_span_um": 77.58907201990002,
+    "hold_travel_um": 53.83961244176699,
+    "observed_wet_span_um": 77.67164849983105
+  },
+  "OL6": {
+    "dry_span_um": 94.43,
+    "no_history_wet_span_um": 94.00951647805101,
+    "wet_span_um": 83.01363982342002,
+    "hold_travel_um": 63.89720395293,
+    "observed_wet_span_um": 84.91
+  }
+}

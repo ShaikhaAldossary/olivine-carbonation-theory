@@ -1,0 +1,34 @@
+{
+  "below": {
+    "rows": 9,
+    "stress_range_MPa": [
+      65.06849315068493,
+      79.52815829528159
+    ],
+    "aligned_mae_um": 1.383082863609292
+  },
+  "central": {
+    "rows": 73,
+    "stress_range_MPa": [
+      80.28919330289193,
+      139.64992389649925
+    ],
+    "aligned_mae_um": 0.4333307702769739
+  },
+  "above": {
+    "rows": 64,
+    "stress_range_MPa": [
+      140.41095890410958,
+      189.87823439878233
+    ],
+    "aligned_mae_um": 2.6170442577050452
+  },
+  "redigitized_span_um": 77.9932165065008,
+  "observed_wet_loop_um": {
+    "common_rows": 73,
+    "median": 21.311475409836078,
+    "lower_quartile": 20.901639344262293,
+    "upper_quartile": 21.721311475409863
+  },
+  "simulated_posthold_loop_width_um": 0.0
+}

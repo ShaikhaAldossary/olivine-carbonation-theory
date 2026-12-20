@@ -1,0 +1,449 @@
+{
+  "OL9": {
+    "independent": {
+      "wet_span_um": 77.58907201988232,
+      "lock_stretch": 0.9823943331451315,
+      "added_modulus_GPa": 5.836565817807515,
+      "admissibility": {
+        "preload_MPa": 70.63477592726814,
+        "host_tangent_GPa": 13.994682712182403,
+        "zero_preload_span_um": 84.20537178760947,
+        "shared_preload_span_um": 77.58907201988232,
+        "axial_stress_budget": {
+          "240": {
+            "stress_increment_MPa": 0.0,
+            "compression_remaining_MPa": 70.63477592726814
+          },
+          "140": {
+            "stress_increment_MPa": 29.57521345538154,
+            "compression_remaining_MPa": 41.05956247188659
+          },
+          "80": {
+            "stress_increment_MPa": 47.459421354405485,
+            "compression_remaining_MPa": 23.17535457286265
+          },
+          "3.7": {
+            "stress_increment_MPa": 70.35409724821653,
+            "compression_remaining_MPa": 0.28067867905159294
+          }
+        }
+      }
+    },
+    "joint_frame_sensitivity": {
+      "0.94": {
+        "wet_span_um": 77.54624010749183,
+        "lock_stretch": 0.9775722458147151,
+        "added_modulus_GPa": 3.2861240648731362,
+        "admissibility": {
+          "preload_MPa": 55.00194472401463,
+          "host_tangent_GPa": 11.052819394797087,
+          "zero_preload_span_um": 84.20494704063157,
+          "shared_preload_span_um": 77.54624010749183,
+          "axial_stress_budget": {
+            "240": {
+              "stress_increment_MPa": 0.0,
+              "compression_remaining_MPa": 55.00194472401463
+            },
+            "140": {
+              "stress_increment_MPa": 23.08816747078272,
+              "compression_remaining_MPa": 31.913777253231903
+            },
+            "80": {
+              "stress_increment_MPa": 37.10655934062626,
+              "compression_remaining_MPa": 17.895385383388362
+            },
+            "3.7": {
+              "stress_increment_MPa": 55.11518814121482,
+              "compression_remaining_MPa": 0.0
+            }
+          }
+        }
+      },
+      "1.04": {
+        "wet_span_um": 77.58907201988232,
+        "lock_stretch": 0.9823943331451315,
+        "added_modulus_GPa": 5.836565817807515,
+        "admissibility": {
+          "preload_MPa": 70.63477592726814,
+          "host_tangent_GPa": 13.994682712182403,
+          "zero_preload_span_um": 84.20537178760947,
+          "shared_preload_span_um": 77.58907201988232,
+          "axial_stress_budget": {
+            "240": {
+              "stress_increment_MPa": 0.0,
+              "compression_remaining_MPa": 70.63477592726814
+            },
+            "140": {
+              "stress_increment_MPa": 29.57521345538154,
+              "compression_remaining_MPa": 41.05956247188659
+            },
+            "80": {
+              "stress_increment_MPa": 47.459421354405485,
+              "compression_remaining_MPa": 23.17535457286265
+            },
+            "3.7": {
+              "stress_increment_MPa": 70.35409724821653,
+              "compression_remaining_MPa": 0.28067867905159294
+            }
+          }
+        }
+      },
+      "1.14": {
+        "wet_span_um": 77.62955267566956,
+        "lock_stretch": 0.9872205941568397,
+        "added_modulus_GPa": 13.262726097623117,
+        "admissibility": {
+          "preload_MPa": 98.14073027468103,
+          "host_tangent_GPa": 19.170844087973236,
+          "zero_preload_span_um": 84.20579812031127,
+          "shared_preload_span_um": 77.62955267566956,
+          "axial_stress_budget": {
+            "240": {
+              "stress_increment_MPa": 0.0,
+              "compression_remaining_MPa": 98.14073027468103
+            },
+            "140": {
+              "stress_increment_MPa": 40.993770428757706,
+              "compression_remaining_MPa": 57.14695984592333
+            },
+            "80": {
+              "stress_increment_MPa": 65.6879461683159,
+              "compression_remaining_MPa": 32.45278410636513
+            },
+            "3.7": {
+              "stress_increment_MPa": 97.1970721021347,
+              "compression_remaining_MPa": 0.9436581725463271
+            }
+          }
+        }
+      }
+    },
+    "alternate_panel_d": {
+      "wet_span_um": 80.75177762778988,
+      "lock_stretch": 0.9823943331451315,
+      "added_modulus_GPa": 2.5124863395489667,
+      "admissibility": {
+        "preload_MPa": 36.52938426946722,
+        "host_tangent_GPa": 13.994682712182403,
+        "zero_preload_span_um": 84.20537178760947,
+        "shared_preload_span_um": 80.75177762778988,
+        "axial_stress_budget": {
+          "240": {
+            "stress_increment_MPa": 0.0,
+            "compression_remaining_MPa": 36.52938426946722
+          },
+          "140": {
+            "stress_increment_MPa": 15.328435668902182,
+            "compression_remaining_MPa": 21.200948600565038
+          },
+          "80": {
+            "stress_increment_MPa": 24.6301485186626,
+            "compression_remaining_MPa": 11.899235750804618
+          },
+          "3.7": {
+            "stress_increment_MPa": 36.573990806603945,
+            "compression_remaining_MPa": 0.0
+          }
+        }
+      }
+    }
+  },
+  "OL6": {
+    "independent": {
+      "wet_span_um": 83.01363982340601,
+      "lock_stretch": 0.9785124814644031,
+      "added_modulus_GPa": 5.836565817807515,
+      "admissibility": {
+        "preload_MPa": 80.69248460455697,
+        "host_tangent_GPa": 11.52286738267541,
+        "zero_preload_span_um": 94.00951650271979,
+        "shared_preload_span_um": 83.01363982340601,
+        "axial_stress_budget": {
+          "240": {
+            "stress_increment_MPa": 0.0,
+            "compression_remaining_MPa": 80.69248460455697
+          },
+          "140": {
+            "stress_increment_MPa": 33.79936276548772,
+            "compression_remaining_MPa": 46.89312183906924
+          },
+          "80": {
+            "stress_increment_MPa": 54.25030030991866,
+            "compression_remaining_MPa": 26.442184294638306
+          },
+          "3.7": {
+            "stress_increment_MPa": 80.44414616521595,
+            "compression_remaining_MPa": 0.24833843934100866
+          }
+        }
+      }
+    },
+    "joint_frame_sensitivity": {
+      "0.94": {
+        "wet_span_um": 84.01740927212394,
+        "lock_stretch": 0.9745030653827083,
+        "added_modulus_GPa": 3.2861240648731362,
+        "admissibility": {
+          "preload_MPa": 60.44567376978207,
+          "host_tangent_GPa": 9.761456123799086,
+          "zero_preload_span_um": 93.93332441496682,
+          "shared_preload_span_um": 84.01740927212394,
+          "axial_stress_budget": {
+            "240": {
+              "stress_increment_MPa": 0.0,
+              "compression_remaining_MPa": 60.44567376978207
+            },
+            "140": {
+              "stress_increment_MPa": 25.38643097856048,
+              "compression_remaining_MPa": 35.059242791221585
+            },
+            "80": {
+              "stress_increment_MPa": 40.8129537082183,
+              "compression_remaining_MPa": 19.632720061563766
+            },
+            "3.7": {
+              "stress_increment_MPa": 60.64438972614626,
+              "compression_remaining_MPa": 0.0
+            }
+          }
+        }
+      },
+      "1.04": {
+        "wet_span_um": 83.01363982340601,
+        "lock_stretch": 0.9785124814644031,
+        "added_modulus_GPa": 5.836565817807515,
+        "admissibility": {
+          "preload_MPa": 80.69248460455697,
+          "host_tangent_GPa": 11.52286738267541,
+          "zero_preload_span_um": 94.00951650271979,
+          "shared_preload_span_um": 83.01363982340601,
+          "axial_stress_budget": {
+            "240": {
+              "stress_increment_MPa": 0.0,
+              "compression_remaining_MPa": 80.69248460455697
+            },
+            "140": {
+              "stress_increment_MPa": 33.79936276548772,
+              "compression_remaining_MPa": 46.89312183906924
+            },
+            "80": {
+              "stress_increment_MPa": 54.25030030991866,
+              "compression_remaining_MPa": 26.442184294638306
+            },
+            "3.7": {
+              "stress_increment_MPa": 80.44414616521595,
+              "compression_remaining_MPa": 0.24833843934100866
+            }
+          }
+        }
+      },
+      "1.14": {
+        "wet_span_um": 81.38824643269248,
+        "lock_stretch": 0.9825240646572915,
+        "added_modulus_GPa": 13.262726097623117,
+        "admissibility": {
+          "preload_MPa": 116.34177580208562,
+          "host_tangent_GPa": 14.096786351665855,
+          "zero_preload_span_um": 94.08652197992126,
+          "shared_preload_span_um": 81.38824643269248,
+          "axial_stress_budget": {
+            "240": {
+              "stress_increment_MPa": 0.0,
+              "compression_remaining_MPa": 116.34177580208562
+            },
+            "140": {
+              "stress_increment_MPa": 48.60095412769542,
+              "compression_remaining_MPa": 67.74082167439019
+            },
+            "80": {
+              "stress_increment_MPa": 77.88185756560654,
+              "compression_remaining_MPa": 38.45991823647909
+            },
+            "3.7": {
+              "stress_increment_MPa": 115.24795747807653,
+              "compression_remaining_MPa": 1.0938183240090906
+            }
+          }
+        }
+      }
+    },
+    "alternate_panel_d": {
+      "wet_span_um": 88.08332309711207,
+      "lock_stretch": 0.9785124814644031,
+      "added_modulus_GPa": 2.5124863395489667,
+      "admissibility": {
+        "preload_MPa": 42.96270214671774,
+        "host_tangent_GPa": 11.52286738267541,
+        "zero_preload_span_um": 94.00951650271979,
+        "shared_preload_span_um": 88.08332309711207,
+        "axial_stress_budget": {
+          "240": {
+            "stress_increment_MPa": 0.0,
+            "compression_remaining_MPa": 42.96270214671774
+          },
+          "140": {
+            "stress_increment_MPa": 18.04625892879039,
+            "compression_remaining_MPa": 24.916443217927352
+          },
+          "80": {
+            "stress_increment_MPa": 29.014982103313,
+            "compression_remaining_MPa": 13.947720043404743
+          },
+          "3.7": {
+            "stress_increment_MPa": 43.11891293444536,
+            "compression_remaining_MPa": 0.0
+          }
+        }
+      }
+    }
+  },
+  "OL11": {
+    "independent": {
+      "wet_span_um": 78.67176783691549,
+      "lock_stretch": 0.9801920232360699,
+      "added_modulus_GPa": 5.836565817807515,
+      "admissibility": {
+        "preload_MPa": 76.50384499896171,
+        "host_tangent_GPa": 12.473308624356985,
+        "zero_preload_span_um": 86.66191386252954,
+        "shared_preload_span_um": 78.67176783691549,
+        "axial_stress_budget": {
+          "240": {
+            "stress_increment_MPa": 0.0,
+            "compression_remaining_MPa": 76.50384499896171
+          },
+          "140": {
+            "stress_increment_MPa": 32.04009651412465,
+            "compression_remaining_MPa": 44.46374848483707
+          },
+          "80": {
+            "stress_increment_MPa": 51.421983034990085,
+            "compression_remaining_MPa": 25.08186196397163
+          },
+          "3.7": {
+            "stress_increment_MPa": 76.24165718133766,
+            "compression_remaining_MPa": 0.2621878176240623
+          }
+        }
+      }
+    },
+    "joint_frame_sensitivity": {
+      "0.94": {
+        "wet_span_um": 78.81532409501375,
+        "lock_stretch": 0.975382381096088,
+        "added_modulus_GPa": 3.2861240648731362,
+        "admissibility": {
+          "preload_MPa": 58.92342151348151,
+          "host_tangent_GPa": 10.098532754302024,
+          "zero_preload_span_um": 86.57940578499219,
+          "shared_preload_span_um": 78.81532409501375,
+          "axial_stress_budget": {
+            "240": {
+              "stress_increment_MPa": 0.0,
+              "compression_remaining_MPa": 58.92342151348151
+            },
+            "140": {
+              "stress_increment_MPa": 24.743627862530058,
+              "compression_remaining_MPa": 34.179793650951446
+            },
+            "80": {
+              "stress_increment_MPa": 39.77618621570461,
+              "compression_remaining_MPa": 19.14723529777689
+            },
+            "3.7": {
+              "stress_increment_MPa": 59.09751057570588,
+              "compression_remaining_MPa": 0.0
+            }
+          }
+        }
+      },
+      "1.04": {
+        "wet_span_um": 78.67176783691549,
+        "lock_stretch": 0.9801920232360699,
+        "added_modulus_GPa": 5.836565817807515,
+        "admissibility": {
+          "preload_MPa": 76.50384499896171,
+          "host_tangent_GPa": 12.473308624356985,
+          "zero_preload_span_um": 86.66191386252954,
+          "shared_preload_span_um": 78.67176783691549,
+          "axial_stress_budget": {
+            "240": {
+              "stress_increment_MPa": 0.0,
+              "compression_remaining_MPa": 76.50384499896171
+            },
+            "140": {
+              "stress_increment_MPa": 32.04009651412465,
+              "compression_remaining_MPa": 44.46374848483707
+            },
+            "80": {
+              "stress_increment_MPa": 51.421983034990085,
+              "compression_remaining_MPa": 25.08186196397163
+            },
+            "3.7": {
+              "stress_increment_MPa": 76.24165718133766,
+              "compression_remaining_MPa": 0.2621878176240623
+            }
+          }
+        }
+      },
+      "1.14": {
+        "wet_span_um": 78.3839509970261,
+        "lock_stretch": 0.9850048272322169,
+        "added_modulus_GPa": 13.262726097623117,
+        "admissibility": {
+          "preload_MPa": 107.38034647341811,
+          "host_tangent_GPa": 16.380075103595853,
+          "zero_preload_span_um": 86.74547276950695,
+          "shared_preload_span_um": 78.3839509970261,
+          "axial_stress_budget": {
+            "240": {
+              "stress_increment_MPa": 0.0,
+              "compression_remaining_MPa": 107.38034647341811
+            },
+            "140": {
+              "stress_increment_MPa": 44.855974989804984,
+              "compression_remaining_MPa": 62.52437148361313
+            },
+            "80": {
+              "stress_increment_MPa": 71.8793234481006,
+              "compression_remaining_MPa": 35.50102302531751
+            },
+            "3.7": {
+              "stress_increment_MPa": 106.36318472278897,
+              "compression_remaining_MPa": 1.017161750629142
+            }
+          }
+        }
+      }
+    },
+    "alternate_panel_d": {
+      "wet_span_um": 82.41326623346876,
+      "lock_stretch": 0.9801920232360699,
+      "added_modulus_GPa": 2.5124863395489667,
+      "admissibility": {
+        "preload_MPa": 40.23788680841425,
+        "host_tangent_GPa": 12.473308624356985,
+        "zero_preload_span_um": 86.66191386252954,
+        "shared_preload_span_um": 82.41326623346876,
+        "axial_stress_budget": {
+          "240": {
+            "stress_increment_MPa": 0.0,
+            "compression_remaining_MPa": 40.23788680841425
+          },
+          "140": {
+            "stress_increment_MPa": 16.894615434586054,
+            "compression_remaining_MPa": 23.343271373828195
+          },
+          "80": {
+            "stress_increment_MPa": 27.156464010371128,
+            "compression_remaining_MPa": 13.081422798043125
+          },
+          "3.7": {
+            "stress_increment_MPa": 40.34388957312002,
+            "compression_remaining_MPa": 0.0
+          }
+        }
+      }
+    }
+  }
+}
