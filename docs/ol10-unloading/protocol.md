@@ -1,0 +1,7 @@
+# OL-10 unloading audit specification
+
+Retrospective follow-up to a known wet-width and unloading-slope discrepancy. Keep the previous dry loading and unloading envelopes, hydraulic aperture multiplier, frame compliance, specimen state and experimental loading history fixed.
+
+1. Inspect exported contact closure on the return path. Compare the frozen model with a population of closing/reopening contacts that has *the same dry major-loop envelopes*. For each ascending closing threshold, distribute that threshold's closure across the remaining eligible reopening thresholds in proportion to their remaining weights. A contact reopens at or below its closing pressure. No wet data are used for this pairing. This is one structural sensitivity, not a measured threshold distribution. Verify both marginal envelopes, time-series mechanics and sensitivity to threshold bin size.
+2. Keep the original 80–140 MPa branch scores and 32-row width scores. Add a wet-only comparison in 80–140 and 145–225 MPa; the latter probes toward reversal and does not require visible dry traces. Trace Figure 3d by color and guide position before comparing predictions. Reject occluded points and potential confusion with dry branches. Report robustness to mask tolerance and corridor radius. Do not pick a model by the smallest wet error.
+3. Use observed specimen mineralogy, frame response and the preload hold to assess what could produce the remaining slope. Keep speculation distinct from quantities identified by this experiment.
