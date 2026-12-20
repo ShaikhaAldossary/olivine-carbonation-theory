@@ -1,0 +1,230 @@
+{
+  "0": {
+    "dry": {
+      "tau_min": 1.6770857202444276,
+      "delayed_fraction": 0.49428102961202086,
+      "compliance_um_MPa": 0.37471329998935915,
+      "stroke_um": 27.20539491126368,
+      "hold_rmse_um": 0.41668196353551135,
+      "starts_cost_range": [
+        3.212041386612471,
+        3.212041386678306
+      ],
+      "flank_widths": {
+        "45": {
+          "points": 13,
+          "observed_um": 45.45732874091084,
+          "predicted_um": 39.45612759872226,
+          "mae_um": 7.008070500827625
+        },
+        "145": {
+          "points": 16,
+          "observed_um": 37.25789235639985,
+          "predicted_um": 40.91966813979249,
+          "mae_um": 3.9361328129733106
+        }
+      }
+    },
+    "wet": {
+      "tau_min": 3.1715373750435547,
+      "delayed_fraction": 0.4904000230271743,
+      "compliance_um_MPa": 0.292755529974987,
+      "stroke_um": 28.415401046535447,
+      "hold_rmse_um": 0.623276232822045,
+      "starts_cost_range": [
+        12.431144396826884,
+        12.431144400010705
+      ],
+      "flank_widths": {
+        "45": {
+          "points": 10,
+          "observed_um": 45.7135008927346,
+          "predicted_um": 39.517904753527006,
+          "mae_um": 6.679532511100104
+        },
+        "145": {
+          "points": 16,
+          "observed_um": 35.68717726443299,
+          "predicted_um": 42.13476047381599,
+          "mae_um": 5.968174607481295
+        }
+      }
+    },
+    "transfer": {
+      "OL6": {
+        "height_m": 0.005883,
+        "dry_span_um": 94.43,
+        "baseline_wet_span_um": 83.01363982342,
+        "base_scale": 0.8438447865664465,
+        "wet_compliance_um_MPa": 0.40713727120551885,
+        "delay_um_MPa": 0.19966012717440734,
+        "tau_min": 3.1715373750435547,
+        "stroke_um": 24.36202372876026,
+        "dry_stroke_um": 24.839664266953978
+      },
+      "OL11": {
+        "height_m": 0.0049,
+        "dry_span_um": 87.0113493064,
+        "baseline_wet_span_um": 78.67176783692,
+        "base_scale": 0.8504102648035632,
+        "wet_compliance_um_MPa": 0.31890034944248585,
+        "delay_um_MPa": 0.156388738709969,
+        "tau_min": 3.1715373750435547,
+        "stroke_um": 17.787666770758932,
+        "dry_stroke_um": 17.791628297339596
+      }
+    }
+  },
+  "2": {
+    "dry": {
+      "tau_min": 1.6361327951834164,
+      "delayed_fraction": 0.4852899700611251,
+      "compliance_um_MPa": 0.3735432463418792,
+      "stroke_um": 27.7727010382466,
+      "hold_rmse_um": 0.38592198123839144,
+      "starts_cost_range": [
+        2.4574402974489287,
+        2.4574402975170826
+      ],
+      "flank_widths": {
+        "45": {
+          "points": 13,
+          "observed_um": 45.45732874091084,
+          "predicted_um": 39.479295495188936,
+          "mae_um": 7.003135844483917
+        },
+        "145": {
+          "points": 16,
+          "observed_um": 37.25789235639985,
+          "predicted_um": 40.963869010727734,
+          "mae_um": 3.98193701445801
+        }
+      }
+    },
+    "wet": {
+      "tau_min": 3.695470446067856,
+      "delayed_fraction": 0.39429206271274847,
+      "compliance_um_MPa": 0.29503480660749426,
+      "stroke_um": 30.639833354925273,
+      "hold_rmse_um": 0.5520184136706362,
+      "starts_cost_range": [
+        9.141729870943365,
+        9.141729871569494
+      ],
+      "flank_widths": {
+        "45": {
+          "points": 10,
+          "observed_um": 45.7135008927346,
+          "predicted_um": 39.53829869540765,
+          "mae_um": 6.669035881745588
+        },
+        "145": {
+          "points": 16,
+          "observed_um": 35.68717726443299,
+          "predicted_um": 42.15937191725516,
+          "mae_um": 6.005684876520018
+        }
+      }
+    },
+    "transfer": {
+      "OL6": {
+        "height_m": 0.005883,
+        "dry_span_um": 94.43,
+        "baseline_wet_span_um": 83.01363982342,
+        "base_scale": 0.8360638198128539,
+        "wet_compliance_um_MPa": 0.4109263618183714,
+        "delay_um_MPa": 0.16202500282441085,
+        "tau_min": 3.695470446067856,
+        "stroke_um": 26.65977787846079,
+        "dry_stroke_um": 25.681917196109453
+      },
+      "OL11": {
+        "height_m": 0.0049,
+        "dry_span_um": 87.0113493064,
+        "baseline_wet_span_um": 78.67176783692,
+        "base_scale": 0.8432173313340277,
+        "wet_compliance_um_MPa": 0.3216206789610008,
+        "delay_um_MPa": 0.12681248091860767,
+        "tau_min": 3.695470446067856,
+        "stroke_um": 19.49679687767377,
+        "dry_stroke_um": 18.438802229396543
+      }
+    }
+  },
+  "4": {
+    "dry": {
+      "tau_min": 1.4040958292831018,
+      "delayed_fraction": 0.6246826064393203,
+      "compliance_um_MPa": 0.37047449602689253,
+      "stroke_um": 26.060214253612827,
+      "hold_rmse_um": 0.39656594276768153,
+      "starts_cost_range": [
+        2.2803359309666904,
+        2.2803359309976003
+      ],
+      "flank_widths": {
+        "45": {
+          "points": 13,
+          "observed_um": 45.45732874091084,
+          "predicted_um": 39.54395303907552,
+          "mae_um": 6.872331151192666
+        },
+        "145": {
+          "points": 16,
+          "observed_um": 37.25789235639985,
+          "predicted_um": 41.07270185325822,
+          "mae_um": 4.1015096082038855
+        }
+      }
+    },
+    "wet": {
+      "tau_min": 3.9592367773454926,
+      "delayed_fraction": 0.3558794325850152,
+      "compliance_um_MPa": 0.29521610562934486,
+      "stroke_um": 31.702645421551267,
+      "hold_rmse_um": 0.5335978924569829,
+      "starts_cost_range": [
+        7.97234790336695,
+        7.97234790350768
+      ],
+      "flank_widths": {
+        "45": {
+          "points": 10,
+          "observed_um": 45.7135008927346,
+          "predicted_um": 39.54549228017914,
+          "mae_um": 6.667427183719956
+        },
+        "145": {
+          "points": 16,
+          "observed_um": 35.68717726443299,
+          "predicted_um": 42.206131502977044,
+          "mae_um": 6.058369665521717
+        }
+      }
+    },
+    "transfer": {
+      "OL6": {
+        "height_m": 0.005883,
+        "dry_span_um": 94.43,
+        "baseline_wet_span_um": 83.01363982342,
+        "base_scale": 0.8344967388357051,
+        "wet_compliance_um_MPa": 0.4116980303637907,
+        "delay_um_MPa": 0.1465148614422342,
+        "tau_min": 3.9592367773454926,
+        "stroke_um": 26.45962416799703,
+        "dry_stroke_um": 23.07511679921569
+      },
+      "OL11": {
+        "height_m": 0.0049,
+        "dry_span_um": 87.0113493064,
+        "baseline_wet_span_um": 78.67176783692,
+        "base_scale": 0.8421662797939518,
+        "wet_compliance_um_MPa": 0.32202207227019974,
+        "delay_um_MPa": 0.11460103235936944,
+        "tau_min": 3.9592367773454926,
+        "stroke_um": 19.184849109291367,
+        "dry_stroke_um": 16.43577771675169
+      }
+    }
+  }
+}
