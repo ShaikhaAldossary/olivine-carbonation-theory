@@ -1,0 +1,18 @@
+{
+  "tabulated_dry_floor_um": [
+    0.29229044923206854,
+    1.0806900410428502
+  ],
+  "exact_dry_floor_um": [
+    0.0,
+    0.0
+  ],
+  "dry": {
+    "max_abs_change_at_exported_stresses_um": 1.4210854715202004e-14,
+    "max_abs_change_80_225_um": 1.4210854715202004e-14
+  },
+  "aperture": {
+    "max_abs_change_at_exported_stresses_um": 2.842170943040401e-14,
+    "max_abs_change_80_225_um": 2.842170943040401e-14
+  }
+}

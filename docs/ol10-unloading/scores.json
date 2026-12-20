@@ -1,0 +1,143 @@
+{
+  "aperture": {
+    "original_32": {
+      "rows": 32,
+      "mae_um": 3.824818148107854,
+      "bias_um": 3.6913135001069373,
+      "rows_narrower": 2,
+      "mape_pct": 6.204700539799102
+    },
+    "paired_change_mae_um": 1.1096231832254158,
+    "wet_80_140": {
+      "nominal": {
+        "rows": 52,
+        "mae_um": 3.891435622135639,
+        "bias_um": 3.7527902257823147,
+        "rows_narrower": 6,
+        "mape_pct": 6.284714167341443
+      },
+      "mape_range_pct": [
+        4.723084802201324,
+        8.758037450233855
+      ],
+      "mae_range_um": [
+        2.8852917424926288,
+        5.556683021649328
+      ],
+      "observed_width_slope_um_per_mpa": -0.2009850702576112,
+      "predicted_width_slope_um_per_mpa": -0.4796978580333213
+    },
+    "wet_145_225": {
+      "nominal": {
+        "rows": 69,
+        "mae_um": 3.8707788426303322,
+        "bias_um": -3.8707788426303322,
+        "rows_narrower": 69,
+        "mape_pct": 13.558325260486281
+      },
+      "mape_range_pct": [
+        13.546177258727438,
+        13.625914019742877
+      ],
+      "mae_range_um": [
+        3.8707788426303322,
+        3.949353713174801
+      ],
+      "observed_width_slope_um_per_mpa": -0.4667213114754098,
+      "predicted_width_slope_um_per_mpa": -0.4904964043140495
+    },
+    "load": {
+      "observed_um": 89.8662909836066,
+      "predicted_um": 93.44071201006038,
+      "error_pct": 3.9774880962938797
+    },
+    "unload": {
+      "observed_um": 78.64491184658219,
+      "predicted_um": 64.4421765749698,
+      "error_pct": -18.05931869987799
+    },
+    "wet_205_225": {
+      "nominal": {
+        "rows": 20,
+        "mae_um": 4.8082160888174865,
+        "bias_um": -4.8082160888174865,
+        "rows_narrower": 20,
+        "mape_pct": 25.370033732214743
+      },
+      "observed_width_slope_um_per_mpa": -0.5385245901639353,
+      "predicted_width_slope_um_per_mpa": -0.5485801183310234
+    },
+    "closure_change_140_to_100_um": 0.0
+  },
+  "aperture_distributed": {
+    "original_32": {
+      "rows": 32,
+      "mae_um": 1.3583151333814159,
+      "bias_um": -1.2198328835048144,
+      "rows_narrower": 24,
+      "mape_pct": 2.325121346985087
+    },
+    "paired_change_mae_um": 5.764291065832108,
+    "wet_80_140": {
+      "nominal": {
+        "rows": 52,
+        "mae_um": 1.4495646370779238,
+        "bias_um": -1.2586034444447283,
+        "rows_narrower": 38,
+        "mape_pct": 2.4709961346699343
+      },
+      "mape_range_pct": [
+        2.045959549811757,
+        3.0953543751957646
+      ],
+      "mae_range_um": [
+        1.2262532506399795,
+        1.8148947242462858
+      ],
+      "observed_width_slope_um_per_mpa": -0.2009850702576112,
+      "predicted_width_slope_um_per_mpa": -0.31883086772809865
+    },
+    "wet_145_225": {
+      "nominal": {
+        "rows": 69,
+        "mae_um": 4.462171211641508,
+        "bias_um": -4.462171211641508,
+        "rows_narrower": 69,
+        "mape_pct": 15.002776170444445
+      },
+      "mape_range_pct": [
+        14.97052776886694,
+        15.073476515472173
+      ],
+      "mae_range_um": [
+        4.462171211641508,
+        4.529550926936921
+      ],
+      "observed_width_slope_um_per_mpa": -0.4667213114754098,
+      "predicted_width_slope_um_per_mpa": -0.47456658881193015
+    },
+    "load": {
+      "observed_um": 89.8662909836066,
+      "predicted_um": 93.16062626088767,
+      "error_pct": 3.6658186748599775
+    },
+    "unload": {
+      "observed_um": 78.64491184658219,
+      "predicted_um": 76.35807802327261,
+      "error_pct": -2.9077962828296555
+    },
+    "wet_205_225": {
+      "nominal": {
+        "rows": 20,
+        "mae_um": 4.942045822327129,
+        "bias_um": -4.942045822327129,
+        "rows_narrower": 20,
+        "mape_pct": 26.048010206162708
+      },
+      "observed_width_slope_um_per_mpa": -0.5385245901639353,
+      "predicted_width_slope_um_per_mpa": -0.5430687854453176
+    },
+    "closure_change_140_to_100_um": -5.546241611951643
+  },
+  "max_dry_major_loop_difference_um": 0.251737625630998
+}
