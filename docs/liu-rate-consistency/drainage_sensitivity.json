@@ -1,0 +1,201 @@
+{
+  "OL6": {
+    "step_VI": [
+      {
+        "biot": 0.6,
+        "Kfluid_GPa": 1.0,
+        "span_correction_um": -0.07861858565993884,
+        "width_correction_um": 0.20887460716684814,
+        "max_truncation_difference_um": 7.381634926917346e-07
+      },
+      {
+        "biot": 0.6,
+        "Kfluid_GPa": 2.0,
+        "span_correction_um": -0.07626211468780753,
+        "width_correction_um": 0.2137311489246656,
+        "max_truncation_difference_um": 7.381633933822851e-07
+      },
+      {
+        "biot": 0.6,
+        "Kfluid_GPa": 3.0,
+        "span_correction_um": -0.07549467107867258,
+        "width_correction_um": 0.21528810242097052,
+        "max_truncation_difference_um": 7.381633611858174e-07
+      },
+      {
+        "biot": 0.8,
+        "Kfluid_GPa": 1.0,
+        "span_correction_um": -0.14028415792537885,
+        "width_correction_um": 0.3688795552605768,
+        "max_truncation_difference_um": 1.3122901075246496e-06
+      },
+      {
+        "biot": 0.8,
+        "Kfluid_GPa": 2.0,
+        "span_correction_um": -0.1361367602908672,
+        "width_correction_um": 0.37756158116735605,
+        "max_truncation_difference_um": 1.312289930388566e-06
+      },
+      {
+        "biot": 0.8,
+        "Kfluid_GPa": 3.0,
+        "span_correction_um": -0.13478399783065242,
+        "width_correction_um": 0.38034758890438525,
+        "max_truncation_difference_um": 1.3122898659956306e-06
+      },
+      {
+        "biot": 1.0,
+        "Kfluid_GPa": 1.0,
+        "span_correction_um": -0.2201647859345428,
+        "width_correction_um": 0.5715372392579638,
+        "max_truncation_difference_um": 2.050452202917441e-06
+      },
+      {
+        "biot": 1.0,
+        "Kfluid_GPa": 2.0,
+        "span_correction_um": -0.21377150442617676,
+        "width_correction_um": 0.5851897169778226,
+        "max_truncation_difference_um": 2.0504519130382093e-06
+      },
+      {
+        "biot": 1.0,
+        "Kfluid_GPa": 3.0,
+        "span_correction_um": -0.2116822275079926,
+        "width_correction_um": 0.5895759584333575,
+        "max_truncation_difference_um": 2.0504518083996892e-06
+      }
+    ]
+  },
+  "OL11": {
+    "step_VI": [
+      {
+        "biot": 0.6,
+        "Kfluid_GPa": 1.0,
+        "span_correction_um": -0.024461557647015297,
+        "width_correction_um": 0.07872333595724967,
+        "max_truncation_difference_um": 2.5077075970630913e-07
+      },
+      {
+        "biot": 0.6,
+        "Kfluid_GPa": 2.0,
+        "span_correction_um": -0.024098307474702096,
+        "width_correction_um": 0.07934934998499443,
+        "max_truncation_difference_um": 2.5077077242530166e-07
+      },
+      {
+        "biot": 0.6,
+        "Kfluid_GPa": 3.0,
+        "span_correction_um": -0.02397890680416026,
+        "width_correction_um": 0.07955426650937625,
+        "max_truncation_difference_um": 2.507707745416643e-07
+      },
+      {
+        "biot": 0.8,
+        "Kfluid_GPa": 1.0,
+        "span_correction_um": -0.043586951383389305,
+        "width_correction_um": 0.13963643553989868,
+        "max_truncation_difference_um": 4.4581461305925885e-07
+      },
+      {
+        "biot": 0.8,
+        "Kfluid_GPa": 2.0,
+        "span_correction_um": -0.04294285038918133,
+        "width_correction_um": 0.14075315730801208,
+        "max_truncation_difference_um": 4.458146385111217e-07
+      },
+      {
+        "biot": 0.8,
+        "Kfluid_GPa": 3.0,
+        "span_correction_um": -0.04273107161924372,
+        "width_correction_um": 0.1411187616454015,
+        "max_truncation_difference_um": 4.458146490998738e-07
+      },
+      {
+        "biot": 1.0,
+        "Kfluid_GPa": 1.0,
+        "span_correction_um": -0.06829753031479413,
+        "width_correction_um": 0.2175559335400692,
+        "max_truncation_difference_um": 6.965851890028407e-07
+      },
+      {
+        "biot": 1.0,
+        "Kfluid_GPa": 2.0,
+        "span_correction_um": -0.06729469496437446,
+        "width_correction_um": 0.21930809002347473,
+        "max_truncation_difference_um": 6.965852313856047e-07
+      },
+      {
+        "biot": 1.0,
+        "Kfluid_GPa": 3.0,
+        "span_correction_um": -0.06696484236724132,
+        "width_correction_um": 0.2198818533510689,
+        "max_truncation_difference_um": 6.965852419882346e-07
+      }
+    ],
+    "forward_OL11": [
+      {
+        "biot": 0.6,
+        "Kfluid_GPa": 1.0,
+        "span_correction_um": -0.08244527780507838,
+        "width_correction_um": 0.23657165196840424,
+        "max_truncation_difference_um": 7.877247178988966e-07
+      },
+      {
+        "biot": 0.6,
+        "Kfluid_GPa": 2.0,
+        "span_correction_um": -0.07867764817189027,
+        "width_correction_um": 0.2433515107837536,
+        "max_truncation_difference_um": 7.877248598964215e-07
+      },
+      {
+        "biot": 0.6,
+        "Kfluid_GPa": 3.0,
+        "span_correction_um": -0.07746543330264899,
+        "width_correction_um": 0.24549341671041702,
+        "max_truncation_difference_um": 7.877249129095709e-07
+      },
+      {
+        "biot": 0.8,
+        "Kfluid_GPa": 1.0,
+        "span_correction_um": -0.1473992880128776,
+        "width_correction_um": 0.41385759734316707,
+        "max_truncation_difference_um": 1.4003987967581288e-06
+      },
+      {
+        "biot": 0.8,
+        "Kfluid_GPa": 2.0,
+        "span_correction_um": -0.14079357289844552,
+        "width_correction_um": 0.4270924629355761,
+        "max_truncation_difference_um": 1.40039905960343e-06
+      },
+      {
+        "biot": 0.8,
+        "Kfluid_GPa": 3.0,
+        "span_correction_um": -0.1386614211048709,
+        "width_correction_um": 0.4312593120890824,
+        "max_truncation_difference_um": 1.4003991379851755e-06
+      },
+      {
+        "biot": 1.0,
+        "Kfluid_GPa": 1.0,
+        "span_correction_um": -0.23184846039254126,
+        "width_correction_um": 0.6350114590740077,
+        "max_truncation_difference_um": 2.188121715873681e-06
+      },
+      {
+        "biot": 1.0,
+        "Kfluid_GPa": 2.0,
+        "span_correction_um": -0.22172019780634855,
+        "width_correction_um": 0.6558788075872997,
+        "max_truncation_difference_um": 2.188122118551572e-06
+      },
+      {
+        "biot": 1.0,
+        "Kfluid_GPa": 3.0,
+        "span_correction_um": -0.21843816433428742,
+        "width_correction_um": 0.6624656355786556,
+        "max_truncation_difference_um": 2.1881222542208256e-06
+      }
+    ]
+  }
+}
