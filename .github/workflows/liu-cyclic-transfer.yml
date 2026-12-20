@@ -1,0 +1,44 @@
+name: Liu cyclic transfer
+on:
+  push:
+    branches: [shaikha/liu-cyclic-transfer]
+    paths: ['scripts/liu_cycle_transfer.py', 'scripts/liu_lag_time.py', 'data/liu-cyclic-transfer/**', '.github/workflows/liu-cyclic-transfer.yml', 'moose_app/src/materials/ADConfinedCycleLag.C', 'moose_app/include/materials/ADConfinedCycleLag.h']
+permissions:
+  contents: read
+jobs:
+  consolidation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build the application and check the confined column
+        shell: bash
+        run: |
+          set -eu -o pipefail
+          mkdir evidence
+          image=ghcr.io/johntfoster/olivine-carbonation-theory@sha256:6350bd312e30c9d591026a9f9b7fc5eecbf9fb0754e63d0ee6eea735f566c48f
+          git rev-parse HEAD > evidence/application-revision.txt
+          echo "$image" > evidence/runtime.txt
+          docker pull "$image"
+          build_uid=$(docker run --rm --entrypoint id "$image" -u vscode)
+          touch evidence/solver.log
+          sudo chown -R "$build_uid" moose_app evidence
+          sudo chown "$(id -u)" evidence/solver.log
+          docker run --rm --user vscode --entrypoint bash -v "$PWD:/work" -w /work "$image" -ec '
+            export MOOSE_DIR=/opt/moose
+            with-moose make -C moose_app -j2 MOOSE_DIR=/opt/moose
+            cd /work/evidence
+            app=/work/moose_app/olivine_carbonation-opt
+            with-moose python3 /work/scripts/liu_hold_history.py "$app" /work/moose_app/test/tests/consolidation/reacted_stiffness.i --donors
+            with-moose python3 /work/scripts/liu_load_bearing_product.py "$app" /work/moose_app/test/tests/consolidation/reacted_stiffness.i
+            with-moose python3 /work/scripts/liu_finite_contact.py "$app" /work/moose_app/test/tests/consolidation/reacted_stiffness.i
+            with-moose python3 /work/scripts/liu_cycle_transfer.py "$app" /work/moose_app/test/tests/consolidation/reacted_stiffness.i
+          ' 2>&1 | tee evidence/solver.log | tail -360
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: liu-cyclic-transfer
+          path: evidence/
+
