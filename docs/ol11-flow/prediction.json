@@ -1,0 +1,64 @@
+{
+  "inlet_mol_m3": 1236.0590534625408,
+  "clogging_coefficient": 25.03737962521673,
+  "contact": 0.06611447057821192,
+  "cases": {
+    "coarse": {
+      "elements": 2,
+      "steps": 128,
+      "retention": 1.0,
+      "strain_pct": 0.012084306150648963,
+      "shortening_um": 0.5921310013817992,
+      "k_m2": 6.4144948707923994e-21,
+      "flow_m3_s": 9.975173280741532e-13,
+      "closed_form_k_m2": 6.351269516090469e-21,
+      "carbonate_mol": 0.004355096218352721,
+      "carbonate_g": 0.36719122745797295,
+      "terminal_relative_numerical_error": 0.009954758578856415
+    },
+    "primary": {
+      "elements": 4,
+      "steps": 256,
+      "retention": 1.0,
+      "strain_pct": 0.01209204369422245,
+      "shortening_um": 0.5925101410169001,
+      "k_m2": 6.382727628886578e-21,
+      "flow_m3_s": 9.925772080951865e-13,
+      "closed_form_k_m2": 6.351269516090469e-21,
+      "carbonate_mol": 0.004357645008286999,
+      "carbonate_g": 0.3674061235837017,
+      "terminal_relative_numerical_error": 0.0049530432799949065
+    },
+    "fine": {
+      "elements": 8,
+      "steps": 512,
+      "retention": 1.0,
+      "strain_pct": 0.01209589884975918,
+      "shortening_um": 0.5926990436381998,
+      "k_m2": 6.366959976318507e-21,
+      "flow_m3_s": 9.901251823353217e-13,
+      "closed_form_k_m2": 6.351269516090469e-21,
+      "carbonate_mol": 0.004358914812972264,
+      "carbonate_g": 0.3675131846261305,
+      "terminal_relative_numerical_error": 0.002470444717908249
+    },
+    "no_reaction": {
+      "elements": 4,
+      "steps": 128,
+      "retention": 0.0,
+      "strain_pct": -2.414449388175716e-08,
+      "shortening_um": -1.1830802002061008e-06,
+      "k_m2": 3.100000000000155e-17,
+      "flow_m3_s": 4.820806282206956e-09,
+      "closed_form_k_m2": 3.1e-17,
+      "carbonate_mol": 0.0,
+      "carbonate_g": 0.0,
+      "terminal_relative_numerical_error": 5.0182080713057076e-14
+    }
+  },
+  "analytical_pressure_and_capture_sensitivity": {
+    "late_pressure_increase": 4.7571169996743255e-20,
+    "early_pressure_increase": 3.402789494716017e-21,
+    "ten_percent_carbon_retained": 6.339579857295882e-20
+  }
+}

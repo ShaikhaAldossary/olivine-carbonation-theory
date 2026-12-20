@@ -1,0 +1,43 @@
+{
+  "free_pore": {
+    "strain_pct": 0.012095898849759177,
+    "strain_error_pp": -0.13790410115024082,
+    "strain_relative_error_pct": -91.93606743349389,
+    "k_m2": 6.366959976318507e-21,
+    "k_relative_error_pct": -68.16520011840747,
+    "k_log10_error": -0.4970978758329101,
+    "observed_to_predicted_k": 3.1412165420214198,
+    "cumulative_strain_pct_trace": {
+      "visible_columns": 209,
+      "mae": 0.13043048271537136
+    },
+    "k_trace": {
+      "visible_columns": 319,
+      "mae": 0.8098811771317793
+    }
+  },
+  "contact": {
+    "strain_pct": 0.11918004284487345,
+    "strain_error_pp": -0.030819957155126546,
+    "strain_relative_error_pct": -20.5466381034177,
+    "k_m2": 6.366959976318507e-21,
+    "k_relative_error_pct": -68.16520011840747,
+    "k_log10_error": -0.4970978758329101,
+    "observed_to_predicted_k": 3.1412165420214198,
+    "cumulative_strain_pct_trace": {
+      "visible_columns": 209,
+      "mae": 0.038713016074903996
+    },
+    "k_trace": {
+      "visible_columns": 319,
+      "mae": 0.8098811771316239
+    }
+  },
+  "mineral_audit": {
+    "observed_mag_g": 0.5339834,
+    "model_mag_g": 0.3675131846261305,
+    "donor_coefficient": 25.03737962521673,
+    "implied_ol11_coefficient": 14.908918691619107,
+    "k_if_measured_inventory_is_inserted": 1.3603777971823948e-22
+  }
+}
