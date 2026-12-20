@@ -1,0 +1,104 @@
+{
+  "specimens": {
+    "5": {
+      "target_k": 4.5e-21,
+      "gross_fill": 0.3941940470048296,
+      "exponential_k": 4.5000000000000034e-21,
+      "series_k": 4.5e-21,
+      "exponential_log10_error": 3.857309866213147e-16,
+      "series_log10_error": 0.0,
+      "posttest_mag_g": 0.45692119999999997,
+      "apparent_olivine_loss_g": 1.2477975999999997,
+      "reaction_only_olivine_loss_at_observed_mag_g": 0.3812210851636165,
+      "serpentine_gain_g": 0.6481793,
+      "donor_partition_serp_gain_at_observed_mag_g": 0.6481793,
+      "donor_partition_olivine_loss_at_observed_mag_g": 0.8748429187551506
+    },
+    "6": {
+      "target_k": 1.3e-20,
+      "gross_fill": 0.2978742975893275,
+      "exponential_k": 5.422045262192849e-20,
+      "series_k": 6.1147406656207e-21,
+      "exponential_log10_error": 0.6202197863597152,
+      "series_log10_error": -0.3275653095572971,
+      "posttest_mag_g": 0.40141920000000003,
+      "apparent_olivine_loss_g": 1.4004887,
+      "reaction_only_olivine_loss_at_observed_mag_g": 0.33491434196861697,
+      "serpentine_gain_g": 0.7734649,
+      "donor_partition_serp_gain_at_observed_mag_g": 0.5694452699120988,
+      "donor_partition_olivine_loss_at_observed_mag_g": 0.768576167121065
+    },
+    "7": {
+      "target_k": 2.4e-21,
+      "gross_fill": 0.45225515235829966,
+      "exponential_k": 2.9011588634864408e-21,
+      "series_k": 4.090305865481036e-21,
+      "exponential_log10_error": 0.0823602691132942,
+      "series_log10_error": 0.23154454324534252,
+      "posttest_mag_g": 0.5008687,
+      "apparent_olivine_loss_g": 1.2614109999999998,
+      "reaction_only_olivine_loss_at_observed_mag_g": 0.41788761243402556,
+      "serpentine_gain_g": 0.6138872999999999,
+      "donor_partition_serp_gain_at_observed_mag_g": 0.7105223468683659,
+      "donor_partition_olivine_loss_at_observed_mag_g": 0.9589868787464838
+    },
+    "8": {
+      "target_k": 2.4e-20,
+      "gross_fill": 0.20662493568569407,
+      "exponential_k": 4.249180971308827e-19,
+      "series_k": 8.95183645006797e-21,
+      "exponential_log10_error": 1.2480939862400213,
+      "series_log10_error": -0.42829910267319804,
+      "posttest_mag_g": 0.2308394,
+      "apparent_olivine_loss_g": 1.0831323,
+      "reaction_only_olivine_loss_at_observed_mag_g": 0.19259523647954646,
+      "serpentine_gain_g": 0.6290214000000001,
+      "donor_partition_serp_gain_at_observed_mag_g": 0.32746416822948904,
+      "donor_partition_olivine_loss_at_observed_mag_g": 0.4419760222543575
+    },
+    "11": {
+      "target_k": 2e-20,
+      "gross_fill": 0.49272588856781246,
+      "exponential_k": 1.3603777971823948e-22,
+      "series_k": 3.8284261456170516e-21,
+      "exponential_log10_error": -2.167370460494929,
+      "series_log10_error": -0.7180097221523608,
+      "posttest_mag_g": 0.5339834,
+      "apparent_olivine_loss_g": 1.2212567000000003,
+      "reaction_only_olivine_loss_at_observed_mag_g": 0.4455160566140453,
+      "serpentine_gain_g": 0.6763876999999999,
+      "donor_partition_serp_gain_at_observed_mag_g": 0.7574981997412683,
+      "donor_partition_olivine_loss_at_observed_mag_g": 1.0223898480149294
+    },
+    "OL6_OL7_mean_abs_log10_exponential": 0.3512900277365047,
+    "OL6_OL7_mean_abs_log10_series": 0.27955492640131985
+  },
+  "temporal": {
+    "n_visible": 319,
+    "below_nominal_pressure_rows": 224,
+    "equivalent_ramp_capture_25_50_median": 0.11612916478418164,
+    "equivalent_ramp_capture_at_table_endpoint": 0.3174236297886354,
+    "band_rows": 39,
+    "band_median_required_mpa": 0.010193506233662698,
+    "band_max_after_pixel_time_viscosity_perturbation_mpa": 0.014680750730336856,
+    "flow_integral_diagnostic": {
+      "minimum": {
+        "pumped_ml": 7.086281310326942,
+        "complete_capture_mag_g": 0.73850280865591,
+        "fraction_required_for_observed_mag": 0.7230621112624616
+      },
+      "ramp": {
+        "pumped_ml": 18.128085595843054,
+        "complete_capture_mag_g": 1.889233794398598,
+        "fraction_required_for_observed_mag": 0.2826454838904591
+      },
+      "maximum": {
+        "pumped_ml": 99.20793834457719,
+        "complete_capture_mag_g": 10.339039321182739,
+        "fraction_required_for_observed_mag": 0.05164729366160441
+      }
+    },
+    "closed_form_k_ramp": 6.351269516090467e-21,
+    "mesh_k": 6.366959976318507e-21
+  }
+}

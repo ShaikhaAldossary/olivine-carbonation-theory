@@ -1,0 +1,58 @@
+{
+  "added_resistance_coefficient_per_m2": 2.1033917524841705e+21,
+  "contact": 0.06611447057821192,
+  "cases": {
+    "coarse": {
+      "elements": 2,
+      "steps": 128,
+      "retention": 1.0,
+      "strain_pct": 0.005221915080371422,
+      "shortening_um": 0.25587383893819965,
+      "k_m2": 1.2251840529375868e-20,
+      "flow_m3_s": 1.9052822513745175e-12,
+      "closed_form_k_m2": 1.2248807700117168e-20,
+      "carbonate_mol": 0.0019784911569240113,
+      "carbonate_g": 0.16681252491373416,
+      "terminal_relative_numerical_error": 0.0002476019979211763
+    },
+    "primary": {
+      "elements": 4,
+      "steps": 256,
+      "retention": 1.0,
+      "strain_pct": 0.005222593348602046,
+      "shortening_um": 0.2559070740815002,
+      "k_m2": 1.2250312085719774e-20,
+      "flow_m3_s": 1.9050445632848627e-12,
+      "closed_form_k_m2": 1.2248807700117168e-20,
+      "carbonate_mol": 0.0019787381068658424,
+      "carbonate_g": 0.1668333460041798,
+      "terminal_relative_numerical_error": 0.00012281894200949495
+    },
+    "fine": {
+      "elements": 8,
+      "steps": 512,
+      "retention": 1.0,
+      "strain_pct": 0.0052229285550408275,
+      "shortening_um": 0.2559234991970006,
+      "k_m2": 1.2249556860861188e-20,
+      "flow_m3_s": 1.904927118357677e-12,
+      "closed_form_k_m2": 1.2248807700117168e-20,
+      "carbonate_mol": 0.001978860150334803,
+      "carbonate_g": 0.16684363585517825,
+      "terminal_relative_numerical_error": 6.116193203142828e-05
+    },
+    "no_reaction": {
+      "elements": 4,
+      "steps": 128,
+      "retention": 0.0,
+      "strain_pct": -2.414449388175716e-08,
+      "shortening_um": -1.1830802002061008e-06,
+      "k_m2": 3.100000000000155e-17,
+      "flow_m3_s": 4.820806282206956e-09,
+      "closed_form_k_m2": 3.1e-17,
+      "carbonate_mol": 0.0,
+      "carbonate_g": 0.0,
+      "terminal_relative_numerical_error": 5.0182080713057076e-14
+    }
+  }
+}
