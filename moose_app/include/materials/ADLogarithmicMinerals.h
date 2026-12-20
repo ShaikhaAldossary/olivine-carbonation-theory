@@ -16,9 +16,11 @@ protected:
  const ADMaterialProperty<Real> & _p;
  const ADMaterialProperty<RealVectorValue> * _E;
  const std::vector<Real> _phi0, _rho0, _K, _Ks, _G;
+ const std::vector<Real> _incipient_bulk;
  const Real _epsilon;
  std::vector<const ADMaterialProperty<Real> *> _fractions;
- std::vector<ADMaterialProperty<Real> *> _densities, _roots;
+ std::vector<ADMaterialProperty<Real> *> _densities, _roots, _phase_pressures;
  ADMaterialProperty<RankTwoTensor> & _P;
  ADMaterialProperty<Real> & _B;
 };
+
