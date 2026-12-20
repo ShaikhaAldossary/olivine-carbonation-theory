@@ -14,6 +14,8 @@ protected:
   const ADMaterialProperty<RankTwoTensor> & _base;
   const ADMaterialProperty<RankTwoTensor> & _F;
   const MaterialProperty<RankTwoTensor> & _old_F;
+  const ADMaterialProperty<RankTwoTensor> & _minerals;
+  const Real _scale;
   const Real _viscosity;
   const Real _hold_end;
   ADMaterialProperty<RankTwoTensor> & _P;
