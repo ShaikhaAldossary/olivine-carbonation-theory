@@ -1,0 +1,338 @@
+{
+  "high_window_observed_um": 32.23733003708281,
+  "observed_external": {
+    "span_um": 77.78094988733385,
+    "mean_width_um": 42.58756578960742,
+    "mean_window_recovery_um": 6.724351050679854
+  },
+  "10.0": {
+    "0.94": {
+      "0.0": {
+        "feasible": true,
+        "min_external_recovery_um": 17.73212799709066,
+        "total_equilibrium_compliance_um_per_MPa": 0.44302544016721,
+        "components": [
+          [
+            "2.601 min",
+            0.06302
+          ],
+          [
+            "2.716 min",
+            0.38001
+          ]
+        ],
+        "inferred_previous_high_hold_um": 5.287825525871364,
+        "high_hold_constrained_min_um": 17.73212799709066
+      },
+      "2.0": {
+        "feasible": true,
+        "min_external_recovery_um": 15.53787024798751,
+        "total_equilibrium_compliance_um_per_MPa": 0.4548072523462555,
+        "components": [
+          [
+            "2.283 min",
+            0.10028
+          ],
+          [
+            "2.384 min",
+            0.35452
+          ]
+        ],
+        "inferred_previous_high_hold_um": 3.850372945492633,
+        "high_hold_constrained_min_um": 15.53787024798751
+      }
+    },
+    "1.04": {
+      "0.0": {
+        "feasible": true,
+        "min_external_recovery_um": 21.25192574335728,
+        "total_equilibrium_compliance_um_per_MPa": 0.39329790920771235,
+        "components": [
+          [
+            "3.525 min",
+            0.03147
+          ],
+          [
+            "3.682 min",
+            0.36183
+          ]
+        ],
+        "inferred_previous_high_hold_um": 9.232982323125068,
+        "high_hold_constrained_min_um": 21.25192574335728
+      },
+      "2.0": {
+        "feasible": true,
+        "min_external_recovery_um": 18.503807309034748,
+        "total_equilibrium_compliance_um_per_MPa": 0.39448852963079883,
+        "components": [
+          [
+            "3.094 min",
+            0.26757
+          ],
+          [
+            "3.232 min",
+            0.12692
+          ]
+        ],
+        "inferred_previous_high_hold_um": 6.686747212895382,
+        "high_hold_constrained_min_um": 18.503807309034748
+      }
+    },
+    "1.14": {
+      "0.0": {
+        "feasible": true,
+        "min_external_recovery_um": 27.093276035749348,
+        "total_equilibrium_compliance_um_per_MPa": 0.38569682057705523,
+        "components": [
+          [
+            "5.443 min",
+            0.04428
+          ],
+          [
+            "5.685 min",
+            0.34141
+          ]
+        ],
+        "inferred_previous_high_hold_um": 18.686906399790423,
+        "high_hold_constrained_min_um": 27.093276035749348
+      },
+      "2.0": {
+        "feasible": true,
+        "min_external_recovery_um": 22.969826996128546,
+        "total_equilibrium_compliance_um_per_MPa": 0.3623009092268406,
+        "components": [
+          [
+            "4.575 min",
+            0.33126
+          ],
+          [
+            "4.778 min",
+            0.03104
+          ]
+        ],
+        "inferred_previous_high_hold_um": 12.767481310064499,
+        "high_hold_constrained_min_um": 22.969826996128546
+      }
+    }
+  },
+  "60.0": {
+    "0.94": {
+      "0.0": {
+        "feasible": true,
+        "min_external_recovery_um": 17.734829774273315,
+        "total_equilibrium_compliance_um_per_MPa": 0.4430776773400301,
+        "components": [
+          [
+            "2.653 min",
+            0.30236
+          ],
+          [
+            "2.802 min",
+            0.14071
+          ]
+        ],
+        "inferred_previous_high_hold_um": 5.292913864228385,
+        "high_hold_constrained_min_um": 17.734829774273315
+      },
+      "2.0": {
+        "feasible": true,
+        "min_external_recovery_um": 15.537890701465699,
+        "total_equilibrium_compliance_um_per_MPa": 0.45480765508033705,
+        "components": [
+          [
+            "2.251 min",
+            0.05739
+          ],
+          [
+            "2.378 min",
+            0.39741
+          ]
+        ],
+        "inferred_previous_high_hold_um": 3.8503890158265555,
+        "high_hold_constrained_min_um": 15.537890701465699
+      }
+    },
+    "1.04": {
+      "0.0": {
+        "feasible": true,
+        "min_external_recovery_um": 21.252434854142653,
+        "total_equilibrium_compliance_um_per_MPa": 0.3933073355846112,
+        "components": [
+          [
+            "3.488 min",
+            0.0291
+          ],
+          [
+            "3.684 min",
+            0.3642
+          ]
+        ],
+        "inferred_previous_high_hold_um": 9.234145916123525,
+        "high_hold_constrained_min_um": 21.252434854142653
+      },
+      "2.0": {
+        "feasible": true,
+        "min_external_recovery_um": 18.502370250619997,
+        "total_equilibrium_compliance_um_per_MPa": 0.394461220737558,
+        "components": [
+          [
+            "3.126 min",
+            0.36745
+          ],
+          [
+            "3.302 min",
+            0.02701
+          ]
+        ],
+        "inferred_previous_high_hold_um": 6.683734613879392,
+        "high_hold_constrained_min_um": 18.502370250619997
+      }
+    },
+    "1.14": {
+      "0.0": {
+        "feasible": true,
+        "min_external_recovery_um": 27.09641494920606,
+        "total_equilibrium_compliance_um_per_MPa": 0.3857510413542526,
+        "components": [
+          [
+            "5.403 min",
+            0.06118
+          ],
+          [
+            "5.707 min",
+            0.32457
+          ]
+        ],
+        "inferred_previous_high_hold_um": 18.695219389159227,
+        "high_hold_constrained_min_um": 27.09641494920607
+      },
+      "2.0": {
+        "feasible": true,
+        "min_external_recovery_um": 22.969121813679767,
+        "total_equilibrium_compliance_um_per_MPa": 0.3622884953243187,
+        "components": [
+          [
+            "4.585 min",
+            0.35253
+          ],
+          [
+            "4.843 min",
+            0.00976
+          ]
+        ],
+        "inferred_previous_high_hold_um": 12.76570555101734,
+        "high_hold_constrained_min_um": 22.96912181367977
+      }
+    }
+  },
+  "600.0": {
+    "0.94": {
+      "0.0": {
+        "feasible": true,
+        "min_external_recovery_um": 4.50571471025623,
+        "total_equilibrium_compliance_um_per_MPa": 12.57882328390151,
+        "components": [
+          [
+            "0.3181 min",
+            0.41795
+          ],
+          [
+            "600 min",
+            12.16087
+          ]
+        ],
+        "inferred_previous_high_hold_um": 219.6695453458672,
+        "high_hold_constrained_min_um": 15.00645151735965
+      },
+      "2.0": {
+        "feasible": true,
+        "min_external_recovery_um": 4.2344973200499485,
+        "total_equilibrium_compliance_um_per_MPa": 11.803136374097683,
+        "components": [
+          [
+            "0.3181 min",
+            0.44733
+          ],
+          [
+            "600 min",
+            11.3558
+          ]
+        ],
+        "inferred_previous_high_hold_um": 205.12714618277772,
+        "high_hold_constrained_min_um": 12.767558452145579
+      }
+    },
+    "1.04": {
+      "0.0": {
+        "feasible": true,
+        "min_external_recovery_um": 4.624791681230801,
+        "total_equilibrium_compliance_um_per_MPa": 12.948238017958449,
+        "components": [
+          [
+            "0.3181 min",
+            0.32008
+          ],
+          [
+            "600 min",
+            12.62816
+          ]
+        ],
+        "inferred_previous_high_hold_um": 228.11055520049862,
+        "high_hold_constrained_min_um": 18.35251609618504
+      },
+      "2.0": {
+        "feasible": true,
+        "min_external_recovery_um": 4.353574291024519,
+        "total_equilibrium_compliance_um_per_MPa": 12.172551108154622,
+        "components": [
+          [
+            "0.3181 min",
+            0.34945
+          ],
+          [
+            "600 min",
+            11.8231
+          ]
+        ],
+        "inferred_previous_high_hold_um": 213.56815603740918,
+        "high_hold_constrained_min_um": 15.422231176000633
+      }
+    },
+    "1.14": {
+      "0.0": {
+        "feasible": true,
+        "min_external_recovery_um": 4.74386865220537,
+        "total_equilibrium_compliance_um_per_MPa": 13.317652752015384,
+        "components": [
+          [
+            "0.3181 min",
+            0.2222
+          ],
+          [
+            "600 min",
+            13.09546
+          ]
+        ],
+        "inferred_previous_high_hold_um": 236.55156505513003,
+        "high_hold_constrained_min_um": 24.463410395557464
+      },
+      "2.0": {
+        "feasible": true,
+        "min_external_recovery_um": 4.472651261999088,
+        "total_equilibrium_compliance_um_per_MPa": 12.541965842211557,
+        "components": [
+          [
+            "0.3181 min",
+            0.25157
+          ],
+          [
+            "600 min",
+            12.29039
+          ]
+        ],
+        "inferred_previous_high_hold_um": 222.00916589204058,
+        "high_hold_constrained_min_um": 19.715028417742634
+      }
+    }
+  }
+}

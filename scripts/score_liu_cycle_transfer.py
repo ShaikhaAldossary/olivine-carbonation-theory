@@ -48,7 +48,8 @@ def main():
             u=np.interp(p,x,up);d=np.interp(p,x,down)
             center=(p>=98)&(p<=102)
             off=np.median(z[center]-d[center])
-            result.update(paired_rows=len(p),aligned_loading_mae_um=float(np.mean(abs(u+off-y))),
+            result.update(paired_rows=len(p),paired_row_simulated_median_width_um=float(np.median(d-u)),
+                          aligned_loading_mae_um=float(np.mean(abs(u+off-y))),
                           aligned_return_mae_um=float(np.mean(abs(d+off-z))),
                           width_mae_um=float(np.mean(abs((d-u)-(z-y)))))
         out['comparisons'][name]=result

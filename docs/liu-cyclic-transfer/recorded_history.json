@@ -1,0 +1,60 @@
+{
+  "dry_load_record": {
+    "total_lower_MPa": 3.896103896103896,
+    "total_upper_MPa": 249.83766233766232,
+    "lower_dwell_min": 6.422976501305483,
+    "measured_up_MPa_per_min": 24.870129870129897,
+    "blue_columns": 243,
+    "total_columns": 244
+  },
+  "wet_load_record": {
+    "total_lower_MPa": 25.3125,
+    "total_upper_MPa": 250.0,
+    "lower_dwell_min": 10.680628272251308,
+    "measured_up_MPa_per_min": 22.577445652173914,
+    "blue_columns": 294,
+    "total_columns": 295
+  },
+  "observed_OL9_recovery_um": 5.933250927070457,
+  "recorded_donor": {
+    "dry_tau_min": 2.3230580229008506,
+    "wet_tau_min": 3.7597046714723636,
+    "equilibrium_gain_GPa": 1.043778807996974
+  },
+  "OL9_unchanged_parameters": {
+    "tau_min": 3.692272041194764,
+    "wet_span_um": 72.223619290156,
+    "wet_width_um": 27.097249891933615,
+    "low_hold_recovery_um": 13.707630650639715
+  },
+  "OL9_recorded_joint": {
+    "tau_min": 3.7597046714723636,
+    "wet_span_um": 77.52260059057153,
+    "wet_width_um": 42.72159424859041,
+    "low_hold_recovery_um": 21.906872006340983
+  },
+  "OL6_unchanged_parameters": {
+    "tau_min": 1.9568565805672105,
+    "wet_span_um": 81.15549284299311,
+    "wet_width_um": 26.850545502661276,
+    "low_hold_recovery_um": 9.347956867177245
+  },
+  "OL6_recorded_joint": {
+    "tau_min": 2.7953556914415962,
+    "wet_span_um": 87.06854158099753,
+    "wet_width_um": 50.153349782576186,
+    "low_hold_recovery_um": 21.719359901594892
+  },
+  "OL11_unchanged_parameters": {
+    "tau_min": 1.8536030789939213,
+    "wet_span_um": 77.42214533831799,
+    "wet_width_um": 20.39121562470862,
+    "low_hold_recovery_um": 6.8494919628562485
+  },
+  "OL11_recorded_joint": {
+    "tau_min": 2.695443316943049,
+    "wet_span_um": 81.68941830895679,
+    "wet_width_um": 37.71430183165131,
+    "low_hold_recovery_um": 15.969466600274473
+  }
+}

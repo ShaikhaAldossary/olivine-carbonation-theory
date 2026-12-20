@@ -1,0 +1,17 @@
+{
+  "OL11": {
+    "max_length_difference_um": 1.3589351866016841e-09,
+    "dissipated_J_per_m3": 1274346.8022677547,
+    "steps": 731
+  },
+  "OL11_joint": {
+    "max_length_difference_um": 2.0112023157992094e-09,
+    "dissipated_J_per_m3": 2120491.4581354125,
+    "steps": 731
+  },
+  "OL11_zero": {
+    "max_length_difference_um": 1.6864287744056128e-11,
+    "dissipated_J_per_m3": 0.0,
+    "steps": 377
+  }
+}

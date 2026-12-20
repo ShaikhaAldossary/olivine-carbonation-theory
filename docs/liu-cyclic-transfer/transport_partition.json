@@ -1,0 +1,334 @@
+{
+  "640.0": {
+    "sheltered": {
+      "connected_coefficient": 102.60725251208476,
+      "gradient_fraction": 1.6640754253850585,
+      "specimens": {
+        "OL5": {
+          "advected_carbonate_g": 0.11149416111558198,
+          "diffusive_carbonate_g": 0.34542703888441806,
+          "total_carbonate_g": 0.4569212000000001,
+          "observed_carbonate_g": 0.4569212,
+          "carbonate_error_pct": 2.220446049250313e-14,
+          "k_m2": 4.5000000000000034e-21,
+          "observed_k_m2": 4.5e-21,
+          "k_error_pct": 8.881784197001252e-14,
+          "log_k_error": 3.857309866213147e-16
+        },
+        "OL6": {
+          "advected_carbonate_g": 0.1343752644304167,
+          "diffusive_carbonate_g": 0.5336957680422317,
+          "total_carbonate_g": 0.6680710324726484,
+          "observed_carbonate_g": 0.4014192,
+          "carbonate_error_pct": 66.42727414947976,
+          "k_m2": 3.3862246425250192e-21,
+          "observed_k_m2": 1.3e-20,
+          "k_error_pct": -73.95211813442293,
+          "log_k_error": -0.5842275864332585
+        },
+        "OL7": {
+          "advected_carbonate_g": 0.1151325278338722,
+          "diffusive_carbonate_g": 0.2580939533620765,
+          "total_carbonate_g": 0.37322648119594876,
+          "observed_carbonate_g": 0.5008687,
+          "carbonate_error_pct": -25.484167568077464,
+          "k_m2": 5.5932217791724394e-21,
+          "observed_k_m2": 2.4e-21,
+          "k_error_pct": 133.05090746551832,
+          "log_k_error": 0.3674507983499167
+        },
+        "OL11": {
+          "advected_carbonate_g": 0.10460002210385738,
+          "diffusive_carbonate_g": 1.6251901404758302,
+          "total_carbonate_g": 1.7297901625796877,
+          "observed_carbonate_g": 0.5339834,
+          "carbonate_error_pct": 223.94081212631102,
+          "k_m2": 1.5500247383516826e-21,
+          "observed_k_m2": 2e-20,
+          "k_error_pct": -92.24987630824158,
+          "log_k_error": -1.1106913661105335,
+          "figure4_log_mae": 1.4224767618931342
+        }
+      }
+    },
+    "equal": {
+      "connected_coefficient": 25.03737962521673,
+      "gradient_fraction": 0.7004156588552369,
+      "specimens": {
+        "OL5": {
+          "advected_carbonate_g": 0.31152964903068775,
+          "diffusive_carbonate_g": 0.14539155096930714,
+          "total_carbonate_g": 0.4569211999999949,
+          "observed_carbonate_g": 0.4569212,
+          "carbonate_error_pct": -1.1102230246251565e-12,
+          "k_m2": 4.500000000000507e-21,
+          "observed_k_m2": 4.5e-21,
+          "k_error_pct": 1.1257661469699087e-11,
+          "log_k_error": 4.88914025542489e-14
+        },
+        "OL6": {
+          "advected_carbonate_g": 0.3587497235177062,
+          "diffusive_carbonate_g": 0.2246345732285867,
+          "total_carbonate_g": 0.5833842967462929,
+          "observed_carbonate_g": 0.4014192,
+          "carbonate_error_pct": 45.33044177914083,
+          "k_m2": 1.8447015994373237e-21,
+          "observed_k_m2": 1.3e-20,
+          "k_error_pct": -85.80998769663597,
+          "log_k_error": -0.8480172279899685
+        },
+        "OL7": {
+          "advected_carbonate_g": 0.34700157033731693,
+          "diffusive_carbonate_g": 0.10863272399375867,
+          "total_carbonate_g": 0.4556342943310756,
+          "observed_carbonate_g": 0.5008687,
+          "carbonate_error_pct": -9.03119034368176,
+          "k_m2": 8.066644453401059e-21,
+          "observed_k_m2": 2.4e-21,
+          "k_error_pct": 236.11018555837745,
+          "log_k_error": 0.5264816736261924
+        },
+        "OL11": {
+          "advected_carbonate_g": 0.18747647705734696,
+          "diffusive_carbonate_g": 0.6840486949340142,
+          "total_carbonate_g": 0.8715251719913613,
+          "observed_carbonate_g": 0.5339834,
+          "carbonate_error_pct": 63.21203467961014,
+          "k_m2": 5.584020302092012e-26,
+          "observed_k_m2": 2e-20,
+          "k_error_pct": -99.9997207989849,
+          "log_k_error": -5.554083007060606,
+          "figure4_log_mae": 3.223518892977509
+        }
+      }
+    }
+  },
+  "1567.044": {
+    "sheltered": {
+      "connected_coefficient": 41.90605334050469,
+      "gradient_fraction": 0.36187690328420974,
+      "specimens": {
+        "OL5": {
+          "advected_carbonate_g": 0.2729942008676831,
+          "diffusive_carbonate_g": 0.18392699913231697,
+          "total_carbonate_g": 0.4569212000000001,
+          "observed_carbonate_g": 0.4569212,
+          "carbonate_error_pct": 2.220446049250313e-14,
+          "k_m2": 4.5000000000000034e-21,
+          "observed_k_m2": 4.5e-21,
+          "k_error_pct": 8.881784197001252e-14,
+          "log_k_error": 3.857309866213147e-16
+        },
+        "OL6": {
+          "advected_carbonate_g": 0.32901873571241613,
+          "diffusive_carbonate_g": 0.28417306700321765,
+          "total_carbonate_g": 0.6131918027156339,
+          "observed_carbonate_g": 0.4014192,
+          "carbonate_error_pct": 52.75597248851922,
+          "k_m2": 3.3862246425250192e-21,
+          "observed_k_m2": 1.3e-20,
+          "k_error_pct": -73.95211813442293,
+          "log_k_error": -0.5842275864332585
+        },
+        "OL7": {
+          "advected_carbonate_g": 0.28190276616639454,
+          "diffusive_carbonate_g": 0.13742539231842474,
+          "total_carbonate_g": 0.4193281584848193,
+          "observed_carbonate_g": 0.5008687,
+          "carbonate_error_pct": -16.279823737274988,
+          "k_m2": 5.593221779172449e-21,
+          "observed_k_m2": 2.4e-21,
+          "k_error_pct": 133.05090746551872,
+          "log_k_error": 0.36745079834991745
+        },
+        "OL11": {
+          "advected_carbonate_g": 0.23295774719738915,
+          "diffusive_carbonate_g": 0.35342074422337894,
+          "total_carbonate_g": 0.5863784914207681,
+          "observed_carbonate_g": 0.5339834,
+          "carbonate_error_pct": 9.812119893758542,
+          "k_m2": 3.794971105657405e-21,
+          "observed_k_m2": 2e-20,
+          "k_error_pct": -81.02514447171298,
+          "log_k_error": -0.7218215220731458,
+          "figure4_log_mae": 1.0344587239687806
+        }
+      }
+    },
+    "equal": {
+      "connected_coefficient": 25.03737962521673,
+      "gradient_fraction": 0.12092383530326421,
+      "specimens": {
+        "OL5": {
+          "advected_carbonate_g": 0.3954606371703457,
+          "diffusive_carbonate_g": 0.06146056282965434,
+          "total_carbonate_g": 0.4569212,
+          "observed_carbonate_g": 0.4569212,
+          "carbonate_error_pct": 0.0,
+          "k_m2": 4.500000000000012e-21,
+          "observed_k_m2": 4.5e-21,
+          "k_error_pct": 2.6645352591003757e-13,
+          "log_k_error": 1.157192959863943e-15
+        },
+        "OL6": {
+          "advected_carbonate_g": 0.46622109008897483,
+          "diffusive_carbonate_g": 0.09495852550979862,
+          "total_carbonate_g": 0.5611796155987734,
+          "observed_carbonate_g": 0.4014192,
+          "carbonate_error_pct": 39.79889741167673,
+          "k_m2": 2.786704343868407e-21,
+          "observed_k_m2": 1.3e-20,
+          "k_error_pct": -78.56381273947379,
+          "log_k_error": -0.6688524577369354
+        },
+        "OL7": {
+          "advected_carbonate_g": 0.4204895456023224,
+          "diffusive_carbonate_g": 0.04592170806255702,
+          "total_carbonate_g": 0.46641125366487945,
+          "observed_carbonate_g": 0.5008687,
+          "carbonate_error_pct": -6.87953675985753,
+          "k_m2": 6.322405457708333e-21,
+          "observed_k_m2": 2.4e-21,
+          "k_error_pct": 163.43356073784722,
+          "log_k_error": 0.42067110211700465
+        },
+        "OL11": {
+          "advected_carbonate_g": 0.3024673092346264,
+          "diffusive_carbonate_g": 0.11809814740693825,
+          "total_carbonate_g": 0.42056545664156464,
+          "observed_carbonate_g": 0.5339834,
+          "carbonate_error_pct": -21.23997550456349,
+          "k_m2": 1.869106988417971e-21,
+          "observed_k_m2": 2e-20,
+          "k_error_pct": -90.65446505791014,
+          "log_k_error": -1.0293958343869658,
+          "figure4_log_mae": 1.0810042738074024
+        }
+      }
+    }
+  },
+  "1876.059": {
+    "sheltered": {
+      "connected_coefficient": 35.003504546689605,
+      "gradient_fraction": 0.2137992876735552,
+      "specimens": {
+        "OL5": {
+          "advected_carbonate_g": 0.32682754745171677,
+          "diffusive_carbonate_g": 0.13009365254828328,
+          "total_carbonate_g": 0.4569212000000001,
+          "observed_carbonate_g": 0.4569212,
+          "carbonate_error_pct": 2.220446049250313e-14,
+          "k_m2": 4.5000000000000034e-21,
+          "observed_k_m2": 4.5e-21,
+          "k_error_pct": 8.881784197001252e-14,
+          "log_k_error": 3.857309866213147e-16
+        },
+        "OL6": {
+          "advected_carbonate_g": 0.3938998928064159,
+          "diffusive_carbonate_g": 0.20099883332354623,
+          "total_carbonate_g": 0.5948987261299621,
+          "observed_carbonate_g": 0.4014192,
+          "carbonate_error_pct": 48.19887193486563,
+          "k_m2": 3.3862246425250192e-21,
+          "observed_k_m2": 1.3e-20,
+          "k_error_pct": -73.95211813442293,
+          "log_k_error": -0.5842275864332585
+        },
+        "OL7": {
+          "advected_carbonate_g": 0.33749284561056864,
+          "diffusive_carbonate_g": 0.09720253863720746,
+          "total_carbonate_g": 0.4346953842477761,
+          "observed_carbonate_g": 0.5008687,
+          "carbonate_error_pct": -13.21170912700751,
+          "k_m2": 5.5932217791724394e-21,
+          "observed_k_m2": 2.4e-21,
+          "k_error_pct": 133.05090746551832,
+          "log_k_error": 0.3674507983499167
+        },
+        "OL11": {
+          "advected_carbonate_g": 0.27332444246387977,
+          "diffusive_carbonate_g": 0.2088033325096524,
+          "total_carbonate_g": 0.4821277749735321,
+          "observed_carbonate_g": 0.5339834,
+          "carbonate_error_pct": -9.711093083880106,
+          "k_m2": 4.543214304586803e-21,
+          "observed_k_m2": 2e-20,
+          "k_error_pct": -77.28392847706598,
+          "log_k_error": -0.6436667725838121,
+          "figure4_log_mae": 0.9565666017924764
+        }
+      }
+    },
+    "equal": {
+      "connected_coefficient": 25.03737962521673,
+      "gradient_fraction": 0.06817078292633007,
+      "specimens": {
+        "OL5": {
+          "advected_carbonate_g": 0.4154403033868689,
+          "diffusive_carbonate_g": 0.041480896613199425,
+          "total_carbonate_g": 0.4569212000000683,
+          "observed_carbonate_g": 0.4569212,
+          "carbonate_error_pct": 1.4943601911454607e-11,
+          "k_m2": 4.499999999993369e-21,
+          "observed_k_m2": 4.5e-21,
+          "k_error_pct": -1.4734879982825078e-10,
+          "log_k_error": -6.399277068052328e-13
+        },
+        "OL6": {
+          "advected_carbonate_g": 0.4931425845745857,
+          "diffusive_carbonate_g": 0.06408930536694159,
+          "total_carbonate_g": 0.5572318899415273,
+          "observed_carbonate_g": 0.4014192,
+          "carbonate_error_pct": 38.81545525015429,
+          "k_m2": 2.998777469090442e-21,
+          "observed_k_m2": 1.3e-20,
+          "k_error_pct": -76.9324810069966,
+          "log_k_error": -0.6369991131334464
+        },
+        "OL7": {
+          "advected_carbonate_g": 0.43740130814171774,
+          "diffusive_carbonate_g": 0.030993429554559252,
+          "total_carbonate_g": 0.468394737696277,
+          "observed_carbonate_g": 0.5008687,
+          "carbonate_error_pct": -6.483527979233472,
+          "k_m2": 6.0451636006445336e-21,
+          "observed_k_m2": 2.4e-21,
+          "k_error_pct": 151.88181669352224,
+          "log_k_error": 0.40119681698323617
+        },
+        "OL11": {
+          "advected_carbonate_g": 0.3281138074917151,
+          "diffusive_carbonate_g": 0.06657780205771222,
+          "total_carbonate_g": 0.3946916095494273,
+          "observed_carbonate_g": 0.5339834,
+          "carbonate_error_pct": -26.085415848240356,
+          "k_m2": 3.398117745323525e-21,
+          "observed_k_m2": 2e-20,
+          "k_error_pct": -83.00941127338237,
+          "log_k_error": -0.7697915724969553,
+          "figure4_log_mae": 0.9535398325650142
+        }
+      }
+    }
+  },
+  "feasible_grid": {
+    "points": 419,
+    "design_points": 441,
+    "k_range_m2": [
+      5.584020302092012e-26,
+      4.543214304586803e-21
+    ],
+    "carbonate_range_g": [
+      0.3946916095494273,
+      1.1164878226289379
+    ]
+  },
+  "passive_bypass_check": {
+    "max_common_absolute_floor_m2": 2.4e-21,
+    "max_common_relative_floor": 9.999999999999999e-06,
+    "max_transferred_relative_floor_m2": 3.0999999999999997e-22,
+    "same_load_OL5_upper_m2": 4.5e-21,
+    "same_load_OL5_fraction_at_OL11_m2": 1.6034482758620687e-21,
+    "shortfall_from_best_grid_k_m2": 1.5456785695413196e-20
+  }
+}

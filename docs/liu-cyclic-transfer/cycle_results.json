@@ -1,0 +1,105 @@
+{
+  "OL9": {
+    "applied_lag_min": 3.692272041194764,
+    "viscosity_GPa_min": 72.29905481081362,
+    "dwell_min": 10.0,
+    "median_width_um": 27.652269373157992,
+    "unloading_span_um": 70.31357622830001
+  },
+  "OL9_joint": {
+    "applied_lag_min": 3.1118471688774383,
+    "viscosity_GPa_min": 37.823149164760636,
+    "dwell_min": 10.0,
+    "median_width_um": 43.351754434752024,
+    "unloading_span_um": 77.59423023464001
+  },
+  "OL6": {
+    "applied_lag_min": 1.9568565805672105,
+    "viscosity_GPa_min": 33.50845565002281,
+    "dwell_min": 10.0,
+    "median_width_um": 28.963208563870012,
+    "unloading_span_um": 79.79450876064999
+  },
+  "OL6_joint": {
+    "applied_lag_min": 2.3778712250344194,
+    "viscosity_GPa_min": 26.130613429799855,
+    "dwell_min": 10.0,
+    "median_width_um": 49.86818443163099,
+    "unloading_span_um": 86.74159455171002
+  },
+  "OL11_coarse": {
+    "applied_lag_min": 1.8536030789939213,
+    "viscosity_GPa_min": 33.491093941724124,
+    "dwell_min": 10.0,
+    "median_width_um": 21.935248542110003,
+    "unloading_span_um": 76.35091993632
+  },
+  "OL11": {
+    "applied_lag_min": 1.8536030789939213,
+    "viscosity_GPa_min": 33.491093941724124,
+    "dwell_min": 10.0,
+    "median_width_um": 22.136034652750027,
+    "unloading_span_um": 76.48031517004
+  },
+  "OL11_zero": {
+    "applied_lag_min": 1.8536030789939213,
+    "viscosity_GPa_min": 0.0,
+    "dwell_min": 10.0,
+    "median_width_um": 0.0,
+    "unloading_span_um": 78.67176783691997
+  },
+  "OL11_no_dwell": {
+    "applied_lag_min": 1.8536030789939213,
+    "viscosity_GPa_min": 33.491093941724124,
+    "dwell_min": 0.0,
+    "median_width_um": 20.762741080970017,
+    "unloading_span_um": 76.45168351651
+  },
+  "OL11_long_dwell": {
+    "applied_lag_min": 1.8536030789939213,
+    "viscosity_GPa_min": 33.491093941724124,
+    "dwell_min": 20.0,
+    "median_width_um": 22.067608757360006,
+    "unloading_span_um": 76.44429705655
+  },
+  "OL11_joint": {
+    "applied_lag_min": 2.292880695538534,
+    "viscosity_GPa_min": 27.388502004287837,
+    "dwell_min": 10.0,
+    "median_width_um": 37.41953792322201,
+    "unloading_span_um": 81.45148821329997
+  },
+  "OL11_joint_coarse": {
+    "applied_lag_min": 2.292880695538534,
+    "viscosity_GPa_min": 27.388502004287837,
+    "dwell_min": 10.0,
+    "median_width_um": 37.04267912408102,
+    "unloading_span_um": 81.25312548453996
+  },
+  "joint_calibration": {
+    "OL9": {
+      "tau_min": 3.1118471688774383,
+      "added_Pa": 899485247.1130434,
+      "scale": 0.8252288152388767,
+      "eta_Pa_h": 630385819.4126773,
+      "dry_tau_min": 2.260337708488458,
+      "dry_equilibrium_compliance_um_MPa": 0.44042335023990775
+    },
+    "OL6": {
+      "tau_min": 2.3778712250344194,
+      "added_Pa": 899485247.1130434,
+      "scale": 0.9155466887820523,
+      "eta_Pa_h": 435510223.8299976,
+      "dry_tau_min": 1.7272030739908844,
+      "dry_equilibrium_compliance_um_MPa": 0.5830760351976036
+    },
+    "OL11": {
+      "tau_min": 2.292880695538534,
+      "added_Pa": 899485247.1130434,
+      "scale": 0.924644468379884,
+      "eta_Pa_h": 456475033.4047973,
+      "dry_tau_min": 1.665468905100691,
+      "dry_equilibrium_compliance_um_MPa": 0.443618243696823
+    }
+  }
+}
