@@ -1,0 +1,57 @@
+{
+  "OL6": {
+    "n": 38,
+    "pressure_range_MPa": [
+      81.0,
+      139.0
+    ],
+    "obs_median_um": 41.851229508196724,
+    "model_median_um": 45.67231986208158,
+    "error_pct": 9.13017466580397,
+    "gap_mae_um": 4.7382747387495705,
+    "delayed_um": 21.31029613332132,
+    "contact_um": 24.36202372876026,
+    "implied_contact_um": 20.540933374875404,
+    "implied_stroke_factor": 0.8431538202069019,
+    "factor_for_width_within_ten_pct": [
+      0.6713650149165196,
+      1.0149426254972844
+    ]
+  },
+  "OL11": {
+    "n": 73,
+    "pressure_range_MPa": [
+      80.28919330289193,
+      139.64992389649925
+    ],
+    "obs_median_um": 21.311475409836078,
+    "model_median_um": 34.48484323304479,
+    "error_pct": 61.81349517044086,
+    "gap_mae_um": 12.859500356279485,
+    "delayed_um": 16.69717646228586,
+    "contact_um": 17.787666770758932,
+    "implied_contact_um": 4.614298947550218,
+    "implied_stroke_factor": 0.2594100174585935,
+    "factor_for_width_within_ten_pct": [
+      0.1395996135169707,
+      0.3792204214002163
+    ]
+  },
+  "OL9_inventory_sensitivity": {
+    "assumed_magnesite_g": 0.2541155908527413,
+    "minerals_only_span_um": 83.98644283467478,
+    "extra_mineral_gain_GPa": 0.13833394827851336,
+    "predictions": {
+      "OL6": {
+        "span_um": 82.45043184249437,
+        "width_um": 46.12693451922124,
+        "change_um": 11.97956815750564
+      },
+      "OL11": {
+        "span_um": 78.09195931689877,
+        "width_um": 34.80301274242308,
+        "change_um": 8.91938998950124
+      }
+    }
+  }
+}

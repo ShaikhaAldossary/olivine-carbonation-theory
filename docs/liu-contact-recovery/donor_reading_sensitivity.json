@@ -1,0 +1,173 @@
+[
+  {
+    "primary_OL11_change_um": 8.904716979862087,
+    "threshold": 75,
+    "low_MPa": 80,
+    "dry_slope_span_um": 84.05970149253733,
+    "wet_slope_span_um": 77.11650009499387,
+    "predictions": {
+      "OL6": {
+        "span_um": 81.35997627022672,
+        "width_um": 45.124769799655894,
+        "change_um": 13.070023729773283
+      },
+      "OL11": {
+        "span_um": 77.28137541173245,
+        "width_um": 34.14239794967526,
+        "change_um": 9.729973894667552
+      }
+    }
+  },
+  {
+    "primary_OL11_change_um": 8.254498319947771,
+    "threshold": 75,
+    "low_MPa": 82,
+    "dry_slope_span_um": 84.05970149253733,
+    "wet_slope_span_um": 77.67164849983105,
+    "predictions": {
+      "OL6": {
+        "span_um": 82.25079953700455,
+        "width_um": 45.369444980809305,
+        "change_um": 12.179200462995453
+      },
+      "OL11": {
+        "span_um": 77.94537152524464,
+        "width_um": 34.25221579529068,
+        "change_um": 9.065977781155368
+      }
+    }
+  },
+  {
+    "primary_OL11_change_um": 8.270798309849056,
+    "threshold": 75,
+    "low_MPa": 84,
+    "dry_slope_span_um": 84.08764687202286,
+    "wet_slope_span_um": 77.67164849983105,
+    "predictions": {
+      "OL6": {
+        "span_um": 82.25153649873292,
+        "width_um": 45.429383779251594,
+        "change_um": 12.178463501267089
+      },
+      "OL11": {
+        "span_um": 77.94586819168805,
+        "width_um": 34.29727301837198,
+        "change_um": 9.065481114711957
+      }
+    }
+  },
+  {
+    "primary_OL11_change_um": 8.339581469484528,
+    "threshold": 95,
+    "low_MPa": 80,
+    "dry_slope_span_um": 84.20700237132095,
+    "wet_slope_span_um": 77.67164849983105,
+    "predictions": {
+      "OL6": {
+        "span_um": 82.2546425565773,
+        "width_um": 45.68533826677452,
+        "change_um": 12.175357443422712
+      },
+      "OL11": {
+        "span_um": 77.94796009475019,
+        "width_um": 34.48968090302,
+        "change_um": 9.06338921164982
+      }
+    }
+  },
+  {
+    "primary_OL11_change_um": 8.539584203009412,
+    "threshold": 95,
+    "low_MPa": 82,
+    "dry_slope_span_um": 84.20700237132095,
+    "wet_slope_span_um": 77.4995673864762,
+    "predictions": {
+      "OL6": {
+        "span_um": 81.9772697238557,
+        "width_um": 45.60856045912524,
+        "change_um": 12.452730276144308
+      },
+      "OL11": {
+        "span_um": 77.7415449137047,
+        "width_um": 34.45524693300203,
+        "change_um": 9.269804392695306
+      }
+    }
+  },
+  {
+    "primary_OL11_change_um": 8.78151188644415,
+    "threshold": 95,
+    "low_MPa": 84,
+    "dry_slope_span_um": 84.48567970956022,
+    "wet_slope_span_um": 77.42028394157973,
+    "predictions": {
+      "OL6": {
+        "span_um": 81.85656084000277,
+        "width_um": 46.16887891697746,
+        "change_um": 12.573439159997235
+      },
+      "OL11": {
+        "span_um": 77.65114344352568,
+        "width_um": 34.88763370202241,
+        "change_um": 9.360205862874324
+      }
+    }
+  },
+  {
+    "primary_OL11_change_um": 9.887589799093348,
+    "threshold": 115,
+    "low_MPa": 80,
+    "dry_slope_span_um": 84.22917669715936,
+    "wet_slope_span_um": 76.33812701734632,
+    "predictions": {
+      "OL6": {
+        "span_um": 80.13240481065125,
+        "width_um": 45.14395093048259,
+        "change_um": 14.297595189348755
+      },
+      "OL11": {
+        "span_um": 76.36118897658281,
+        "width_um": 34.260114455050626,
+        "change_um": 10.650160329817197
+      }
+    }
+  },
+  {
+    "primary_OL11_change_um": 8.719264384282269,
+    "threshold": 115,
+    "low_MPa": 82,
+    "dry_slope_span_um": 84.22917669715936,
+    "wet_slope_span_um": 77.35503296480614,
+    "predictions": {
+      "OL6": {
+        "span_um": 81.7456397926484,
+        "width_um": 45.59165439654083,
+        "change_um": 12.684360207351602
+      },
+      "OL11": {
+        "span_um": 77.5689101101828,
+        "width_um": 34.4620474122774,
+        "change_um": 9.442439196217208
+      }
+    }
+  },
+  {
+    "primary_OL11_change_um": 9.066374382708858,
+    "threshold": 115,
+    "low_MPa": 84,
+    "dry_slope_span_um": 84.75570863630563,
+    "wet_slope_span_um": 77.28978198803294,
+    "predictions": {
+      "OL6": {
+        "span_um": 81.65321901700423,
+        "width_um": 46.68591872531567,
+        "change_um": 12.776780982995774
+      },
+      "OL11": {
+        "span_um": 77.49910609262878,
+        "width_um": 35.294820952775154,
+        "change_um": 9.512243213771228
+      }
+    }
+  }
+]
