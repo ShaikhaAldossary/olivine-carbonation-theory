@@ -1,0 +1,88 @@
+{
+  "band_widths": {
+    "dry_100_110": {
+      "observed_um": 44.4672131147541,
+      "prediction_um": 51.3793132112274,
+      "abs_relative_pct": 15.544261968105843
+    },
+    "dry_125_135": {
+      "observed_um": 44.26229508196722,
+      "prediction_um": 45.30902116722254,
+      "abs_relative_pct": 2.364825600021284
+    },
+    "wet_100_110": {
+      "observed_um": 62.295081967213115,
+      "prediction_um": 49.69234926905477,
+      "abs_relative_pct": 20.230702489148914
+    },
+    "wet_125_135": {
+      "observed_um": 56.96721311475411,
+      "prediction_um": 40.31233801237602,
+      "abs_relative_pct": 29.23589586316729
+    },
+    "wet_pore_capacity_100_110": {
+      "observed_um": 62.295081967213115,
+      "prediction_um": 50.99509599239725,
+      "abs_relative_pct": 18.139451170099147
+    },
+    "wet_pore_capacity_125_135": {
+      "observed_um": 56.96721311475411,
+      "prediction_um": 41.36917607755319,
+      "abs_relative_pct": 27.38072688544621
+    }
+  },
+  "wet_minus_dry_width": {
+    "100": {
+      "observed_um": 18.032786885245905,
+      "predicted_um": -1.6869639421726248,
+      "pore_capacity_prediction_um": -0.3842172188301447
+    },
+    "125": {
+      "observed_um": 13.114754098360685,
+      "predicted_um": -4.996683154846522,
+      "pore_capacity_prediction_um": -3.9398450896693475
+    }
+  },
+  "branch_spans": {
+    "dry_load": {
+      "observed_um": 82.79815573770495,
+      "prediction_um": 85.20934695629663,
+      "abs_relative_pct": 2.9121315530626783
+    },
+    "dry_unload": {
+      "observed_um": 80.77868852459018,
+      "prediction_um": 73.64601484369429,
+      "abs_relative_pct": 8.829895373610336
+    },
+    "wet_load": {
+      "observed_um": 89.8662909836066,
+      "prediction_um": 85.18220827573136,
+      "abs_relative_pct": 5.212279995765841
+    },
+    "wet_unload": {
+      "observed_um": 78.64491184658219,
+      "prediction_um": 64.44217657497056,
+      "abs_relative_pct": 18.05931869987704
+    },
+    "wet_pore_capacity_load": {
+      "observed_um": 89.8662909836066,
+      "prediction_um": 85.72594476295541,
+      "abs_relative_pct": 4.607229446474515
+    },
+    "wet_pore_capacity_unload": {
+      "observed_um": 78.64491184658219,
+      "prediction_um": 64.4421765749698,
+      "abs_relative_pct": 18.059318699877995
+    }
+  },
+  "dry_external_errors": {
+    "True": {
+      "rows": 234,
+      "rmse_um": 2.9435632940268834
+    },
+    "False": {
+      "rows": 62,
+      "rmse_um": 3.798505500817992
+    }
+  }
+}
