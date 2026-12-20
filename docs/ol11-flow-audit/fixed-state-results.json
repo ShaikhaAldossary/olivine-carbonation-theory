@@ -1,0 +1,212 @@
+{
+  "OL11": {
+    "residual_host": {
+      "dry_contact": 0.06611447057821192,
+      "reacted_span_um": 99.381420905542,
+      "span_error_um": 21.136628596942003,
+      "strain_error_percentage_points": -0.08302401543914897,
+      "shortening_um": 3.2818232434817,
+      "observed_minus_elastic_um": 4.0681767565183
+    },
+    "all_host_proxy": {
+      "dry_contact": 0.06611447057821192,
+      "reacted_span_um": 85.12811925602301,
+      "span_error_um": 6.883326947423015,
+      "strain_error_percentage_points": -0.15996678111309182,
+      "shortening_um": -0.4883722745414998,
+      "observed_minus_elastic_um": 7.838372274541499
+    },
+    "soft": {
+      "dry_contact": 0.06862124458694914,
+      "reacted_span_um": 90.043816912682,
+      "span_error_um": 11.799024604082007,
+      "strain_error_percentage_points": -0.1326484615062204,
+      "shortening_um": 0.8502253861952003,
+      "observed_minus_elastic_um": 6.499774613804799
+    },
+    "stiff": {
+      "dry_contact": 0.06724893277855998,
+      "reacted_span_um": 87.11724207038,
+      "span_error_um": 8.872449761780004,
+      "strain_error_percentage_points": -0.14895042384895307,
+      "shortening_um": 0.051429231401299624,
+      "observed_minus_elastic_um": 7.2985707685987
+    }
+  },
+  "OL6": {
+    "residual_host": {
+      "dry_contact": 0.06160241529290304,
+      "reacted_span_um": 109.67063448953901,
+      "span_error_um": 24.760634489539015,
+      "strain_error_percentage_points": -0.2209667386864559,
+      "shortening_um": 4.061226763075799,
+      "observed_minus_elastic_um": 12.999473236924201
+    },
+    "all_host_proxy": {
+      "dry_contact": 0.06160241529290304,
+      "reacted_span_um": 91.51865804216301,
+      "span_error_um": 6.608658042163015,
+      "strain_error_percentage_points": -0.3029318098149855,
+      "shortening_um": -0.7607783714155998,
+      "observed_minus_elastic_um": 17.8214783714156
+    },
+    "soft": {
+      "dry_contact": 0.06394010049311234,
+      "reacted_span_um": 97.385772995314,
+      "span_error_um": 12.475772995314003,
+      "strain_error_percentage_points": -0.27576537621496006,
+      "shortening_um": 0.8374229172738996,
+      "observed_minus_elastic_um": 16.2232770827261
+    },
+    "stiff": {
+      "dry_contact": 0.0626603270459266,
+      "reacted_span_um": 93.910025257639,
+      "span_error_um": 9.00002525763901,
+      "strain_error_percentage_points": -0.29189625039405404,
+      "shortening_um": -0.11155641068219957,
+      "observed_minus_elastic_um": 17.172256410682202
+    }
+  },
+  "apparatus_sensitivity": {
+    "0.94": {
+      "OL11": {
+        "residual_host": {
+          "dry_contact": 0.05282277925889067,
+          "reacted_span_um": 102.2508669584208,
+          "span_error_um": 24.006074649820803,
+          "strain_error_percentage_points": -0.06626296254179702,
+          "shortening_um": 4.1031148354519456,
+          "observed_minus_elastic_um": 3.246885164548054
+        },
+        "all_host_proxy": {
+          "dry_contact": 0.05282277925889067,
+          "reacted_span_um": 84.68263748418104,
+          "span_error_um": 6.437845175581046,
+          "strain_error_percentage_points": -0.16248338231224868,
+          "shortening_um": -0.6116857333001855,
+          "observed_minus_elastic_um": 7.961685733300185
+        },
+        "soft": {
+          "dry_contact": 0.05482563183787131,
+          "reacted_span_um": 90.75644080822147,
+          "span_error_um": 12.511648499621472,
+          "strain_error_percentage_points": -0.1285721160549238,
+          "shortening_um": 1.0499663133087331,
+          "observed_minus_elastic_um": 6.3000336866912665
+        },
+        "stiff": {
+          "dry_contact": 0.05372916255889387,
+          "reacted_span_um": 87.14216085768287,
+          "span_error_um": 8.89736854908287,
+          "strain_error_percentage_points": -0.14880577713403662,
+          "shortening_um": 0.05851692043220602,
+          "observed_minus_elastic_um": 7.291483079567794
+        }
+      },
+      "OL6": {
+        "residual_host": {
+          "dry_contact": 0.051612046838629466,
+          "reacted_span_um": 112.3843113133513,
+          "span_error_um": 27.474311313351308,
+          "strain_error_percentage_points": -0.20767899380901766,
+          "shortening_um": 4.842944794215489,
+          "observed_minus_elastic_um": 12.217755205784512
+        },
+        "all_host_proxy": {
+          "dry_contact": 0.051612046838629466,
+          "reacted_span_um": 90.98985650059291,
+          "span_error_um": 6.079856500592911,
+          "strain_error_percentage_points": -0.3054334534651622,
+          "shortening_um": -0.907950067355495,
+          "observed_minus_elastic_um": 17.968650067355497
+        },
+        "soft": {
+          "dry_contact": 0.053570652242145654,
+          "reacted_span_um": 97.91934144765762,
+          "span_error_um": 13.009341447657619,
+          "strain_error_percentage_points": -0.2732106368200092,
+          "shortening_um": 0.9877182358788588,
+          "observed_minus_elastic_um": 16.072981764121142
+        },
+        "stiff": {
+          "dry_contact": 0.052498386939270295,
+          "reacted_span_um": 93.8157854403222,
+          "span_error_um": 8.905785440322205,
+          "strain_error_percentage_points": -0.29234201276629007,
+          "shortening_um": -0.1377806110408475,
+          "observed_minus_elastic_um": 17.19848061104085
+        }
+      }
+    },
+    "1.14": {
+      "OL11": {
+        "residual_host": {
+          "dry_contact": 0.08797514183617836,
+          "reacted_span_um": 96.45476386933731,
+          "span_error_um": 18.209971560737316,
+          "strain_error_percentage_points": -0.09961205080841429,
+          "shortening_um": 2.4690095103877,
+          "observed_minus_elastic_um": 4.8809904896123
+        },
+        "all_host_proxy": {
+          "dry_contact": 0.08797514183617836,
+          "reacted_span_um": 85.57897716183965,
+          "span_error_um": 7.334184853239648,
+          "strain_error_percentage_points": -0.1574774602313717,
+          "shortening_um": -0.3663955513372139,
+          "observed_minus_elastic_um": 7.7163955513372136
+        },
+        "soft": {
+          "dry_contact": 0.09131070858021773,
+          "reacted_span_um": 89.32068892227365,
+          "span_error_um": 11.075896613673649,
+          "strain_error_percentage_points": -0.13668133942821095,
+          "shortening_um": 0.6526143680176633,
+          "observed_minus_elastic_um": 6.697385631982336
+        },
+        "stiff": {
+          "dry_contact": 0.08948472246516295,
+          "reacted_span_um": 87.0919621463922,
+          "span_error_um": 8.847169837792208,
+          "strain_error_percentage_points": -0.14909352646662274,
+          "shortening_um": 0.04441720313548547,
+          "observed_minus_elastic_um": 7.305582796864514
+        }
+      },
+      "OL6": {
+        "residual_host": {
+          "dry_contact": 0.07619775659599157,
+          "reacted_span_um": 106.91247170424401,
+          "span_error_um": 22.002471704244016,
+          "strain_error_percentage_points": -0.23413955914792273,
+          "shortening_um": 3.2862697353277053,
+          "observed_minus_elastic_um": 13.774430264672295
+        },
+        "all_host_proxy": {
+          "dry_contact": 0.07619775659599157,
+          "reacted_span_um": 92.05272754090917,
+          "span_error_um": 7.142727540909178,
+          "strain_error_percentage_points": -0.3004528696110563,
+          "shortening_um": -0.614942319218442,
+          "observed_minus_elastic_um": 17.675642319218444
+        },
+        "soft": {
+          "dry_contact": 0.07908925494584912,
+          "reacted_span_um": 96.84581449834273,
+          "span_error_um": 11.935814498342737,
+          "strain_error_percentage_points": -0.2782972820255388,
+          "shortening_um": 0.6884708984375525,
+          "observed_minus_elastic_um": 16.372229101562446
+        },
+        "stiff": {
+          "dry_contact": 0.07750632447477647,
+          "reacted_span_um": 94.00526537444006,
+          "span_error_um": 9.09526537444006,
+          "strain_error_percentage_points": -0.29145451921919674,
+          "shortening_um": -0.08556936566534645,
+          "observed_minus_elastic_um": 17.146269365665347
+        }
+      }
+    }
+  }
+}

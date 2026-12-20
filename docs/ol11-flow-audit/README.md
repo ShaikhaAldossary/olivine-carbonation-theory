@@ -1,5 +1,7 @@
 # Why the OL-11 flow and shortening predictions disagree with Liu
 
+[Task 2.1 diagnosis of shortening and unloading stiffness at fixed mineral state](proposal-mechanics.md)
+
 [Follow-up investigation with two-end displacement measurements, reaction mass balance, and a bound on simultaneous agreement](joint-closure.md)
 
 **Decision.** Keep the OL-11 reactive-flow calculation as a conditional comparison. Neither tested clogging law gives joint agreement for permeability, shortening and mineral formation. The initial pressure, viscosity, axial strain reference, Table 2 endpoints, and calibrated forward equations reproduce the earlier scores. Three observations locate the discrepancy in the model assumptions: early clogging is too rapid under the original model, the carbonate-only reaction undercounts olivine consumption, and the measured response to a given mass of carbonate varies among specimens.

@@ -1,0 +1,162 @@
+{
+  "OL11": {
+    "0.94": {
+      "all_host_proxy": {
+        "dry_contact": 0.05282277925889067,
+        "contact_from_shortening": 0.025147291411579533,
+        "contact_from_unloading": 0.06885110289874008,
+        "span_if_shortening_matched_um": 113.97540113481833,
+        "short_if_unloading_matched_um": -2.3003140564156537,
+        "implied_missing_shortening_um": 9.650314056415652
+      },
+      "soft": {
+        "dry_contact": 0.05482563183787131,
+        "contact_from_shortening": 0.032012249860050274,
+        "contact_from_unloading": 0.08736418863624545,
+        "span_if_shortening_matched_um": 113.80238993377289,
+        "short_if_unloading_matched_um": -2.251320552756092,
+        "implied_missing_shortening_um": 9.601320552756093
+      },
+      "stiff": {
+        "dry_contact": 0.05372916255889387,
+        "contact_from_shortening": 0.027910915993381132,
+        "contact_from_unloading": 0.07631962865318026,
+        "span_if_shortening_matched_um": 113.90562815090563,
+        "short_if_unloading_matched_um": -2.2808905716079337,
+        "implied_missing_shortening_um": 9.630890571607933
+      }
+    },
+    "1.04": {
+      "all_host_proxy": {
+        "dry_contact": 0.06611447057821192,
+        "contact_from_shortening": 0.028074203218949014,
+        "contact_from_unloading": 0.09551427905498636,
+        "span_if_shortening_matched_um": 114.29268821207975,
+        "short_if_unloading_matched_um": -2.2737015107606844,
+        "implied_missing_shortening_um": 9.623701510760684
+      },
+      "soft": {
+        "dry_contact": 0.06862124458694914,
+        "contact_from_shortening": 0.035751526869258685,
+        "contact_from_unloading": 0.12119604258806403,
+        "span_if_shortening_matched_um": 114.11724006211912,
+        "short_if_unloading_matched_um": -2.2246783197983815,
+        "implied_missing_shortening_um": 9.57467831979838
+      },
+      "stiff": {
+        "dry_contact": 0.06724893277855998,
+        "contact_from_shortening": 0.031164097487922163,
+        "contact_from_unloading": 0.10587512194872228,
+        "span_if_shortening_matched_um": 114.22218929251292,
+        "short_if_unloading_matched_um": -2.2542864346139524,
+        "implied_missing_shortening_um": 9.604286434613952
+      }
+    },
+    "1.14": {
+      "all_host_proxy": {
+        "dry_contact": 0.08797514183617836,
+        "contact_from_shortening": 0.0317200282861292,
+        "contact_from_unloading": 0.1546756501060943,
+        "span_if_shortening_matched_um": 114.61077502224803,
+        "short_if_unloading_matched_um": -2.2476262987225826,
+        "implied_missing_shortening_um": 9.597626298722583
+      },
+      "soft": {
+        "dry_contact": 0.09131070858021773,
+        "contact_from_shortening": 0.04041317094592013,
+        "contact_from_unloading": 0.19626340251641167,
+        "span_if_shortening_matched_um": 114.43292225062329,
+        "short_if_unloading_matched_um": -2.1985843356199557,
+        "implied_missing_shortening_um": 9.548584335619955
+      },
+      "stiff": {
+        "dry_contact": 0.08948472246516295,
+        "contact_from_shortening": 0.03521767605649939,
+        "contact_from_unloading": 0.1714540322614469,
+        "span_if_shortening_matched_um": 114.53954109134416,
+        "short_if_unloading_matched_um": -2.2282172071958484,
+        "implied_missing_shortening_um": 9.578217207195848
+      }
+    }
+  },
+  "OL6": {
+    "0.94": {
+      "all_host_proxy": {
+        "dry_contact": 0.051612046838629466,
+        "contact_from_shortening": 0.01701200532720151,
+        "contact_from_unloading": 0.06295080316842616,
+        "span_if_shortening_matched_um": 155.3818469855281,
+        "short_if_unloading_matched_um": -2.5064497705293594,
+        "implied_missing_shortening_um": 19.56714977052936
+      },
+      "soft": {
+        "dry_contact": 0.053570652242145654,
+        "contact_from_shortening": 0.02136741990293816,
+        "contact_from_unloading": 0.07890680868624955,
+        "span_if_shortening_matched_um": 155.2023533136362,
+        "short_if_unloading_matched_um": -2.4519957701735464,
+        "implied_missing_shortening_um": 19.512695770173547
+      },
+      "stiff": {
+        "dry_contact": 0.052498386939270295,
+        "contact_from_shortening": 0.018779571085359565,
+        "contact_from_unloading": 0.06943469625138746,
+        "span_if_shortening_matched_um": 155.30720091612145,
+        "short_if_unloading_matched_um": -2.484697840685773,
+        "implied_missing_shortening_um": 19.545397840685773
+      }
+    },
+    "1.04": {
+      "all_host_proxy": {
+        "dry_contact": 0.06160241529290304,
+        "contact_from_shortening": 0.01808649009535298,
+        "contact_from_unloading": 0.08014487905225413,
+        "span_if_shortening_matched_um": 155.9762661468347,
+        "short_if_unloading_matched_um": -2.4822212168303945,
+        "implied_missing_shortening_um": 19.542921216830393
+      },
+      "soft": {
+        "dry_contact": 0.06394010049311234,
+        "contact_from_shortening": 0.02271987775213638,
+        "contact_from_unloading": 0.10045859205463828,
+        "span_if_shortening_matched_um": 155.79445128402622,
+        "short_if_unloading_matched_um": -2.42773391953852,
+        "implied_missing_shortening_um": 19.488433919538522
+      },
+      "stiff": {
+        "dry_contact": 0.0626603270459266,
+        "contact_from_shortening": 0.019966711250530605,
+        "contact_from_unloading": 0.08839979539691166,
+        "span_if_shortening_matched_um": 155.90101097372144,
+        "short_if_unloading_matched_um": -2.460477648578549,
+        "implied_missing_shortening_um": 19.52117764857855
+      }
+    },
+    "1.14": {
+      "all_host_proxy": {
+        "dry_contact": 0.07619775659599157,
+        "contact_from_shortening": 0.01929227195721876,
+        "contact_from_unloading": 0.10983519270767762,
+        "span_if_shortening_matched_um": 156.57189363930345,
+        "short_if_unloading_matched_um": -2.4584038380136066,
+        "implied_missing_shortening_um": 19.519103838013606
+      },
+      "soft": {
+        "dry_contact": 0.07908925494584912,
+        "contact_from_shortening": 0.024238011388823495,
+        "contact_from_unloading": 0.13767364490883938,
+        "span_if_shortening_matched_um": 156.3877802176339,
+        "short_if_unloading_matched_um": -2.4038925359345322,
+        "implied_missing_shortening_um": 19.464592535934532
+      },
+      "stiff": {
+        "dry_contact": 0.07750632447477647,
+        "contact_from_shortening": 0.02129905788307802,
+        "contact_from_unloading": 0.12114825508032967,
+        "span_if_shortening_matched_um": 156.4960236424883,
+        "short_if_unloading_matched_um": -2.4366668896336634,
+        "implied_missing_shortening_um": 19.497366889633664
+      }
+    }
+  }
+}
