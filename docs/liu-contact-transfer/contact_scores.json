@@ -1,0 +1,58 @@
+{
+  "endpoints": {
+    "shortening_um": {
+      "predicted": 7.873496032892801,
+      "observed": 7.35,
+      "absolute_relative_error_pct": 7.122395005344233
+    },
+    "wet_unloading_span_um": {
+      "predicted": 86.661913862535,
+      "observed": 78.2447923086,
+      "absolute_relative_error_pct": 10.757420788769691
+    },
+    "wet_minus_dry_um": {
+      "predicted": -0.3494354438650049,
+      "observed": -8.76655699780001,
+      "absolute_relative_error_pct": 96.01399450260008
+    },
+    "carbonate_g": {
+      "predicted": 0.36751318436127184,
+      "observed": 0.5339834,
+      "absolute_relative_error_pct": 31.17516680082717
+    },
+    "final_k_m2": {
+      "predicted": 6.366959976319049e-21,
+      "observed": 2e-20,
+      "absolute_relative_error_pct": 68.16520011840475
+    }
+  },
+  "traces": {
+    "finite_contact": {
+      "cumulative_strain_pct": {
+        "columns": 209,
+        "mae": 0.01684240870034329,
+        "early_0_20h_mae": 0.018520712698335284,
+        "late_after_20h_mae": 0.016784249650907922
+      },
+      "k": {
+        "columns": 319,
+        "mae": 0.8098811771211936,
+        "early_0_20h_mae": 0.4329435855377571,
+        "late_after_20h_mae": 0.825894865652516
+      }
+    }
+  },
+  "conditional_holdouts": {
+    "OL6": {
+      "predicted_um": 10.25458696445799,
+      "observed_um": 17.060699999999997,
+      "difference_um": -6.8061130355420065
+    },
+    "OL7": {
+      "predicted_um": 0.39869839811778324,
+      "observed_um": 0.0,
+      "difference_um": 0.39869839811778324
+    }
+  },
+  "simple_OL5_strain_transfer_um": 7.3500000000000005
+}

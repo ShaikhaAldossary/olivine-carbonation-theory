@@ -1,0 +1,28 @@
+{
+  "tau_h": 15.553323268704672,
+  "OL5_elastic_um": -0.10444338821950083,
+  "OL5_contact_capacity_um": 7.519517529783309,
+  "shortening_um": 7.873496032892801,
+  "contact_um": 7.961786439273999,
+  "continuum_um": -0.08829040638119867,
+  "alternate_input_shortening_range_um": [
+    7.689867525505044,
+    8.024747231942719
+  ],
+  "carbonate_g": 0.36751318436127184,
+  "final_k_m2": 6.366959976319049e-21,
+  "wet_unloading_span_um": 86.661913862535,
+  "wet_minus_dry_um": -0.3494354438650049,
+  "conditional_holdouts": {
+    "OL6": {
+      "continuum_um": -0.10690594655841523,
+      "contact_um": 10.361492911016406,
+      "shortening_um": 10.25458696445799
+    },
+    "OL7": {
+      "continuum_um": -0.0025961934034002265,
+      "contact_um": 0.40129459152118346,
+      "shortening_um": 0.39869839811778324
+    }
+  }
+}

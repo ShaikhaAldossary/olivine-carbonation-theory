@@ -1,0 +1,40 @@
+{
+  "OL9_StepI_vacuum": {
+    "hold_travel_um": 11.940298507462687,
+    "digitization_and_window_range_um": [
+      10.945273631840797,
+      11.940298507462687
+    ]
+  },
+  "OL9_StepVII_reacted": {
+    "hold_travel_um": 32.63288009888752,
+    "digitization_and_window_range_um": [
+      29.66625463535229,
+      34.11619283065513
+    ]
+  },
+  "StepVII_first_loading": {
+    "columns": 18,
+    "effective_stress_range_MPa": [
+      80.0,
+      139.375
+    ],
+    "travel_per_60MPa_um": 158.79537026632204,
+    "mask_sensitivity_um": [
+      158.48154542389847,
+      159.485784919654
+    ]
+  },
+  "StepVIII_reloading": {
+    "columns": 17,
+    "effective_stress_range_MPa": [
+      81.25,
+      137.8125
+    ],
+    "travel_per_60MPa_um": 83.0655129789866,
+    "mask_sensitivity_um": [
+      82.87715580669855,
+      83.69887611616394
+    ]
+  }
+}
