@@ -1,0 +1,9 @@
+{
+  "independent_flow": {
+    "continuum_shortening_um": -0.08829040523197218,
+    "reactive_piston_shortening_um": 5.158832650528628,
+    "wet_unloading_span_um": 86.6619138625339
+  },
+  "independent_endpoint_omega_eq": 1.0086345505566998,
+  "checked": true
+}

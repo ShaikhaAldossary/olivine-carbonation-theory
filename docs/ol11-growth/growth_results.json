@@ -1,0 +1,183 @@
+{
+  "temperature_K": 423.15,
+  "calibrated_dry_contact": 0.06611447057821192,
+  "coarse": {
+    "states": {
+      "0": {
+        "stock_pairs_mol_m3": 300.0,
+        "aqueous_pairs_mol_m3": 300.0,
+        "solid_pairs_mol_m3": 0.0,
+        "omega": 1.0,
+        "omega_eq": 1.0,
+        "phase_pc_mpa": 0.0,
+        "top_u_um": 0.0
+      },
+      "1": {
+        "stock_pairs_mol_m3": 240.0,
+        "aqueous_pairs_mol_m3": 240.0,
+        "solid_pairs_mol_m3": 0.0,
+        "omega": 0.64,
+        "omega_eq": 1.0,
+        "phase_pc_mpa": 0.0,
+        "top_u_um": -6.5067235981025
+      },
+      "2": {
+        "stock_pairs_mol_m3": 300.0,
+        "aqueous_pairs_mol_m3": 300.0,
+        "solid_pairs_mol_m3": 9.222920809027347e-15,
+        "omega": 1.0,
+        "omega_eq": 1.0,
+        "phase_pc_mpa": 2.443802474791429e-18,
+        "top_u_um": -6.506723598102099
+      },
+      "3": {
+        "stock_pairs_mol_m3": 600.0,
+        "aqueous_pairs_mol_m3": 300.09424939832655,
+        "solid_pairs_mol_m3": 299.90575060167345,
+        "omega": 1.0006284280216111,
+        "omega_eq": 1.0006284280216313,
+        "phase_pc_mpa": 0.07865883409391632,
+        "top_u_um": -6.445070067367
+      },
+      "4": {
+        "stock_pairs_mol_m3": 600.0,
+        "aqueous_pairs_mol_m3": 300.2895617314694,
+        "solid_pairs_mol_m3": 299.7104382685306,
+        "omega": 1.001931343165311,
+        "omega_eq": 1.0019313431652592,
+        "phase_pc_mpa": 0.24162490039351017,
+        "top_u_um": -18.854795917944
+      },
+      "5": {
+        "stock_pairs_mol_m3": 600.0,
+        "aqueous_pairs_mol_m3": 300.09424939832655,
+        "solid_pairs_mol_m3": 299.90575060167345,
+        "omega": 1.0006284280216111,
+        "omega_eq": 1.0006284280216313,
+        "phase_pc_mpa": 0.07865883409391021,
+        "top_u_um": -6.4450700673667
+      },
+      "6": {
+        "stock_pairs_mol_m3": 240.0,
+        "aqueous_pairs_mol_m3": 240.0,
+        "solid_pairs_mol_m3": 0.0,
+        "omega": 0.64,
+        "omega_eq": 1.0,
+        "phase_pc_mpa": 0.0,
+        "top_u_um": -6.5067235981125995
+      },
+      "7": {
+        "stock_pairs_mol_m3": 300.0,
+        "aqueous_pairs_mol_m3": 300.0,
+        "solid_pairs_mol_m3": 7.084676287326122e-16,
+        "omega": 1.0,
+        "omega_eq": 1.0,
+        "phase_pc_mpa": 1.877230630357143e-19,
+        "top_u_um": -6.506723598102299
+      },
+      "8": {
+        "stock_pairs_mol_m3": 600.0,
+        "aqueous_pairs_mol_m3": 300.09424939832655,
+        "solid_pairs_mol_m3": 299.90575060167345,
+        "omega": 1.0006284280216111,
+        "omega_eq": 1.0006284280216313,
+        "phase_pc_mpa": 0.07865883409391632,
+        "top_u_um": -6.4450700673669
+      }
+    },
+    "max_complementarity_error_log_omega": 5.572533537043234e-14
+  },
+  "refined": {
+    "states": {
+      "0": {
+        "stock_pairs_mol_m3": 300.0,
+        "aqueous_pairs_mol_m3": 300.0,
+        "solid_pairs_mol_m3": 0.0,
+        "omega": 1.0,
+        "omega_eq": 1.0,
+        "phase_pc_mpa": 0.0,
+        "top_u_um": 0.0
+      },
+      "1": {
+        "stock_pairs_mol_m3": 240.0,
+        "aqueous_pairs_mol_m3": 240.0,
+        "solid_pairs_mol_m3": 0.0,
+        "omega": 0.64,
+        "omega_eq": 1.0,
+        "phase_pc_mpa": 0.0,
+        "top_u_um": -6.5067235981065
+      },
+      "2": {
+        "stock_pairs_mol_m3": 300.0,
+        "aqueous_pairs_mol_m3": 300.0,
+        "solid_pairs_mol_m3": 3.0958643721238776e-15,
+        "omega": 1.0,
+        "omega_eq": 1.0,
+        "phase_pc_mpa": 8.203129107223469e-19,
+        "top_u_um": -6.506723598102299
+      },
+      "3": {
+        "stock_pairs_mol_m3": 600.0,
+        "aqueous_pairs_mol_m3": 300.09424939832655,
+        "solid_pairs_mol_m3": 299.90575060167345,
+        "omega": 1.0006284280216111,
+        "omega_eq": 1.0006284280216313,
+        "phase_pc_mpa": 0.07865883409391632,
+        "top_u_um": -6.4450700673668
+      },
+      "4": {
+        "stock_pairs_mol_m3": 600.0,
+        "aqueous_pairs_mol_m3": 300.2895617314694,
+        "solid_pairs_mol_m3": 299.7104382685306,
+        "omega": 1.001931343165311,
+        "omega_eq": 1.0019313431652592,
+        "phase_pc_mpa": 0.24162490039351017,
+        "top_u_um": -18.854795917944
+      },
+      "5": {
+        "stock_pairs_mol_m3": 600.0,
+        "aqueous_pairs_mol_m3": 300.09424939832655,
+        "solid_pairs_mol_m3": 299.90575060167345,
+        "omega": 1.0006284280216111,
+        "omega_eq": 1.0006284280216313,
+        "phase_pc_mpa": 0.07865883409390817,
+        "top_u_um": -6.445070067366601
+      },
+      "6": {
+        "stock_pairs_mol_m3": 240.0,
+        "aqueous_pairs_mol_m3": 240.0,
+        "solid_pairs_mol_m3": 0.0,
+        "omega": 0.64,
+        "omega_eq": 1.0,
+        "phase_pc_mpa": 0.0,
+        "top_u_um": -6.506723598102299
+      },
+      "7": {
+        "stock_pairs_mol_m3": 300.0,
+        "aqueous_pairs_mol_m3": 300.0,
+        "solid_pairs_mol_m3": 1.0267819432429795e-14,
+        "omega": 1.0,
+        "omega_eq": 1.0,
+        "phase_pc_mpa": 2.7206698462728574e-18,
+        "top_u_um": -6.506723598102299
+      },
+      "8": {
+        "stock_pairs_mol_m3": 600.0,
+        "aqueous_pairs_mol_m3": 300.09424939832655,
+        "solid_pairs_mol_m3": 299.90575060167345,
+        "omega": 1.0006284280216111,
+        "omega_eq": 1.0006284280216313,
+        "phase_pc_mpa": 0.07865883409391632,
+        "top_u_um": -6.4450700673667
+      }
+    },
+    "max_complementarity_error_log_omega": 6.67103091517296e-14
+  },
+  "conditioned_endpoint": {
+    "phase_compression_mpa": 1.0764586795687348,
+    "molar_volume_cm3_mol": 28.099762236776492,
+    "omega_eq": 1.008634550556701,
+    "reference_mass_g": 0.5339834,
+    "reference_mag_volume_fraction": 0.12416692391908875
+  }
+}

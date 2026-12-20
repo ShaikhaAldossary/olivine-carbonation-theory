@@ -1,0 +1,13 @@
+{
+  "reactive_piston_shortening_um": 5.158832649379801,
+  "continuum_shortening_um": -0.08829040638089936,
+  "base_settlement_um": 5.2471230557607,
+  "strain_error_percentage_points": -0.04471770103306527,
+  "magnesite_g": 0.36751318436127184,
+  "apparent_permeability_m2": 6.366959976318775e-21,
+  "permeability_error_log10": -0.4970978758328918,
+  "wet_unloading_span_um": 86.661913862534,
+  "wet_minus_dry_unloading_span_um": -0.3494354438659997,
+  "flow_end_mean_omega_required": 1.0063615097166123,
+  "flow_end_mean_phase_compression_MPa": 0.7939817095406735
+}
