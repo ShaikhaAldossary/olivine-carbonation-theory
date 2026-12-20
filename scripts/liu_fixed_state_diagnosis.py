@@ -88,6 +88,11 @@ def measure(name,state,h,c,pressure,dp):
     old=block('prescribed_p',type='FunctionDirichletBC',variable='p',boundary='left right',function='p_func')
     assert old in deck and 'nx = 1\n' in deck
     deck=deck.replace('nx = 1\n','nx = 8\n')
+    # Interior pressure DOFs need Pa-scaled residuals; the single-element
+    # calibration has both pressure nodes prescribed and cannot reveal this.
+    old_pressure=block('p',scaling=1e5)
+    assert old_pressure in deck
+    deck=deck.replace(old_pressure,block('p',scaling=1e-6))
     funcs=[]; bcs=[]
     for side,sign in [('left',1),('right',-1)]:
         funcs.append(block('p_'+side,type='PiecewiseLinear',x='0 4 6 9 10',y=f'0 0 {pressure} {pressure} {pressure+sign*dp/2}'))
@@ -97,18 +102,21 @@ def measure(name,state,h,c,pressure,dp):
     Path(stem+'.i').write_text(deck)
     with open(stem+'.log','w') as log:
         job=subprocess.run([APP,'-i',stem+'.i','Executioner/start_time=-0.25','Executioner/end_time=10',
-                            'Executioner/dt=0.25','Executioner/nl_abs_tol=1e-5','Outputs/file_base='+stem],stdout=log,stderr=subprocess.STDOUT)
+                            'Executioner/dt=0.25','Executioner/nl_abs_tol=1e-8','Executioner/nl_rel_tol=1e-12','Outputs/file_base='+stem],stdout=log,stderr=subprocess.STDOUT)
     if job.returncode:
         print(Path(stem+'.log').read_text()[-4000:],flush=True)
         job.check_returncode()
     with open(stem+'.csv') as stream:
         rows={float(r['time']):r for r in csv.DictReader(stream)}
+    for t,r in rows.items():
+        if t < 0:
+            continue
+        for k,m in masses.items():
+            assert abs(float(r['mass_'+k])/h-m)<1e-3
     for t,dp_check in [(9,0),(10,dp)]:
         r=rows[t]
         assert abs(float(r['force'])-25e6)<10 and abs(float(r['pressure_check'])-1e7)<2
         assert abs(1e6*float(r['top_u'])-low_displacement(state,h,c,dp_check))<.002
-        for k,m in masses.items():
-            assert abs(float(r['mass_'+k])/h-m)<1e-3
     return dict(span_um=span,u_um=1e6*float(rows[10]['top_u']),uniform_u_um=1e6*float(rows[9]['top_u']))
 
 
