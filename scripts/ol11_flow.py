@@ -34,7 +34,7 @@ def exact(retention, pressure_integral):
     return mag, K0*math.exp(-GAMMA*mag)
 
 
-def write_deck(template, name, nodes, steps, retention):
+def write_deck(template, name, nodes, steps, retention, relative_k_expression):
     deck=template.replace("nx = 1\n",f"nx = {nodes}\n")
     def add(section, entries):
         nonlocal deck
@@ -45,7 +45,7 @@ def write_deck(template, name, nodes, steps, retention):
     # initial state and spatially uniform source, pressure varies linearly in x.
     add("Materials",[
         block('hydraulic',type='ADParsedMaterial',property_name='relative_k',
-              coupled_variables='mag',expression=f'exp(-{GAMMA}*mag)'),
+              coupled_variables='mag',expression=relative_k_expression),
         block('forcing',type='ADGenericFunctionMaterial',prop_names='active_dp',prop_values='reactive_dp'),
         block('capture',type='ADParsedMaterial',property_name='mag_rate',
               material_property_names='relative_k active_dp',
@@ -101,8 +101,10 @@ def write_deck(template, name, nodes, steps, retention):
     Path(name+'.i').write_text(deck)
 
 
-def solve(template,name,nx,steps,retention):
-    write_deck(template,name,nx,steps,retention)
+def solve(template,name,nx,steps,retention, *, relative_k_expression=None, exact_solution=exact):
+    if relative_k_expression is None:
+        relative_k_expression=f'exp(-{GAMMA}*mag)'
+    write_deck(template,name,nx,steps,retention,relative_k_expression)
     with open(name+'.log','w') as log:
         job=subprocess.run([APP,'-i',name+'.i','Outputs/file_base='+name],stdout=log,stderr=subprocess.STDOUT)
     if job.returncode:
@@ -128,7 +130,7 @@ def solve(template,name,nx,steps,retention):
     assert abs(last['time']-HOURS)<1e-8
     dp=DPF
     k=-last['outlet']*K0*H/dp
-    expected=exact(retention,HOURS*(DP0+DPF)/2)[1]
+    expected=exact_solution(retention,HOURS*(DP0+DPF)/2)[1]
     return dict(elements=nx,steps=steps,retention=retention,
                 strain_pct=100*(base['top_u']-last['top_u'])/H,
                 shortening_um=(base['top_u']-last['top_u'])*1e6,
