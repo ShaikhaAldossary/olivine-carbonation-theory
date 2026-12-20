@@ -2,7 +2,7 @@ name: OL-11 reactive flow free-pore limit
 on:
   push:
     branches: [shaikha/ol11-reactive-flow]
-    paths: ['scripts/ol11_flow.py', 'scripts/run_ol10_history.py', '.github/workflows/ol11-flow.yml']
+    paths: ['scripts/ol11_flow.py', 'scripts/ol11_contact_flow.py', 'data/ol11-flow/ol5_dry.json', 'scripts/run_ol10_history.py', '.github/workflows/ol11-flow.yml']
 permissions:
   contents: read
 jobs:
@@ -34,6 +34,7 @@ jobs:
             input=/work/moose_app/test/tests/consolidation/reacted_stiffness.i
             with-moose "$app" -i "$input" --check-input
             with-moose python3 /work/scripts/ol11_flow.py "$app" "$input"
+            with-moose python3 /work/scripts/ol11_contact_flow.py "$app" "$input"
           ' 2>&1 | tee evidence/solver.log | tail -360
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
