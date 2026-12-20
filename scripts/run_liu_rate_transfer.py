@@ -61,7 +61,11 @@ if __name__=='__main__':
     app,prior,cal=sys.argv[1:]
     pars=json.loads(Path(cal).read_text())
     res={}
-    for rule in ('fixed_viscosity','fixed_time'):
+    original=json.loads((Path(prior)/'cycle_results.json').read_text())
+    pars['original_same_grid']={'specimens':{
+            n:dict(scale=1.,gain_Pa=5836565817.807515,eta_Pa_h=original[n]['viscosity_GPa_min']*1e9/60)
+            for n in ('OL6','OL11')}}
+    for rule in ('original_same_grid','fixed_viscosity','fixed_time'):
         res[rule]={}
         for name in ('OL6','OL11'):
             res[rule][name]={}

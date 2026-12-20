@@ -9,9 +9,12 @@ from pathlib import Path
 
 import numpy as np
 from scipy.optimize import brentq, least_squares
+from scipy.stats import theilslopes
+from liu_ol9_history import centers
+from liu_cycle_inputs import band,DRY
 from contact_transfer import AREA, fit
 from check_history_equilibrium import mineral_stress
-from liu_recorded_cycle import record, measures
+from liu_recorded_cycle import record, measures, sample
 from liu_contact_memory import FRAME, nominal
 from ol11_observations import native
 
@@ -91,6 +94,18 @@ class Column:
         return measures(p,self.motion(history,scale,gain,eta),up,down)
 
 
+def resolved_nominal(wet, step=.5, hold_step=.025):
+    t,p,up,down,low,high=nominal(wet,step)
+    # The nominal geometry contains just two timestamps for the lower hold.
+    # Resolve the decay during that hold before using backward Euler.
+    i=int(np.argmax(np.diff(t)))
+    assert p[i]==p[i+1]==low
+    interior=np.linspace(t[i],t[i+1],1+int(np.ceil((t[i+1]-t[i])/hold_step)))[1:-1]
+    tf=np.r_[t[:i+1],interior,t[i+1:]]
+    mask=lambda side:np.r_[side[:i+1],np.zeros(len(interior),bool),side[i+1:]]
+    return tf,np.interp(tf,t,p),mask(up),mask(down),low,high
+
+
 def recorded(a,wet):
     t,p,up,down,_,xs=record(a,wet)
     # Preserve measured breakpoints, with smaller substeps inside each pixel.
@@ -100,6 +115,33 @@ def recorded(a,wet):
     return tf,pf,mask(up),mask(down),np.interp(tf,t,xs)
 
 
+def return_pressures(a, name, wet):
+    # OL-9 slope targets were estimated on the black and blue traces at the
+    # same time columns. Recover precisely the pressure values used there.
+    if name=='OL9':
+        grid=[]
+        bounds=(839,871) if wet else (791,819)
+        for x in range(bounds[0],bounds[1]+1):
+            y=centers(a,787 if wet else 220,952 if wet else 430,x,95,True)
+            u=centers(a,730 if wet else 95,837 if wet else 205,x,95,False)
+            if y is not None and u is not None:
+                pressure=(1059.5-y)/1.6-10 if wet else (503.5-y)/(462/300)
+                if 80<=pressure<=140: grid.append(pressure)
+        assert len(grid)>=12
+        return np.array(sorted(grid))
+    # Readable dry return rows in panel d, including gaps in the dash-dot line.
+    crop=a[525:1139,1050:2155].astype(float)
+    gray=name=='OL11'
+    return band(crop,193 if gray else [255,0,0],DRY[name][1],4,42 if gray else 75,gray)[0]
+
+
+def calibration_metrics(column,h,parameters,slopes):
+    p,up,down=h[1:4]
+    y=column.motion(h,*parameters)
+    travel=60*theilslopes(sample(p,y,down,slopes),slopes).slope
+    return travel,measures(p,y,up,down)[1]
+
+
 def calibration(a,inputs,donor,prior):
     dryspan={'OL9':donor['dry_II_um'],'OL6':94.43,'OL11':87.0113493064}
     widths={'OL9':inputs['OL9']['dry'],**{n:inputs[n]['width_um'] for n in ('OL6','OL11')}}
@@ -107,10 +149,11 @@ def calibration(a,inputs,donor,prior):
     for name in SPEC:
         dry[name]=Column(name,dryspan[name],False,prior)
         wet[name]=Column(name,dryspan[name],True,prior)
-        history[name]=recorded(a,False) if name=='OL9' else nominal(False,.5)
+        history[name]=recorded(a,False) if name=='OL9' else resolved_nominal(False,.125)
+        pressures=return_pressures(a,name,False)
         def residual(x):
             scale,eta=np.exp(x)
-            return np.array(dry[name].metrics(history[name],scale,0.,eta*1e9))-[dryspan[name],widths[name]]
+            return np.array(calibration_metrics(dry[name],history[name],(scale,0.,eta*1e9),pressures))-[dryspan[name],widths[name]]
         # Check multiple starts on the physically short-time branch.
         fits=[least_squares(residual,np.log([.9,guess]),bounds=(np.log([.5,.2]),np.log([1.5,120.])))
               for guess in (12.,30.)]
@@ -120,6 +163,7 @@ def calibration(a,inputs,donor,prior):
         e=dry[name].modulus(scale,0.)
         elastic[name]=dict(scale=scale,dry_eta_Pa_min=eta,dry_secant_Pa=e,dry_lag_min=eta/e)
     h9=recorded(a,True)
+    pressures=return_pressures(a,'OL9',True)
     out={'dry':elastic}
     for rule in ('fixed_viscosity','fixed_time'):
         def params(n,gain):
@@ -128,13 +172,13 @@ def calibration(a,inputs,donor,prior):
             if rule=='fixed_time':
                 eta*=wet[n].modulus(scale,gain)/pars['dry_secant_Pa']
             return scale,gain,eta
-        gain=brentq(lambda g:wet['OL9'].metrics(h9,*params('OL9',g))[0]-donor['wet_VIII_um'],
+        gain=brentq(lambda g:calibration_metrics(wet['OL9'],h9,params('OL9',g),pressures)[0]-donor['wet_VIII_um'],
                     0.,12.e9)
         travel=wet['OL9'].motion(h9,*params('OL9',gain))
         ix=h9[4]
         rec=np.median(travel[(ix>=680)&(ix<=684)&(np.isclose(ix,np.round(ix)))])-np.median(
             travel[(ix>=736)&(ix<=740)&(np.isclose(ix,np.round(ix)))])
-        out[rule]={'added_modulus_Pa':gain,'donor_recorded_span_and_width_um':wet['OL9'].metrics(h9,*params('OL9',gain)),
+        out[rule]={'added_modulus_Pa':gain,'donor_recorded_span_and_width_um':calibration_metrics(wet['OL9'],h9,params('OL9',gain),pressures),
                    'donor_low_hold_recovery_um':rec,'specimens':{}}
         for n in SPEC:
             scale,_,eta=params(n,gain)

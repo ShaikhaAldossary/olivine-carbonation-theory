@@ -26,7 +26,7 @@ jobs:
             unzip -q "$RUNNER_TEMP/prior.zip" -d prior
             test "$(cat prior/application-revision.txt)" = 5ac47760f45097bdf43548abd85541854b143661
           fi
-      - name: Solve the eight finite-rate cycles
+      - name: Solve the twelve finite-rate cycles with matched controls
         run: |
           set -euo pipefail
           image=ghcr.io/johntfoster/olivine-carbonation-theory@sha256:6350bd312e30c9d591026a9f9b7fc5eecbf9fb0754e63d0ee6eea735f566c48f
