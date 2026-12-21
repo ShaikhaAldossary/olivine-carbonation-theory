@@ -1,0 +1,46 @@
+{
+  "OL6": {
+    "width_um": 42.302214456919955,
+    "span_um": 84.72552708311002,
+    "checks": {
+      "translation_residual_um": 2.730156595590061e-11,
+      "pressure_difference_Pa": 0.0,
+      "force_difference_N_per_m2": 7.000565528869629e-05,
+      "matrix_mass_difference": 0.0,
+      "product_mass_difference": 0.0,
+      "precycle_motion_difference_um": 0.0
+    },
+    "verified_timesteps": 610
+  },
+  "OL11": {
+    "width_um": 22.136034652760003,
+    "span_um": 78.49129806696999,
+    "checks": {
+      "translation_residual_um": 1.2911132209067694e-08,
+      "pressure_difference_Pa": 0.0,
+      "force_difference_N_per_m2": 0.015260010957717896,
+      "matrix_mass_difference": 1.000088900582341e-12,
+      "product_mass_difference": 1.0014211682118912e-13,
+      "precycle_motion_difference_um": 0.0
+    },
+    "verified_timesteps": 1257
+  },
+  "pore_budget": {
+    "cm3_per_gram_index": 0.29840550461748094,
+    "remaining": {
+      "OL5": 0.6666666666666665,
+      "OL6": 0.7425241259575246,
+      "OL7": 0.6120272766702184,
+      "OL14": 0.8958609549710684,
+      "OL15": 0.8627146310284798
+    },
+    "observed_check": {
+      "OL6": 0.6666666666666666,
+      "OL7": 0.7027027027027027
+    }
+  },
+  "wet_to_dry_water_compliance": 0.6538161669493099,
+  "mobile_water_fraction": 0.7109471977564857,
+  "OL11_forward_magnesite_g": 0.36751318436127184,
+  "OL11_stoichiometric_final_solid_mass_g": 3.7508358407806575
+}

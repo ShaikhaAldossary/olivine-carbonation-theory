@@ -1,0 +1,9 @@
+{
+  "sample": "OL9",
+  "fluid": "NaHCO3 solution",
+  "dry_scale_MPa": 37.08323658933709,
+  "observed_wet_scale_MPa": 65.46802099592735,
+  "transferred_scale_MPa": 19.046132713387404,
+  "observed_rows": 56,
+  "conditional_upper_width_mae_um": 8.331623297461627
+}
