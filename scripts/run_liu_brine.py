@@ -17,7 +17,7 @@ def interp(x,y,t):
     return y[j-1]+(t-x[j-1])/(x[j]-x[j-1])*(y[j]-y[j-1])
 
 
-def solve(app,prior,name,amplitude):
+def solve(app,prior,name,amplitude,reversible=0.):
     stem,anchor,bc=('OL6_cycle',7.,'series_hold') if name=='OL6' else ('OL11',222.,'contact_position')
     deck=(prior/(stem+'.i')).read_text()
     seq=list(map(float,re.search("time_sequence = '([^']+)'",deck)[1].split()))
@@ -32,8 +32,8 @@ def solve(app,prior,name,amplitude):
     for p in effective:
         z=(p-low)/(high-low)
         state=min(max(0,min(1,4*z)),max(state,max(0,min(1,4*z-3))))
-        shifts.append(amplitude*(1-state)*1e-6)
-    if amplitude:
+        shifts.append((amplitude*(1-state)+reversible*(high-p))*1e-6)
+    if amplitude or reversible:
         x,y=function_knots(deck,bc)
         old=[(t,v) for t,v in zip(x,y) if t<=anchor]
         assert old[-1][0]==anchor
@@ -85,5 +85,8 @@ if __name__=='__main__':
     app,prior,cal=sys.argv[1:]
     stroke=json.loads(Path(cal).read_text())['stroke_um']
     assert stroke>0
-    scores={name:solve(app,Path(prior),name,amp) for name,amp in [('OL6',stroke),('OL11',0.)]}
+    from liu_series_compliance import calculate
+    compliance=calculate(Path(prior))
+    Path('series_compliance.json').write_text(json.dumps(compliance,indent=2)+'\n')
+    scores={name:solve(app,Path(prior),name,amp,compliance['samples'][name]['wet_series_compliance_um_per_MPa']) for name,amp in [('OL6',stroke),('OL11',0.)]}
     Path('brine_results.json').write_text(json.dumps(scores,indent=2)+'\n')

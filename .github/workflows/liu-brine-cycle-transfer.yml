@@ -2,7 +2,7 @@ name: Liu brine transfer
 on:
   push:
     branches: [shaikha/liu-brine-cycle-transfer]
-    paths: ['.github/workflows/liu-brine-cycle-transfer.yml', 'scripts/run_liu_brine.py', 'data/liu-brine-cycle-transfer/**']
+    paths: ['.github/workflows/liu-brine-cycle-transfer.yml', 'scripts/run_liu_brine.py', 'scripts/liu_series_compliance.py', 'data/liu-brine-cycle-transfer/**']
 permissions:
   contents: read
   actions: read
