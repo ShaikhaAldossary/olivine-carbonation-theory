@@ -53,10 +53,18 @@ def main():
     c11=water_series['wet_series_compliance_um_per_MPa']
     wet_span=cyc['OL11']['unloading_span_um']+60*c11
     ratio=(wet_span-62.4)/(water_series['dry_span_um']-62.4)
+    # OL-11 uses the forward magnesite inventory. Conserved forsterite
+    # carbonation adds CO2 to solids with molar ratio M_CO2/M_MgCO3.
+    initial_mass=3.559
+    carbonate=json.loads((prior/'finite_contact.json').read_text())['carbonate_g']
+    reacted_mass=initial_mass+carbonate*44.010/84.313
+    water_fraction=1-pore['cm3_per_gram_index']*initial_mass*(carbonate/reacted_mass)/.36
+    assert 0<water_fraction<1
     curve=network_curve(prior,json.loads(Path(curvepath).read_text()),six,c6)
     results={'OL6':solve(app,prior,'OL6',law,c6,extra_reversible=curve),
-             'OL11':solve(app,prior,'OL11',law,c11,reversal(prior,water,ratio)),
-             'pore_budget':pore,'wet_to_dry_water_compliance':ratio}
+             'OL11':solve(app,prior,'OL11',law,c11,reversal(prior,water,ratio*water_fraction)),
+             'pore_budget':pore,'wet_to_dry_water_compliance':ratio,'mobile_water_fraction':water_fraction,
+             'OL11_forward_magnesite_g':carbonate,'OL11_stoichiometric_final_solid_mass_g':reacted_mass}
     Path('assay_results.json').write_text(json.dumps(results,indent=2)+'\n')
 if __name__=='__main__':
     main()
