@@ -8,6 +8,7 @@ import sys
 import numpy as np
 from liu_cycle_inputs import WET6, band, native, panel
 from liu_brine_figure import SHA
+from run_liu_contact_memory import function_knots
 
 
 def rows(path):
@@ -53,13 +54,17 @@ def outer(a,folder,prior):
     guides=[[288,301,311,322,333,362,391,419,446,455,465,473,483,491],
             [348,359,369,378,388,414,441,466,490,498,504,512,521,529]]
     raw=rows(folder/(('OL6_cycle' if prior else 'OL6')+'.csv'))
+    central,_,obs_down=red(a)
+    cg,_,model_down=branches('OL6',folder,prior)
+    center=(central>=98)&(central<=102)
+    offset=np.median((obs_down-np.interp(central,cg,model_down))[center])
     ans={}
     for lo,hi in [(65,78),(143,158)]:
         curves=[]
         for start,end in [(7.3242,7.4817333333333),(7.4817333333333,7.6392666666667)]:
             pts=[(float(r['force'])/1e6-10,-1e6*float(r['top_u'])) for r in raw if start-1e-9<=float(r['time'])<=end+1e-9]
             curves.append(np.array(sorted(pts)).T)
-        diffs=[];observed=[];predicted=[]
+        diffs=[];observed=[];predicted=[];load_abs=[];return_abs=[]
         for row in range(285,420):
             p=(500.5-row)/1.314
             if not lo<=p<=hi:continue
@@ -73,9 +78,34 @@ def outer(a,folder,prior):
                 w=(samples[1]-samples[0])/1.22
                 est=np.interp(p,*curves[1])-np.interp(p,*curves[0])
                 diffs.append(abs(est-w));observed.append(w);predicted.append(est)
-        if diffs:ans[str(lo)+'-'+str(hi)]=dict(rows=len(diffs),width_mae_um=np.mean(diffs),
+                load_abs.append(abs(np.interp(p,*curves[0])+1.04*p+offset-(samples[0]-141)/1.22))
+                return_abs.append(abs(np.interp(p,*curves[1])+1.04*p+offset-(samples[1]-141)/1.22))
+        if diffs:ans[str(lo)+'-'+str(hi)]=dict(rows=len(diffs),width_mae_um=np.mean(diffs),loading_mae_um=np.mean(load_abs),unloading_mae_um=np.mean(return_abs),
                                          observed_width_um=np.median(observed),predicted_width_um=np.median(predicted))
     return ans
+
+
+def water_outside(folder,water):
+    measured=[r for r in rows(water) if r['observed_loading_um']]
+    p,y,z=np.array([[float(r[k]) for k in ('effective_MPa','observed_loading_um','observed_return_um')] for r in measured]).T
+    times,_=function_knots((folder/'OL11.i').read_text(),'load_func')
+    raw=rows(folder/'OL11.csv')
+    vals=[]
+    for start,end in [(times[-3],times[-2]),(times[-2],times[-1])]:
+        pts=[]
+        for r in raw:
+            if start-1e-8<=float(r['time'])<=end+1e-8:
+                eff=float(r['force'])/1e6-10
+                pts.append((eff,-1e6*float(r['top_u'])+1.04*eff))
+        vals.append(np.interp(p,*np.array(sorted(pts)).T))
+    u,d=vals
+    off=np.median((z-d)[(p>=98)&(p<=102)])
+    result={}
+    for lo,hi in [(65,78),(143,158),(158,190),(143,190)]:
+        mask=(p>=lo)&(p<=hi)
+        result[str(lo)+'-'+str(hi)]=dict(n=int(sum(mask)),loading_mae_um=np.mean(abs((u+off-y)[mask])),
+               unloading_mae_um=np.mean(abs((d+off-z)[mask])),width_mae_um=np.mean(abs(((d-u)-(z-y))[mask])))
+    return result
 
 
 def main():
@@ -89,7 +119,7 @@ def main():
         for key,folder in [('previous',prior),('candidate',new)]:
             old=key=='previous'
             result[name][key]=score(branches(name,folder,old),obs[name],span,dry)
-            if name=='OL6':result[name][key]['outside_scoring_window']=outer(a,folder,old)
+            result[name][key]['outside_scoring_window']=outer(a,folder,old) if name=='OL6' else water_outside(folder,water)
     out.write_text(json.dumps(result,indent=2)+'\n')
 if __name__=='__main__':
     main()

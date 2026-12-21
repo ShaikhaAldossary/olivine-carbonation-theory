@@ -1,0 +1,28 @@
+{
+  "OL6": {
+    "width_um": 46.09907507358997,
+    "span_um": 82.84012498221,
+    "checks": {
+      "translation_residual_um": 3.087435092741925e-11,
+      "pressure_difference_Pa": 0.0,
+      "force_difference_N_per_m2": 0.000360000878572464,
+      "matrix_mass_difference": 0.0,
+      "product_mass_difference": 0.0,
+      "precycle_motion_difference_um": 0.0
+    },
+    "verified_timesteps": 610
+  },
+  "OL11": {
+    "width_um": 22.136034652760003,
+    "span_um": 78.49129806695998,
+    "checks": {
+      "translation_residual_um": 1.7695788817563216e-10,
+      "pressure_difference_Pa": 0.0,
+      "force_difference_N_per_m2": 0.0004799962043762207,
+      "matrix_mass_difference": 0.0,
+      "product_mass_difference": 0.0,
+      "precycle_motion_difference_um": 0.0
+    },
+    "verified_timesteps": 1257
+  }
+}
