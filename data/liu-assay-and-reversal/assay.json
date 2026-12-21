@@ -1,0 +1,20 @@
+{
+  "donor_gain_GPa_per_unit_fraction": 52.12521749900587,
+  "OL14_ratio": 0.8130647243223315,
+  "samples": {
+    "OL6": {
+      "dry_um": 94.43,
+      "wet_span_um": 84.72552708309223,
+      "travel_change_um": 9.704472916907775,
+      "wet_to_dry_compliance": 0.6970192657849587,
+      "brine_multiplier": 0.7349187475705208
+    },
+    "OL15": {
+      "dry_um": 78.6703096539162,
+      "wet_span_um": 76.91273487069985,
+      "travel_change_um": 1.7575747832163557,
+      "wet_to_dry_compliance": 0.89197656217973,
+      "brine_multiplier": 1.2035292440561545
+    }
+  }
+}

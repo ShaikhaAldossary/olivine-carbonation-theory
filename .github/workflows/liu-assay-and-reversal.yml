@@ -1,0 +1,55 @@
+name: Liu assay and reversal
+on:
+  push:
+    branches: [shaikha/liu-assay-and-reversal]
+    paths: ['.github/workflows/liu-assay-and-reversal.yml', 'scripts/run_liu_assay.py', 'scripts/run_liu_brine.py', 'data/liu-assay-and-reversal/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  confined:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Recover benchmark decks and check their revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          mkdir prior evidence
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/50579391140/artifacts" --jq '.artifacts[] | select(.name=="liu-cyclic-transfer" and .expired==false) | .id')
+          if [ -n "$id" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/prior.zip"
+            unzip -q "$RUNNER_TEMP/prior.zip" -d prior
+            test "$(cat prior/application-revision.txt)" = 5ac47760f45097bdf43548abd85541854b143661
+          fi
+      - name: Run held-out target curves with independently derived parameters
+        run: |
+          set -euo pipefail
+          image=ghcr.io/johntfoster/olivine-carbonation-theory@sha256:6350bd312e30c9d591026a9f9b7fc5eecbf9fb0754e63d0ee6eea735f566c48f
+          docker pull "$image"
+          build_uid=$(docker run --rm --entrypoint id "$image" -u vscode)
+          sudo chown -R "$build_uid" moose_app evidence prior
+          docker run --rm --user vscode --entrypoint bash -v "$PWD:/work" -w /work "$image" -ec '
+            export MOOSE_DIR=/opt/moose
+            with-moose make -C moose_app -j2 MOOSE_DIR=/opt/moose
+            app=/work/moose_app/olivine_carbonation-opt
+            input=/work/moose_app/test/tests/consolidation/reacted_stiffness.i
+            if [ ! -f prior/OL11.i ]; then
+              cd /work/prior
+              with-moose python3 /work/scripts/liu_hold_history.py "$app" "$input" --donors
+              for driver in liu_load_bearing_product liu_finite_contact liu_cycle_transfer; do
+                with-moose python3 "/work/scripts/$driver.py" "$app" "$input"
+              done
+            fi
+            cd /work/evidence
+            with-moose python3 /work/scripts/run_liu_assay.py "$app" /work/prior /work/data/liu-brine-cycle-transfer/pressure.json /work/data/liu-assay-and-reversal/assay.json /work/data/liu-assay-and-reversal/water.json
+          '
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: liu-assay-and-reversal
+          path: evidence/

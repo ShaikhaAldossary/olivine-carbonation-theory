@@ -1,0 +1,47 @@
+{
+  "scale_MPa": 27.769119291552776,
+  "shape": 0.7435287792224557,
+  "dry_width_um": 34.05061475409832,
+  "points": 45,
+  "pressure_min": 187,
+  "pressure_max": 243,
+  "dry_reversal_mae_um": 1.1407242238206021,
+  "reading_variants": [
+    {
+      "scale_MPa": 27.72153210144154,
+      "shape": 0.7381764514733652,
+      "dry_width_um": 33.835450819672126,
+      "points": 42,
+      "pressure_min": 187,
+      "pressure_max": 243,
+      "dry_reversal_mae_um": 0.9845109612637958
+    },
+    {
+      "scale_MPa": 26.79143448616697,
+      "shape": 0.7688958020356716,
+      "dry_width_um": 33.946106557377036,
+      "points": 46,
+      "pressure_min": 187,
+      "pressure_max": 243,
+      "dry_reversal_mae_um": 1.0772396741812245
+    },
+    {
+      "scale_MPa": 27.55096580383373,
+      "shape": 0.7423789109917371,
+      "dry_width_um": 33.981074355971856,
+      "points": 43,
+      "pressure_min": 187,
+      "pressure_max": 243,
+      "dry_reversal_mae_um": 1.1826727368243386
+    },
+    {
+      "scale_MPa": 27.697892390772736,
+      "shape": 0.7653938721221512,
+      "dry_width_um": 34.43913934426229,
+      "points": 47,
+      "pressure_min": 187,
+      "pressure_max": 243,
+      "dry_reversal_mae_um": 1.3467071816999687
+    }
+  ]
+}

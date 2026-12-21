@@ -17,7 +17,7 @@ def interp(x,y,t):
     return y[j-1]+(t-x[j-1])/(x[j]-x[j-1])*(y[j]-y[j-1])
 
 
-def solve(app,prior,name,law,reversible):
+def solve(app,prior,name,law,reversible,extra_loading=None):
     stem,anchor,bc=('OL6_cycle',7.,'series_hold') if name=='OL6' else ('OL11',222.,'contact_position')
     deck=(prior/(stem+'.i')).read_text()
     seq=list(map(float,re.search("time_sequence = '([^']+)'",deck)[1].split()))
@@ -29,7 +29,7 @@ def solve(app,prior,name,law,reversible):
     assert abs(low-3.7)<1e-7 and abs(high-240)<1e-7
     state=1.
     shifts=[]
-    for p in effective:
+    for t,p in zip(grid,effective):
         z=(p-low)/(high-low)
         state=min(max(0,min(1,4*z)),max(state,max(0,min(1,4*z-3))))
         brine=0.
@@ -38,7 +38,8 @@ def solve(app,prior,name,law,reversible):
             capped=max(law['pressure_floor_MPa'],min(law['pressure_cap_MPa'],p))
             brine=law['OL6_dry_width_um']*law['OL6_multiplier']*max(0.,fit['coefficient_at_reference']+
                       fit['slope_per_MPa']*(capped-fit['reference_MPa']))
-        shifts.append((brine*(1-state)+reversible*(high-p))*1e-6)
+        extra=extra_loading(p) if extra_loading is not None and xs[-3]<t<xs[-2] else 0.
+        shifts.append((brine*(1-state)+reversible*(high-p)+extra)*1e-6)
     if name=='OL6' or reversible:
         x,y=function_knots(deck,bc)
         old=[(t,v) for t,v in zip(x,y) if t<=anchor]
