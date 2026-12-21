@@ -1,0 +1,101 @@
+{
+  "donor": "OL14",
+  "pressure_floor_MPa": 60.0,
+  "pressure_cap_MPa": 160.0,
+  "coefficient": {
+    "reference_MPa": 110.0,
+    "coefficient_at_reference": 0.46965662917509426,
+    "slope_per_MPa": -0.004073248948401949
+  },
+  "OL6_dry_width_um": 45.99963114754098,
+  "sensitivity": [
+    {
+      "reference_MPa": 110.0,
+      "coefficient_at_reference": 0.5524353818188161,
+      "slope_per_MPa": -0.004374774476339794
+    },
+    {
+      "reference_MPa": 110.0,
+      "coefficient_at_reference": 0.3964945849977692,
+      "slope_per_MPa": -0.004031013307517602
+    },
+    {
+      "reference_MPa": 110.0,
+      "coefficient_at_reference": 0.5623505270347835,
+      "slope_per_MPa": -0.004429925995558737
+    },
+    {
+      "reference_MPa": 110.0,
+      "coefficient_at_reference": 0.394728050434892,
+      "slope_per_MPa": -0.004028091729994325
+    },
+    {
+      "reference_MPa": 110.0,
+      "coefficient_at_reference": 0.5513493736526826,
+      "slope_per_MPa": -0.004377056636714857
+    },
+    {
+      "reference_MPa": 110.0,
+      "coefficient_at_reference": 0.36544724662806727,
+      "slope_per_MPa": -0.003953821601688986
+    },
+    {
+      "reference_MPa": 110.0,
+      "coefficient_at_reference": 0.567570725343352,
+      "slope_per_MPa": -0.004315728004342709
+    },
+    {
+      "reference_MPa": 110.0,
+      "coefficient_at_reference": 0.355763553973268,
+      "slope_per_MPa": -0.0038300823317840454
+    }
+  ],
+  "checks": {
+    "OL14": {
+      "65-78": {
+        "n": 14,
+        "baseline_width_mae_um": 31.428842838866977,
+        "predicted_width_mae_um": 4.173340086392033,
+        "observed_median_um": 66.5,
+        "predicted_median_um": 62.14669758040598
+      },
+      "80-140": {
+        "n": 61,
+        "baseline_width_mae_um": 20.555388055207064,
+        "predicted_width_mae_um": 0.5640739699754057,
+        "observed_median_um": 57.36065573770492,
+        "predicted_median_um": 56.62033305563904
+      },
+      "143-158": {
+        "n": 16,
+        "baseline_width_mae_um": 12.394106276550632,
+        "predicted_width_mae_um": 0.8617422279452929,
+        "observed_median_um": 46.20614754098358,
+        "predicted_median_um": 47.37146381759466
+      }
+    },
+    "OL15": {
+      "65-78": {
+        "n": 14,
+        "baseline_width_mae_um": 28.63078960255212,
+        "predicted_width_mae_um": 15.849637632299283,
+        "observed_median_um": 44.98360655737707,
+        "predicted_median_um": 29.228396621182583
+      },
+      "80-140": {
+        "n": 61,
+        "baseline_width_mae_um": 19.57428344475065,
+        "predicted_width_mae_um": 9.992518280678459,
+        "observed_median_um": 36.21065573770494,
+        "predicted_median_um": 26.637082134135444
+      },
+      "143-158": {
+        "n": 16,
+        "baseline_width_mae_um": 13.360727220308398,
+        "predicted_width_mae_um": 7.144550774426233,
+        "observed_median_um": 29.508196721311492,
+        "predicted_median_um": 22.41402923386265
+      }
+    }
+  }
+}

@@ -26,7 +26,7 @@ jobs:
             unzip -q "$RUNNER_TEMP/prior.zip" -d prior
             test "$(cat prior/application-revision.txt)" = 5ac47760f45097bdf43548abd85541854b143661
           fi
-      - name: Run OL-6 brine and OL-11 water control
+      - name: Run both specimens with transferred cyclic compliance
         run: |
           set -euo pipefail
           image=ghcr.io/johntfoster/olivine-carbonation-theory@sha256:6350bd312e30c9d591026a9f9b7fc5eecbf9fb0754e63d0ee6eea735f566c48f
@@ -46,7 +46,7 @@ jobs:
               done
             fi
             cd /work/evidence
-            with-moose python3 /work/scripts/run_liu_brine.py "$app" /work/prior /work/data/liu-brine-cycle-transfer/brine.json
+            with-moose python3 /work/scripts/run_liu_brine.py "$app" /work/prior /work/data/liu-brine-cycle-transfer/pressure.json
           '
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
