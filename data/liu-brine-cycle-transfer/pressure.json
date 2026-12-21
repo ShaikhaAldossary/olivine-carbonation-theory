@@ -8,46 +8,59 @@
     "slope_per_MPa": -0.004073248948401949
   },
   "OL6_dry_width_um": 45.99963114754098,
+  "OL6_multiplier": 0.7848767947941132,
+  "OL6_predicted_wet_span_um": 82.84012498220426,
+  "OL6_ratio": 0.6381556347862708,
+  "OL14_ratio": 0.8130647243223315,
+  "OL15_ratio": 0.8198580448703613,
   "sensitivity": [
     {
       "reference_MPa": 110.0,
       "coefficient_at_reference": 0.5524353818188161,
-      "slope_per_MPa": -0.004374774476339794
+      "slope_per_MPa": -0.004374774476339794,
+      "OL6_multiplier": 0.8341100555614854
     },
     {
       "reference_MPa": 110.0,
       "coefficient_at_reference": 0.3964945849977692,
-      "slope_per_MPa": -0.004031013307517602
+      "slope_per_MPa": -0.004031013307517602,
+      "OL6_multiplier": 0.7363520482024286
     },
     {
       "reference_MPa": 110.0,
       "coefficient_at_reference": 0.5623505270347835,
-      "slope_per_MPa": -0.004429925995558737
+      "slope_per_MPa": -0.004429925995558737,
+      "OL6_multiplier": 0.8358915728240448
     },
     {
       "reference_MPa": 110.0,
       "coefficient_at_reference": 0.394728050434892,
-      "slope_per_MPa": -0.004028091729994325
+      "slope_per_MPa": -0.004028091729994325,
+      "OL6_multiplier": 0.735283095889475
     },
     {
       "reference_MPa": 110.0,
       "coefficient_at_reference": 0.5513493736526826,
-      "slope_per_MPa": -0.004377056636714857
+      "slope_per_MPa": -0.004377056636714857,
+      "OL6_multiplier": 0.8346441223815371
     },
     {
       "reference_MPa": 110.0,
       "coefficient_at_reference": 0.36544724662806727,
-      "slope_per_MPa": -0.003953821601688986
+      "slope_per_MPa": -0.003953821601688986,
+      "OL6_multiplier": 0.7262344411264957
     },
     {
       "reference_MPa": 110.0,
       "coefficient_at_reference": 0.567570725343352,
-      "slope_per_MPa": -0.004315728004342709
+      "slope_per_MPa": -0.004315728004342709,
+      "OL6_multiplier": 0.8379837868383779
     },
     {
       "reference_MPa": 110.0,
       "coefficient_at_reference": 0.355763553973268,
-      "slope_per_MPa": -0.0038300823317840454
+      "slope_per_MPa": -0.0038300823317840454,
+      "OL6_multiplier": 0.7215415815179748
     }
   ],
   "checks": {
@@ -78,23 +91,23 @@
       "65-78": {
         "n": 14,
         "baseline_width_mae_um": 28.63078960255212,
-        "predicted_width_mae_um": 15.849637632299283,
+        "predicted_width_mae_um": 15.742848517349824,
         "observed_median_um": 44.98360655737707,
-        "predicted_median_um": 29.228396621182583
+        "predicted_median_um": 29.33518573613204
       },
       "80-140": {
         "n": 61,
         "baseline_width_mae_um": 19.57428344475065,
-        "predicted_width_mae_um": 9.992518280678459,
+        "predicted_width_mae_um": 9.912460690884805,
         "observed_median_um": 36.21065573770494,
-        "predicted_median_um": 26.637082134135444
+        "predicted_median_um": 26.7171397239291
       },
       "143-158": {
         "n": 16,
         "baseline_width_mae_um": 13.360727220308398,
-        "predicted_width_mae_um": 7.144550774426233,
+        "predicted_width_mae_um": 7.0926133604458315,
         "observed_median_um": 29.508196721311492,
-        "predicted_median_um": 22.41402923386265
+        "predicted_median_um": 22.465966647843054
       }
     }
   }

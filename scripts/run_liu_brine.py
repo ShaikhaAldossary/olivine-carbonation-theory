@@ -36,7 +36,7 @@ def solve(app,prior,name,law,reversible):
         if name=='OL6':
             fit=law['coefficient']
             capped=max(law['pressure_floor_MPa'],min(law['pressure_cap_MPa'],p))
-            brine=law['OL6_dry_width_um']*max(0.,fit['coefficient_at_reference']+
+            brine=law['OL6_dry_width_um']*law['OL6_multiplier']*max(0.,fit['coefficient_at_reference']+
                       fit['slope_per_MPa']*(capped-fit['reference_MPa']))
         shifts.append((brine*(1-state)+reversible*(high-p))*1e-6)
     if name=='OL6' or reversible:
