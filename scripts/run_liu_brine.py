@@ -17,7 +17,7 @@ def interp(x,y,t):
     return y[j-1]+(t-x[j-1])/(x[j]-x[j-1])*(y[j]-y[j-1])
 
 
-def solve(app,prior,name,law,reversible,extra_loading=None):
+def solve(app,prior,name,law,reversible,extra_loading=None,extra_reversible=None):
     stem,anchor,bc=('OL6_cycle',7.,'series_hold') if name=='OL6' else ('OL11',222.,'contact_position')
     deck=(prior/(stem+'.i')).read_text()
     seq=list(map(float,re.search("time_sequence = '([^']+)'",deck)[1].split()))
@@ -39,6 +39,8 @@ def solve(app,prior,name,law,reversible,extra_loading=None):
             brine=law['OL6_dry_width_um']*law['OL6_multiplier']*max(0.,fit['coefficient_at_reference']+
                       fit['slope_per_MPa']*(capped-fit['reference_MPa']))
         extra=extra_loading(p) if extra_loading is not None and xs[-3]<t<xs[-2] else 0.
+        if extra_reversible is not None:
+            extra+=extra_reversible(p)
         shifts.append((brine*(1-state)+reversible*(high-p)+extra)*1e-6)
     if name=='OL6' or reversible:
         x,y=function_knots(deck,bc)

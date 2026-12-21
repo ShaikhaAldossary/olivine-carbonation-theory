@@ -1,0 +1,47 @@
+{
+  "permanent_compliance": 4.229295634722937e-13,
+  "excess_compliance_at_110": 0.4212086155606025,
+  "closure_MPa": 72.40523456154712,
+  "points": 123,
+  "donor_fit_mae_um": 0.49317654127140964,
+  "min_MPa": 65.0,
+  "max_MPa": 158.0,
+  "reading_variants": [
+    {
+      "permanent_compliance": 1.5558149732856335e-16,
+      "excess_compliance_at_110": 0.4219664741315778,
+      "closure_MPa": 71.2554010114989,
+      "points": 123,
+      "donor_fit_mae_um": 0.4663388402546738,
+      "min_MPa": 65.0,
+      "max_MPa": 158.0
+    },
+    {
+      "permanent_compliance": 4.9579223138650795e-17,
+      "excess_compliance_at_110": 0.42042800491531623,
+      "closure_MPa": 72.73601697462183,
+      "points": 123,
+      "donor_fit_mae_um": 0.4928354835750656,
+      "min_MPa": 65.0,
+      "max_MPa": 158.0
+    },
+    {
+      "permanent_compliance": 6.733946903867986e-16,
+      "excess_compliance_at_110": 0.42420227612780664,
+      "closure_MPa": 71.58079745616911,
+      "points": 123,
+      "donor_fit_mae_um": 0.4684734678750186,
+      "min_MPa": 65.0,
+      "max_MPa": 158.0
+    },
+    {
+      "permanent_compliance": 1.1640460676227342e-13,
+      "excess_compliance_at_110": 0.42233331265712426,
+      "closure_MPa": 73.28856338840738,
+      "points": 123,
+      "donor_fit_mae_um": 0.5004154447338046,
+      "min_MPa": 65.0,
+      "max_MPa": 158.0
+    }
+  ]
+}

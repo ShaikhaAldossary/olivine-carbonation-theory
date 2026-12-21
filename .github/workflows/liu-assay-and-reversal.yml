@@ -46,7 +46,7 @@ jobs:
               done
             fi
             cd /work/evidence
-            with-moose python3 /work/scripts/run_liu_assay.py "$app" /work/prior /work/data/liu-brine-cycle-transfer/pressure.json /work/data/liu-assay-and-reversal/assay.json /work/data/liu-assay-and-reversal/water.json
+            with-moose python3 /work/scripts/run_liu_assay.py "$app" /work/prior /work/data/liu-brine-cycle-transfer/pressure.json /work/data/liu-assay-and-reversal/assay.json /work/data/liu-assay-and-reversal/water.json /work/data/liu-assay-and-reversal/curvature.json
           '
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
