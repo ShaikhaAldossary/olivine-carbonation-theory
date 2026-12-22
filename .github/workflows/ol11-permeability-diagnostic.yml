@@ -1,4 +1,4 @@
-name: OL11 isolated permeability diagnostic
+name: OL11 mass-neutral feasibility diagnostic
 on:
   push:
     branches: [shaikha/ol11-permeability-diagnostic]
@@ -38,15 +38,42 @@ jobs:
           b=math.log(8.7e-17/4.5e-21)/(.13/.39)
           v=1/3000+S/(2*M*2200)-(2*M+S-2*C)/(2*M*rho)
           gamma=b*v/phi
-          candidate=base.replace(old,f"exp(-{gamma:.17g}*mag)")
-          assert candidate.replace(f"exp(-{gamma:.17g}*mag)",old)==base
+          # Compute a constant effective capture that preserves the accepted
+          # numerical final carbonate mass, not measured permeability.
+          rows=list(csv.DictReader(pathlib.Path("baseline/OL11.csv").open()))
+          times=[float(r["time"]) for r in rows if 0<=float(r["time"])<=218]
+          target=float(next(r["mag_mean"] for r in rows if float(r["time"])==218))
+          rate=.002253031880585401
+          def end(rate_factor):
+            m=0.
+            for t0,t in zip(times,times[1:]):
+              a=(t-t0)*rate*rate_factor*(40000+(560000-40000)*t/218)
+              lo,hi=m,m+a
+              for _ in range(60):
+                mid=(lo+hi)/2
+                if mid-m-a*math.exp(-gamma*mid)<0:lo=mid
+                else:hi=mid
+              m=(lo+hi)/2
+            return m
+          lo,hi=0.,1.
+          for _ in range(60):
+            mid=(lo+hi)/2
+            if end(mid)<target:lo=mid
+            else:hi=mid
+          capture=(lo+hi)/2
+          assert abs(end(capture)-target)<1e-9 and 0<capture<1
+          old_capture="0.002253031880585401*relative_k*active_dp"
+          new_capture=f"{rate*capture:.17g}*relative_k*active_dp"
+          assert base.count(old_capture)==1
+          candidate=base.replace(old,f"exp(-{gamma:.17g}*mag)").replace(old_capture,new_capture)
+          assert candidate.replace(f"exp(-{gamma:.17g}*mag)",old).replace(new_capture,old_capture)==base
           pathlib.Path("evidence/OL11.i").write_text(candidate)
           pathlib.Path("evidence/diagnostic_input.json").write_text(json.dumps(dict(
             baseline_sha256=hashlib.sha256(base.encode()).hexdigest(),
             old_gamma=.033118227017482446,new_gamma=gamma,donor_b=b,
             silica_density_assumed_kg_m3=2200,host_density_kg_m3=rho,
             net_solid_volume_m3_per_kg_carbonate=v,
-            scope="isolated input sensitivity; frozen cyclic forcing, no adoption or calibration to target"),indent=2))
+            effective_capture=capture, target_baseline_mag_density_kg_m3=target, scope="inverse mass-neutral feasibility; no measured OL11 permeability used; effective capture unvalidated; no adoption"),indent=2))
           PY
       - name: Rebuild pinned MOOSE application and run the OL11 diagnostic
         run: |
@@ -58,13 +85,15 @@ jobs:
           sudo chown -R "$build_uid" moose_app evidence
           docker run --rm --user vscode --entrypoint bash -v "$PWD:/work" -w /work "$image" -ec '
             export MOOSE_DIR=/opt/moose
+            git config --global --add safe.directory /work
             with-moose make -C moose_app -j2 MOOSE_DIR=/opt/moose
             cd /work/evidence
-            with-moose /work/moose_app/olivine_carbonation-opt -i OL11.i Outputs/file_base=OL11 > OL11.log 2>&1
+            with-moose /work/moose_app/olivine_carbonation-opt -i OL11.i Outputs/file_base=OL11 Executioner/nl_abs_tol=1e-5 Executioner/nl_rel_tol=1e-8 Executioner/dtmin=1e-8 > OL11.log 2>&1
           '
       - name: Compare reactive outputs and the unchanged cycle schedule
         if: always()
         run: |
+          sudo chown -R "$(id -u):$(id -g)" evidence
           python3 - <<'PY'
           import csv, json, math, pathlib
           def read(path):
@@ -90,5 +119,5 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: ol11-isolated-permeability-diagnostic
+          name: ol11-mass-neutral-feasibility
           path: evidence/
