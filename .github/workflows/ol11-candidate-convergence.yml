@@ -1,0 +1,98 @@
+name: OL11 coupled candidate convergence
+on:
+  push:
+    branches: [shaikha/ol11-coupled-closure-check]
+    paths: ['.github/workflows/ol11-candidate-convergence.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  convergence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [mesh, time2, time4]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Reproduce checked cases without refitting
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GROUP: ${{ matrix.group }}
+        run: |
+          set -euo pipefail
+          mkdir archived evidence
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17509862111/zip" > "$RUNNER_TEMP/solver.zip"
+          echo "397d8fe16e4e63e2cae4e965f805b0f469469f2be315e7f842df4247e92b1ab7  $RUNNER_TEMP/solver.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/solver.zip" -d archived
+          git rev-parse HEAD > evidence/application-revision.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          import csv, json, os, re
+          g=os.environ['GROUP']
+          cases={'mesh':[('capacity20',16,1),('capacity20',32,1),('gradient_control',32,1)],
+                 'time2':[('capacity20',8,2),('gradient_control',8,2),('capacity20',16,2)],
+                 'time4':[('capacity20',8,4),('gradient_control',8,4)]}[g]
+          specs=[]
+          for parent,nx,split in cases:
+              base=Path('archived/'+parent+'.i').read_text()
+              assert base.count('nx = 8')==1
+              text=base.replace('nx = 8',f'nx = {nx}')
+              seq=re.search(r"time_sequence = '([^']+)'",text)
+              assert seq
+              times=[float(t) for t in seq.group(1).split()]
+              assert len(times)==1257
+              refined=[]
+              for a,b in zip(times,times[1:]):
+                  refined.extend([a+(b-a)*i/split for i in range(split)])
+              refined.append(times[-1])
+              assert len(refined)==(len(times)-1)*split+1
+              assert all(a<b for a,b in zip(refined,refined[1:]))
+              string=' '.join(format(x,'.17g') for x in refined)
+              name=f'{parent}_nx{nx}_s{split}'
+              deck=text[:seq.start(1)]+string+text[seq.end(1):]
+              Path('evidence/'+name+'.i').write_text(deck)
+              specs.append(dict(name=name,parent=parent,nx=nx,subdivision=split,expected=len(refined)))
+          Path('evidence/cases.json').write_text(json.dumps(specs,indent=2))
+          Path('evidence/cases.txt').write_text('\n'.join(x['name'] for x in specs)+'\n')
+          PY
+      - name: Solve all selected discretizations
+        run: |
+          set -euo pipefail
+          image=ghcr.io/johntfoster/olivine-carbonation-theory@sha256:6350bd312e30c9d591026a9f9b7fc5eecbf9fb0754e63d0ee6eea735f566c48f
+          echo "$image" > evidence/runtime.txt
+          docker pull "$image"
+          build_uid=$(docker run --rm --entrypoint id "$image" -u vscode)
+          sudo chown -R "$build_uid" moose_app evidence
+          docker run --rm --user vscode --entrypoint bash -v "$PWD:/work" -w /work "$image" -ec '
+            export MOOSE_DIR=/opt/moose
+            git config --global --add safe.directory /work
+            with-moose make -C moose_app -j2 MOOSE_DIR=/opt/moose
+            cd /work/evidence
+            failed=0
+            while read -r c; do
+              echo "Running $c"
+              with-moose /work/moose_app/olivine_carbonation-opt -i "$c.i" Outputs/file_base="$c" Executioner/nl_abs_tol=1e-5 Executioner/nl_rel_tol=1e-8 Executioner/dtmin=1e-8 > "$c.log" 2>&1 || { tail -50 "$c.log"; failed=1; }
+            done < cases.txt
+            exit "$failed"
+          '
+      - name: Verify complete solver outputs
+        if: always()
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" evidence
+          python3 - <<'PY'
+          import csv,json,pathlib
+          for c in json.loads(pathlib.Path('evidence/cases.json').read_text()):
+              p=pathlib.Path('evidence/'+c['name']+'.log')
+              assert 'Finished Executing' in p.read_text(), c['name']
+              with open('evidence/'+c['name']+'.csv') as f:
+                  assert len(list(csv.DictReader(f)))==c['expected'],c['name']
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ol11-convergence-${{ matrix.group }}
+          path: evidence/
