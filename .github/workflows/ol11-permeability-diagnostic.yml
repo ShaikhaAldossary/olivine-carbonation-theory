@@ -1,0 +1,94 @@
+name: OL11 isolated permeability diagnostic
+on:
+  push:
+    branches: [shaikha/ol11-permeability-diagnostic]
+    paths: ['.github/workflows/ol11-permeability-diagnostic.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  isolated-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify frozen baseline and construct one diagnostic deck
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir baseline evidence
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17405856116/zip" > "$RUNNER_TEMP/baseline.zip"
+          echo "9bcb8da569e12aa980e751010305d3ca5da7fabff24e005bf8e7c8003041dcf0  $RUNNER_TEMP/baseline.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/baseline.zip" -d baseline
+          git rev-parse HEAD > evidence/application-revision.txt
+          python3 - <<'PY'
+          import csv, hashlib, json, math, pathlib
+          base=pathlib.Path("baseline/OL11.i").read_text()
+          old="exp(-0.033118227017482446*mag)"
+          assert base.count(old)==1
+          # Diagnostic alternative: OL5-calibrated net pore-volume loss,
+          # not a fit to OL11. Silica-equivalent density is an assumed
+          # 2200 kg/m3; no new constitutive law is adopted.
+          A=math.pi*.0193**2/4; H=.004900; phi=.252
+          rho=.003559/(A*H*(1-phi))
+          M=.084313; S=.060083; C=.044010
+          b=math.log(8.7e-17/4.5e-21)/(.13/.39)
+          v=1/3000+S/(2*M*2200)-(2*M+S-2*C)/(2*M*rho)
+          gamma=b*v/phi
+          candidate=base.replace(old,f"exp(-{gamma:.17g}*mag)")
+          assert candidate.replace(f"exp(-{gamma:.17g}*mag)",old)==base
+          pathlib.Path("evidence/OL11.i").write_text(candidate)
+          pathlib.Path("evidence/diagnostic_input.json").write_text(json.dumps(dict(
+            baseline_sha256=hashlib.sha256(base.encode()).hexdigest(),
+            old_gamma=.033118227017482446,new_gamma=gamma,donor_b=b,
+            silica_density_assumed_kg_m3=2200,host_density_kg_m3=rho,
+            net_solid_volume_m3_per_kg_carbonate=v,
+            scope="isolated input sensitivity; frozen cyclic forcing, no adoption or calibration to target"),indent=2))
+          PY
+      - name: Rebuild pinned MOOSE application and run the OL11 diagnostic
+        run: |
+          set -euo pipefail
+          image=ghcr.io/johntfoster/olivine-carbonation-theory@sha256:6350bd312e30c9d591026a9f9b7fc5eecbf9fb0754e63d0ee6eea735f566c48f
+          echo "$image" > evidence/runtime.txt
+          docker pull "$image"
+          build_uid=$(docker run --rm --entrypoint id "$image" -u vscode)
+          sudo chown -R "$build_uid" moose_app evidence
+          docker run --rm --user vscode --entrypoint bash -v "$PWD:/work" -w /work "$image" -ec '
+            export MOOSE_DIR=/opt/moose
+            with-moose make -C moose_app -j2 MOOSE_DIR=/opt/moose
+            cd /work/evidence
+            with-moose /work/moose_app/olivine_carbonation-opt -i OL11.i Outputs/file_base=OL11 > OL11.log 2>&1
+          '
+      - name: Compare reactive outputs and the unchanged cycle schedule
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import csv, json, math, pathlib
+          def read(path):
+            with open(path) as f:return {float(r["time"]):{k:float(v) for k,v in r.items()} for r in csv.DictReader(f)}
+          p=pathlib.Path("evidence/OL11.csv")
+          if not p.exists(): raise SystemExit("No computed diagnostic CSV")
+          a,b=read("baseline/OL11.csv"),read(p)
+          assert a.keys()==b.keys()
+          H=.0049; A=math.pi*.0193**2/4
+          def summary(r):
+            s,e=r[0.],r[218.]
+            return dict(shortening_um=(s["top_u"]-e["top_u"])*1e6,
+            axial_strain_pct=100*(s["top_u"]-e["top_u"])/H,
+            final_k_m2=-e["outlet"]*3.1e-17*H/5.6e5,carbonate_g=e["mag_mean"]*A*H*1000,
+            pressure_Pa=e["pressure_check"],force_N_m2=e["force"])
+          result=dict(baseline=summary(a),diagnostic=summary(b),
+            row_count=len(a),max_pressure_difference_Pa=max(abs(a[t]["pressure_check"]-b[t]["pressure_check"]) for t in a),
+            max_force_difference_N_per_m2=max(abs(a[t]["force"]-b[t]["force"]) for t in a),
+            max_top_displacement_change_um=1e6*max(abs(a[t]["top_u"]-b[t]["top_u"]) for t in a))
+          pathlib.Path("evidence/diagnostic_summary.json").write_text(json.dumps(result,indent=2))
+          print(json.dumps(result,indent=2))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ol11-isolated-permeability-diagnostic
+          path: evidence/
