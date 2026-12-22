@@ -1,0 +1,56 @@
+{
+  "scope": "Conditional reconstruction of advective carbon exposure from digitized permeability. Pressure histories are unknown; constant-min/max are limiting scenarios, not recorded history. Log-linear gap interpolation and feed concentration are assumptions. Diffusion, effluent chemistry and phase storage not reconstructed.",
+  "observation_rows": 319,
+  "scenarios": {
+    "minimum": {
+      "advected_carbonate_equivalent_g": 0.723449154278886,
+      "required_capture_to_match_assay": 0.7381077119818598,
+      "mass_at_inverse_capture_g": 0.26643887649096587
+    },
+    "linear": {
+      "advected_carbonate_equivalent_g": 1.8754410091177078,
+      "required_capture_to_match_assay": 0.2847241781554142,
+      "mass_at_inverse_capture_g": 0.6907056182717952
+    },
+    "maximum": {
+      "advected_carbonate_equivalent_g": 10.128288159904402,
+      "required_capture_to_match_assay": 0.0527219794272757,
+      "mass_at_inverse_capture_g": 3.730144270873521
+    }
+  },
+  "figure_reading_sensitivity_minus_2px": {
+    "minimum": {
+      "advected_carbonate_equivalent_g": 0.6636979302869772,
+      "required_capture_to_match_assay": 0.8045578803735461,
+      "mass_at_inverse_capture_g": 0.24443311576099044
+    },
+    "linear": {
+      "advected_carbonate_equivalent_g": 1.7179100743619335,
+      "required_capture_to_match_assay": 0.3108331500985767,
+      "mass_at_inverse_capture_g": 0.6326885965907939
+    },
+    "maximum": {
+      "advected_carbonate_equivalent_g": 9.291771024017681,
+      "required_capture_to_match_assay": 0.05746842002668187,
+      "mass_at_inverse_capture_g": 3.422063620653866
+    }
+  },
+  "figure_reading_sensitivity_plus_2px": {
+    "minimum": {
+      "advected_carbonate_equivalent_g": 0.7886906988237333,
+      "required_capture_to_match_assay": 0.6770504594467665,
+      "mass_at_inverse_capture_g": 0.29046666576440994
+    },
+    "linear": {
+      "advected_carbonate_equivalent_g": 2.0475336820696755,
+      "required_capture_to_match_assay": 0.26079346321680147,
+      "mass_at_inverse_capture_g": 0.7540855782350543
+    },
+    "maximum": {
+      "advected_carbonate_equivalent_g": 11.041669783532265,
+      "required_capture_to_match_assay": 0.04836074710334047,
+      "mass_at_inverse_capture_g": 4.066533320701739
+    }
+  },
+  "inverse_capture": 0.36828970621514473
+}

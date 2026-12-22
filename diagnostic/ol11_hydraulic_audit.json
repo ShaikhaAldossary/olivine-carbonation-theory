@@ -1,0 +1,132 @@
+{
+  "provenance": {
+    "baseline_commit": "0106487a4f4b486819ce12831c37983ee79f026d",
+    "solver_run": 50723717917,
+    "archive_sha256": "9bcb8da569e12aa980e751010305d3ca5da7fabff24e005bf8e7c8003041dcf0",
+    "scope": "Independent time-discrete replay of retrieved MOOSE data; no new MOOSE solve claimed by this script."
+  },
+  "baseline_verification": {
+    "reaction_rows": 513,
+    "max_mag_density_error_kg_m3": 2.963584933013408e-08,
+    "max_relative_k_error": 2.1819900664077352e-08,
+    "MOOSE_shortening_um": 7.873496032892801,
+    "MOOSE_k_m2": 6.366959976327999e-21,
+    "MOOSE_carbonate_g": 0.3675131843612145,
+    "MOOSE_strain_pct": 0.16068359250801634
+  },
+  "alternative": {
+    "donor": "OL5 Table 8",
+    "donor_b": 29.608758002581336,
+    "silica_density_assumed_kg_m3": 2200,
+    "host_rho_kg_m3": 3319.1418309108853,
+    "net_volume_per_kg_carbonate_m3": 0.00024392418702721518,
+    "gamma_ratio": 0.865381162019588,
+    "frozen_state_k_m2": 1.9967771776092317e-20,
+    "frozen_relative_error_pct": -0.16114111953841048,
+    "frozen_log_error": -0.0007003914512232238,
+    "frozen_state_carbonate_g": 0.3675131843612145,
+    "coupled_discrete": {
+      "gamma": 0.028659889780417475,
+      "carbonate_g": 0.41745349321495634,
+      "final_k_m2": 7.357147073485118e-21,
+      "relative_error_pct": -63.21426463257441,
+      "log_error": -0.4343205577450942,
+      "continuous_limit_k_m2": 7.339040158538491e-21,
+      "time_discretization_relative_pct": 0.24672047782106077
+    },
+    "baseline_discrete": {
+      "gamma": 0.033118227017482446,
+      "carbonate_g": 0.3675131843612971,
+      "final_k_m2": 6.366959976217753e-21,
+      "relative_error_pct": -68.16520011891123,
+      "log_error": -0.4970978758397826,
+      "continuous_limit_k_m2": 6.351269516090468e-21,
+      "time_discretization_relative_pct": 0.24704447020449383
+    },
+    "additional_carbonate_pct": 13.588712181998197,
+    "predicted_pore_volume_loss_cm3": 0.08964535471709228
+  },
+  "donor_transfer_using_measured_pore_loss": {
+    "OL5": {
+      "conditioned_on_measured_pore_volume": true,
+      "pore_loss_fraction": 0.33333333333333337,
+      "predicted_k_m2": 4.5000000000000034e-21,
+      "observed_k_m2": 4.5e-21,
+      "relative_error_pct": 8.881784197001252e-14,
+      "log_error": 3.857309866213147e-16,
+      "effective_b_from_observations": 29.608758002581336
+    },
+    "OL6": {
+      "conditioned_on_measured_pore_volume": true,
+      "pore_loss_fraction": 0.33333333333333337,
+      "predicted_k_m2": 4.862068965517245e-21,
+      "observed_k_m2": 1.3e-20,
+      "relative_error_pct": -62.5994694960212,
+      "log_error": -0.4271222375504127,
+      "effective_b_from_observations": 26.658302111371807
+    },
+    "OL7": {
+      "conditioned_on_measured_pore_volume": true,
+      "pore_loss_fraction": 0.29729729729729726,
+      "predicted_k_m2": 3.608186814926535e-20,
+      "observed_k_m2": 2.4e-21,
+      "relative_error_pct": 1403.4111728860564,
+      "log_error": 1.1770777734641076,
+      "effective_b_from_observations": 38.72529474580896
+    },
+    "OL8": {
+      "conditioned_on_measured_pore_volume": true,
+      "pore_loss_fraction": 0.18918918918918926,
+      "predicted_k_m2": 2.7688062956605087e-19,
+      "observed_k_m2": 2.4e-20,
+      "relative_error_pct": 1053.6692898585454,
+      "log_error": 1.0620813320663427,
+      "effective_b_from_observations": 42.53514482861549
+    },
+    "OL11": {
+      "conditioned_on_measured_pore_volume": true,
+      "pore_loss_fraction": 0.3055555555555556,
+      "predicted_k_m2": 3.649616095247965e-21,
+      "observed_k_m2": 2e-20,
+      "relative_error_pct": -81.75191952376018,
+      "log_error": -0.7387828124360433,
+      "effective_b_from_observations": 24.04148795971623
+    }
+  },
+  "parameter_sensitivity": {
+    "assumptions": "silica-equivalent density illustrative 2000-2600 kg/m3; OL5 rounded pore volumes independently \u00b10.005 cm3",
+    "cases": 36,
+    "coupled_k_range": [
+      6.451284156102694e-21,
+      8.712380742600338e-21
+    ],
+    "coupled_carbonate_range_g": [
+      0.3718046105910798,
+      0.48435978757542525
+    ],
+    "frozen_k_range": [
+      7.114446216115814e-21,
+      6.263711527197145e-20
+    ]
+  },
+  "inverse_diagnostic_not_prediction": {
+    "target_k_at_fixed_old_mass_gamma": 0.028653599294696415,
+    "target_k_coupled_gamma": 0.010538122043660158,
+    "target_k_coupled_gamma_ratio": 0.3181970471455883,
+    "target_k_coupled_carbonate_g": 0.9992838834637938,
+    "mass_needed_at_original_closure_g": 0.31796918097835514,
+    "mass_change_pct": -13.48087782727394,
+    "target_equivalent_average_dp_Pa": 95227.08893659063,
+    "baseline_average_dp_Pa": 300000.0,
+    "two_level_step_time_h": 194.847105022737,
+    "figure4_visible_k_rows": 319,
+    "outside_min_dp_bound_even_with_2px": 218,
+    "outside_max_dp_bound_even_with_2px": 0,
+    "past_dose_exceeds_target_endpoint_even_with_2px": 0,
+    "log_mae": {
+      "baseline": 0.8098811772141591,
+      "net_pore": 0.7474326551484185,
+      "endpoint_fitted_not_a_prediction": 0.3211579357761607
+    }
+  }
+}

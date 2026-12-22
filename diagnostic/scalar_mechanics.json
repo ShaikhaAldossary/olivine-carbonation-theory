@@ -1,0 +1,8 @@
+{
+  "scope": "Scalar sensitivity cross-checked against archived MOOSE displacement; frozen prescribed contact history and series displacement, no new solver claim",
+  "max_baseline_displacement_error_um": 7.073307868241119e-09,
+  "candidate_shortening_um": 7.86169523671376,
+  "candidate_wet_span_um": 78.48018558138352,
+  "candidate_median_loop_width_um": 22.08815166018036,
+  "max_candidate_displacement_delta_um": 0.18482190335987533
+}

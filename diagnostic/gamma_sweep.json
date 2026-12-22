@@ -1,0 +1,590 @@
+{
+  "scope": "unfitted, predeclared gamma-only sensitivity conditional on existing input/rate/forcing; each is numerical scalar calculation not a new MOOSE run; OL6 unchanged",
+  "cases": [
+    {
+      "gamma_ratio": 1.0,
+      "final_k_m2": 6.366959976217753e-21,
+      "permeability_error_pct": 68.16520011891123,
+      "carbonate_g": 0.3675131843612971,
+      "shortening_um": 7.873496032892801,
+      "shortening_error_pct": 7.12239500534424,
+      "strain_trace_mae_pp": 0.016842408700347648,
+      "protected_regression_count": 0,
+      "regressions": []
+    },
+    {
+      "gamma_ratio": 0.9990000000000001,
+      "final_k_m2": 6.373331865929925e-21,
+      "permeability_error_pct": 68.13334067035038,
+      "carbonate_g": 0.36783772562521616,
+      "shortening_um": 7.873419194802243,
+      "shortening_error_pct": 7.121349589146164,
+      "strain_trace_mae_pp": 0.016841185261920407,
+      "protected_regression_count": 8,
+      "regressions": [
+        {
+          "window": "65-78",
+          "metric": "loading_mae_um",
+          "regression": 5.0364072048336705e-05
+        },
+        {
+          "window": "65-78",
+          "metric": "unloading_mae_um",
+          "regression": 4.3599730109589174e-05
+        },
+        {
+          "window": "143-158",
+          "metric": "loading_mae_um",
+          "regression": 0.00023458622356420378
+        },
+        {
+          "window": "143-158",
+          "metric": "width_mae_um",
+          "regression": 0.00011411142644984773
+        },
+        {
+          "window": "158-190",
+          "metric": "loading_mae_um",
+          "regression": 0.00018853434664256596
+        },
+        {
+          "window": "158-190",
+          "metric": "width_mae_um",
+          "regression": 0.00019318417383262787
+        },
+        {
+          "window": "143-190",
+          "metric": "loading_mae_um",
+          "regression": 0.00020388497228318592
+        },
+        {
+          "window": "143-190",
+          "metric": "width_mae_um",
+          "regression": 0.00016682659137168265
+        }
+      ]
+    },
+    {
+      "gamma_ratio": 0.99,
+      "final_k_m2": 6.43125800619066e-21,
+      "permeability_error_pct": 67.8437099690467,
+      "carbonate_g": 0.3707861196141014,
+      "shortening_um": 7.872721225595788,
+      "shortening_error_pct": 7.111853409466495,
+      "strain_trace_mae_pp": 0.01683007325145357,
+      "protected_regression_count": 8,
+      "regressions": [
+        {
+          "window": "65-78",
+          "metric": "loading_mae_um",
+          "regression": 0.0005078688056089908
+        },
+        {
+          "window": "65-78",
+          "metric": "unloading_mae_um",
+          "regression": 0.0004396798497503518
+        },
+        {
+          "window": "143-158",
+          "metric": "loading_mae_um",
+          "regression": 0.0023655093423826656
+        },
+        {
+          "window": "143-158",
+          "metric": "width_mae_um",
+          "regression": 0.0011506928567541763
+        },
+        {
+          "window": "158-190",
+          "metric": "loading_mae_um",
+          "regression": 0.0019011131493071876
+        },
+        {
+          "window": "158-190",
+          "metric": "width_mae_um",
+          "regression": 0.0019480665408579956
+        },
+        {
+          "window": "143-190",
+          "metric": "loading_mae_um",
+          "regression": 0.002055911880332495
+        },
+        {
+          "window": "143-190",
+          "metric": "width_mae_um",
+          "regression": 0.0016822753128233892
+        }
+      ]
+    },
+    {
+      "gamma_ratio": 0.9799999999999999,
+      "final_k_m2": 6.496867943763893e-21,
+      "permeability_error_pct": 67.51566028118053,
+      "carbonate_g": 0.37412134477823733,
+      "shortening_um": 7.871931877436598,
+      "shortening_error_pct": 7.101113978729234,
+      "strain_trace_mae_pp": 0.01681771840267839,
+      "protected_regression_count": 8,
+      "regressions": [
+        {
+          "window": "65-78",
+          "metric": "loading_mae_um",
+          "regression": 0.0010253050257915675
+        },
+        {
+          "window": "65-78",
+          "metric": "unloading_mae_um",
+          "regression": 0.0008876935998745061
+        },
+        {
+          "window": "143-158",
+          "metric": "loading_mae_um",
+          "regression": 0.0047754748037163175
+        },
+        {
+          "window": "143-158",
+          "metric": "width_mae_um",
+          "regression": 0.0023230603649466164
+        },
+        {
+          "window": "158-190",
+          "metric": "loading_mae_um",
+          "regression": 0.0038379080122055154
+        },
+        {
+          "window": "158-190",
+          "metric": "width_mae_um",
+          "regression": 0.003932847260360028
+        },
+        {
+          "window": "143-190",
+          "metric": "loading_mae_um",
+          "regression": 0.0041504302760426715
+        },
+        {
+          "window": "143-190",
+          "metric": "width_mae_um",
+          "regression": 0.0033962516285556132
+        }
+      ]
+    },
+    {
+      "gamma_ratio": 0.95,
+      "final_k_m2": 6.701983392914366e-21,
+      "permeability_error_pct": 66.49008303542816,
+      "carbonate_g": 0.3845194622691544,
+      "shortening_um": 7.869472281863252,
+      "shortening_error_pct": 7.067650093377575,
+      "strain_trace_mae_pp": 0.01678178840133185,
+      "protected_regression_count": 8,
+      "regressions": [
+        {
+          "window": "65-78",
+          "metric": "loading_mae_um",
+          "regression": 0.00263786191151133
+        },
+        {
+          "window": "65-78",
+          "metric": "unloading_mae_um",
+          "regression": 0.00228423041083059
+        },
+        {
+          "window": "143-158",
+          "metric": "loading_mae_um",
+          "regression": 0.012285290342507027
+        },
+        {
+          "window": "143-158",
+          "metric": "width_mae_um",
+          "regression": 0.005976652440068619
+        },
+        {
+          "window": "158-190",
+          "metric": "loading_mae_um",
+          "regression": 0.00987294961402796
+        },
+        {
+          "window": "158-190",
+          "metric": "width_mae_um",
+          "regression": 0.010266132478598422
+        },
+        {
+          "window": "143-190",
+          "metric": "loading_mae_um",
+          "regression": 0.010677063190187797
+        },
+        {
+          "window": "143-190",
+          "metric": "width_mae_um",
+          "regression": 0.00883630579908845
+        }
+      ]
+    },
+    {
+      "gamma_ratio": 0.9,
+      "final_k_m2": 7.074222468196077e-21,
+      "permeability_error_pct": 64.62888765901963,
+      "carbonate_g": 0.40328197966167095,
+      "shortening_um": 7.865039233513692,
+      "shortening_error_pct": 7.007336510390383,
+      "strain_trace_mae_pp": 0.016720262081929393,
+      "protected_regression_count": 8,
+      "regressions": [
+        {
+          "window": "65-78",
+          "metric": "loading_mae_um",
+          "regression": 0.005545147365921821
+        },
+        {
+          "window": "65-78",
+          "metric": "unloading_mae_um",
+          "regression": 0.004803317660909245
+        },
+        {
+          "window": "143-158",
+          "metric": "loading_mae_um",
+          "regression": 0.025822135354636178
+        },
+        {
+          "window": "143-158",
+          "metric": "width_mae_um",
+          "regression": 0.012563666226949988
+        },
+        {
+          "window": "158-190",
+          "metric": "loading_mae_um",
+          "regression": 0.02075027549047226
+        },
+        {
+          "window": "158-190",
+          "metric": "width_mae_um",
+          "regression": 0.02217101213527284
+        },
+        {
+          "window": "143-190",
+          "metric": "loading_mae_um",
+          "regression": 0.022440895445193787
+        },
+        {
+          "window": "143-190",
+          "metric": "width_mae_um",
+          "regression": 0.018968563499165203
+        }
+      ]
+    },
+    {
+      "gamma_ratio": 0.865381162019588,
+      "final_k_m2": 7.357147073485118e-21,
+      "permeability_error_pct": 63.21426463257441,
+      "carbonate_g": 0.41745349321495634,
+      "shortening_um": 7.86169523671376,
+      "shortening_error_pct": 6.961839955289251,
+      "strain_trace_mae_pp": 0.01667446186883853,
+      "protected_regression_count": 8,
+      "regressions": [
+        {
+          "window": "65-78",
+          "metric": "loading_mae_um",
+          "regression": 0.011983637742125519
+        },
+        {
+          "window": "65-78",
+          "metric": "unloading_mae_um",
+          "regression": 0.006705288333157533
+        },
+        {
+          "window": "143-158",
+          "metric": "loading_mae_um",
+          "regression": 0.036034738043071
+        },
+        {
+          "window": "143-158",
+          "metric": "width_mae_um",
+          "regression": 0.01753414574240536
+        },
+        {
+          "window": "158-190",
+          "metric": "loading_mae_um",
+          "regression": 0.02895546818313033
+        },
+        {
+          "window": "158-190",
+          "metric": "width_mae_um",
+          "regression": 0.031154725285048812
+        },
+        {
+          "window": "143-190",
+          "metric": "loading_mae_um",
+          "regression": 0.031315224803110775
+        },
+        {
+          "window": "143-190",
+          "metric": "width_mae_um",
+          "regression": 0.026614532104167643
+        }
+      ]
+    },
+    {
+      "gamma_ratio": 0.8,
+      "final_k_m2": 7.958251690318948e-21,
+      "permeability_error_pct": 60.20874154840526,
+      "carbonate_g": 0.44732117632399404,
+      "shortening_um": 7.854659643713888,
+      "shortening_error_pct": 6.866117601549515,
+      "strain_trace_mae_pp": 0.01657824535945771,
+      "protected_regression_count": 8,
+      "regressions": [
+        {
+          "window": "65-78",
+          "metric": "loading_mae_um",
+          "regression": 0.03220665587319416
+        },
+        {
+          "window": "65-78",
+          "metric": "unloading_mae_um",
+          "regression": 0.010711822959446504
+        },
+        {
+          "window": "143-158",
+          "metric": "loading_mae_um",
+          "regression": 0.057525171067627
+        },
+        {
+          "window": "143-158",
+          "metric": "width_mae_um",
+          "regression": 0.02799647353312762
+        },
+        {
+          "window": "158-190",
+          "metric": "loading_mae_um",
+          "regression": 0.046218915136027716
+        },
+        {
+          "window": "158-190",
+          "metric": "width_mae_um",
+          "regression": 0.051048252725249155
+        },
+        {
+          "window": "143-190",
+          "metric": "loading_mae_um",
+          "regression": 0.04998766711322755
+        },
+        {
+          "window": "143-190",
+          "metric": "width_mae_um",
+          "regression": 0.04336432632787535
+        }
+      ]
+    },
+    {
+      "gamma_ratio": 0.7,
+      "final_k_m2": 9.09478113520619e-21,
+      "permeability_error_pct": 54.52609432396904,
+      "carbonate_g": 0.5029697394447022,
+      "shortening_um": 7.841594990283938,
+      "shortening_error_pct": 6.688367214747459,
+      "strain_trace_mae_pp": 0.01640006748659313,
+      "protected_regression_count": 8,
+      "regressions": [
+        {
+          "window": "65-78",
+          "metric": "loading_mae_um",
+          "regression": 0.07492387083118096
+        },
+        {
+          "window": "65-78",
+          "metric": "unloading_mae_um",
+          "regression": 0.01816931881017636
+        },
+        {
+          "window": "143-158",
+          "metric": "loading_mae_um",
+          "regression": 0.09744460859236881
+        },
+        {
+          "window": "143-158",
+          "metric": "width_mae_um",
+          "regression": 0.05462474052795302
+        },
+        {
+          "window": "158-190",
+          "metric": "loading_mae_um",
+          "regression": 0.07827649562619854
+        },
+        {
+          "window": "158-190",
+          "metric": "width_mae_um",
+          "regression": 0.09072775684477108
+        },
+        {
+          "window": "143-190",
+          "metric": "loading_mae_um",
+          "regression": 0.08466586661492204
+        },
+        {
+          "window": "143-190",
+          "metric": "width_mae_um",
+          "regression": 0.07869341807249841
+        }
+      ]
+    },
+    {
+      "gamma_ratio": 0.55,
+      "final_k_m2": 1.157417248436433e-20,
+      "permeability_error_pct": 42.12913757817836,
+      "carbonate_g": 0.6211708453446657,
+      "shortening_um": 7.814032679970138,
+      "shortening_error_pct": 6.3133697955120915,
+      "strain_trace_mae_pp": 0.01602604092064653,
+      "protected_regression_count": 8,
+      "regressions": [
+        {
+          "window": "65-78",
+          "metric": "loading_mae_um",
+          "regression": 0.18743434024723427
+        },
+        {
+          "window": "65-78",
+          "metric": "unloading_mae_um",
+          "regression": 0.03397768949227098
+        },
+        {
+          "window": "143-158",
+          "metric": "loading_mae_um",
+          "regression": 0.18171696535271442
+        },
+        {
+          "window": "143-158",
+          "metric": "width_mae_um",
+          "regression": 0.12992258004910012
+        },
+        {
+          "window": "158-190",
+          "metric": "loading_mae_um",
+          "regression": 0.1459088672913751
+        },
+        {
+          "window": "158-190",
+          "metric": "width_mae_um",
+          "regression": 0.17460604014190584
+        },
+        {
+          "window": "143-190",
+          "metric": "loading_mae_um",
+          "regression": 0.15784489997848827
+        },
+        {
+          "window": "143-190",
+          "metric": "width_mae_um",
+          "regression": 0.15971155344430388
+        }
+      ]
+    },
+    {
+      "gamma_ratio": 0.4,
+      "final_k_m2": 1.591209288057873e-20,
+      "permeability_error_pct": 20.43953559710635,
+      "carbonate_g": 0.819665830428437,
+      "shortening_um": 7.768313707936344,
+      "shortening_error_pct": 5.691342965120327,
+      "strain_trace_mae_pp": 0.01541035218288336,
+      "protected_regression_count": 8,
+      "regressions": [
+        {
+          "window": "65-78",
+          "metric": "loading_mae_um",
+          "regression": 0.3981627751457252
+        },
+        {
+          "window": "65-78",
+          "metric": "unloading_mae_um",
+          "regression": 0.06042701729191036
+        },
+        {
+          "window": "143-158",
+          "metric": "loading_mae_um",
+          "regression": 0.3216636845096048
+        },
+        {
+          "window": "143-158",
+          "metric": "width_mae_um",
+          "regression": 0.2807004663624156
+        },
+        {
+          "window": "158-190",
+          "metric": "loading_mae_um",
+          "regression": 0.25809171400785536
+        },
+        {
+          "window": "158-190",
+          "metric": "width_mae_um",
+          "regression": 0.3142390680100191
+        },
+        {
+          "window": "143-190",
+          "metric": "loading_mae_um",
+          "regression": 0.279282370841772
+        },
+        {
+          "window": "143-190",
+          "metric": "width_mae_um",
+          "regression": 0.30305953412748465
+        }
+      ]
+    },
+    {
+      "gamma_ratio": 0.3,
+      "final_k_m2": 2.12122535413514e-20,
+      "permeability_error_pct": 6.06126770675699,
+      "carbonate_g": 1.0514067430197191,
+      "shortening_um": 7.715816712298759,
+      "shortening_error_pct": 4.977098126513724,
+      "strain_trace_mae_pp": 0.014757802313206864,
+      "protected_regression_count": 8,
+      "regressions": [
+        {
+          "window": "65-78",
+          "metric": "loading_mae_um",
+          "regression": 0.6411787919139849
+        },
+        {
+          "window": "65-78",
+          "metric": "unloading_mae_um",
+          "regression": 0.09115083586986628
+        },
+        {
+          "window": "143-158",
+          "metric": "loading_mae_um",
+          "regression": 0.4825944516128202
+        },
+        {
+          "window": "143-158",
+          "metric": "width_mae_um",
+          "regression": 0.4554383539309242
+        },
+        {
+          "window": "158-190",
+          "metric": "loading_mae_um",
+          "regression": 0.38689065188408023
+        },
+        {
+          "window": "158-190",
+          "metric": "width_mae_um",
+          "regression": 0.4753431879803798
+        },
+        {
+          "window": "143-190",
+          "metric": "loading_mae_um",
+          "regression": 0.41879191846032704
+        },
+        {
+          "window": "143-190",
+          "metric": "width_mae_um",
+          "regression": 0.46870824329722804
+        }
+      ]
+    }
+  ],
+  "lower_gamma_cases": 11,
+  "lower_gamma_cases_passing_all_30": 0
+}

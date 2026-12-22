@@ -1,0 +1,23 @@
+{
+  "scope": "Inverse mass-neutral feasibility only: effective capture chosen solely to keep numerical endpoint mineral inventory, not fitted to target final k; unmeasured retention for OL11, not independently validated",
+  "gamma_net_pore": 0.028659889780417475,
+  "required_effective_capture": 0.36828970621514473,
+  "baseline_carbonate_g": 0.3675131843612971,
+  "candidate_carbonate_g": 0.3675131843612971,
+  "baseline_k_m2": 6.366959976217753e-21,
+  "candidate_k_m2": 1.996777177605933e-20,
+  "candidate_k_error_pct": 0.16114111970334521,
+  "baseline_reactive_strain_trace_mae_percentage_points": 0.016842408700347648,
+  "candidate_reactive_strain_trace_mae_percentage_points": 0.016879835306623413,
+  "max_reactive_displacement_change_um": 0.007763866495259482,
+  "max_postflow_displacement_change_um": 0.0,
+  "trajectory_preserving_identity": {
+    "capture_start": 1.0,
+    "capture_end": 0.31886181631199945,
+    "max_relative_source_identity_error": 1.1102230246251565e-15,
+    "scope": "constructed equality of old and new source; not independently constrained and not a prediction"
+  },
+  "OL5_advective_capture_min_under_optimistic_proxy": 0.7269859161278356,
+  "OL5_advective_capture_required_linear_pressure_proxy": 1.398049838707376,
+  "donor_assumptions": "640 mol/m3 bicarbonate plus pure-water dissolved CO2 proxy (not measured brine concentration); 90 h; 1 MPa max throughout for lower bound. Diffusion may add carbon. Not a chemical proof."
+}

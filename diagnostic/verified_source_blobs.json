@@ -1,0 +1,230 @@
+{
+  "verified_count": 56,
+  "mismatches": [],
+  "blobs": [
+    {
+      "path": "data/liu-assay-and-reversal/water.json",
+      "sha": "b2a8bfceb4cdf0344d12cf8950bcfe34b84c9967"
+    },
+    {
+      "path": "scripts/run_liu_brine.py",
+      "sha": "7cc1551e79224a4eb5af6c09e23e51f120a7ab00"
+    },
+    {
+      "path": "scripts/liu_cycle_transfer.py",
+      "sha": "accb03aacdd91f4a900141d4ba9d02736aee162a"
+    },
+    {
+      "path": "scripts/compare_liu_assay.py",
+      "sha": "677f6d05e57c1e8879dc195b828e1b6c2b779955"
+    },
+    {
+      "path": "scripts/run_liu_assay.py",
+      "sha": "dba21d0b7cea873373df58fdbe17a217049c6c3e"
+    },
+    {
+      "path": "scripts/ol11_flow.py",
+      "sha": "a5ef7a1a242a4ab9c8612c46b6857560fe4761dd"
+    },
+    {
+      "path": "scripts/liu_load_bearing_product.py",
+      "sha": "dd0fedafda75c1540a9f78046d840ec26e8a29aa"
+    },
+    {
+      "path": "scripts/liu_finite_contact.py",
+      "sha": "a1388a677b2aaf30e9f8231712e86063d6c14162"
+    },
+    {
+      "path": "scripts/liu_pore_budget.py",
+      "sha": "54a79db9464aefa76e460a4333050fb52d1d048d"
+    },
+    {
+      "path": "scripts/ol11_observations.py",
+      "sha": "34a3cad34c0dcd8a1d1952e6dfcf36f739a47b9c"
+    },
+    {
+      "path": "scripts/run_liu_contact_memory.py",
+      "sha": "2132c12b1a3cd7f188ba21f7b505a14fe3e9a765"
+    },
+    {
+      "path": "scripts/liu_cycle_inputs.py",
+      "sha": "247b5a82c85f669a22632b6c7d781e3101fcea6d"
+    },
+    {
+      "path": "scripts/liu_series_compliance.py",
+      "sha": "4d849a5bea66dff07b1007ac9d7f5aef7746792b"
+    },
+    {
+      "path": "scripts/ol11_joint_closure.py",
+      "sha": "20bc7b6cc91ba912690911fbc3e643a959e7cb13"
+    },
+    {
+      "path": "scripts/liu_brine_figure.py",
+      "sha": "b6f82a96d72c6441e4d4e3fd1e5cb0d4c9fd50b8"
+    },
+    {
+      "path": "scripts/score_liu_brine.py",
+      "sha": "a747f5957fb020ff935da9d3930220ac33443120"
+    },
+    {
+      "path": "scripts/contact_transfer.py",
+      "sha": "38aca4ef5da1f2ff593ccb3240090593f6620c18"
+    },
+    {
+      "path": "scripts/liu_joint_lag.py",
+      "sha": "4f1e3d74c015c7688cdbf1135336dfc237f74327"
+    },
+    {
+      "path": "scripts/liu_fixed_state_diagnosis.py",
+      "sha": "56e5f93e9dda356e252c60aa9ef160738a577de9"
+    },
+    {
+      "path": "scripts/liu_contact_memory.py",
+      "sha": "add631976d3e20a09679c0e702613e7befe17939"
+    },
+    {
+      "path": "scripts/run_ol11_minerals.py",
+      "sha": "ec58dd3495c4be461d20c97a53ba476ac7527967"
+    },
+    {
+      "path": "scripts/liu_diffusion_partition.py",
+      "sha": "c4ccd48fa6788a9d3bc39187691b1e3db725f7b4"
+    },
+    {
+      "path": "scripts/liu_lag_time.py",
+      "sha": "e1a7506aea56dfc23ac732c2bb6b29601a69c223"
+    },
+    {
+      "path": "scripts/liu_recorded_cycle.py",
+      "sha": "c4a7a447049166f82b54bb08d657a3f8a2c7d086"
+    },
+    {
+      "path": "scripts/liu_ol9_history.py",
+      "sha": "d4a20e5fa1e4971d87eaa5dc3a2d9635318261d1"
+    },
+    {
+      "path": "scripts/liu_magnesite_appearance.py",
+      "sha": "d0530f76bae55ba30fb26475da6eeb00d5ca0df7"
+    },
+    {
+      "path": "moose_app/src/kernels/ADReferenceSpeciesBalance.C",
+      "sha": "d83210926dde25853b84347fb296a2f6fe67e388"
+    },
+    {
+      "path": "moose_app/src/materials/ADLogarithmicMinerals.C",
+      "sha": "38d2f281babbd3f1a3fa94d69ab911113e3b11d1"
+    },
+    {
+      "path": "moose_app/src/materials/ADConfinedContactHistory.C",
+      "sha": "49a8d5a80c307ec618d3a0570d0448d5a4d663f0"
+    },
+    {
+      "path": "moose_app/src/materials/ADConfinedCycleLag.C",
+      "sha": "c7300cb42015949cdaf82d559f48c3dbc6bbd03d"
+    },
+    {
+      "path": "moose_app/test/tests/consolidation/column.i",
+      "sha": "e96568733671890506433a4deb290da656b9392f"
+    },
+    {
+      "path": "docs/liu-contact-transfer/finite_contact.json",
+      "sha": "796c113d040fba54a770bbd892a6e3395227c5f5"
+    },
+    {
+      "path": "docs/liu-contact-transfer/README.md",
+      "sha": "bdc55abb972be9abdaae6b9ff628c155aa38993c"
+    },
+    {
+      "path": "docs/liu-contact-transfer/contact_scores.json",
+      "sha": "7e129a54263d5fc1c85529068f94bfb95703122b"
+    },
+    {
+      "path": "docs/liu-brine-transfer/ol11_wet_observations.csv",
+      "sha": "48b493bddd1c7e65b2b3eebc8b3ba5c0d238e180"
+    },
+    {
+      "path": "docs/liu-brine-transfer/scores.json",
+      "sha": "1765986a60b581ba77fe67db624203456971c1d8"
+    },
+    {
+      "path": "docs/liu-cyclic-transfer/transport_partition.json",
+      "sha": "835f9be83aecda5901cc38fcbb81451505c097a5"
+    },
+    {
+      "path": "docs/ol11-flow-audit/joint-closure.md",
+      "sha": "c37fc18dfec65a244429733833f0f38b2564f060"
+    },
+    {
+      "path": "docs/ol11-flow-audit/series-refined.zip",
+      "sha": "cf215fabe56ee1f274df7133311c4264bb813da5"
+    },
+    {
+      "path": "docs/ol11-flow-audit/joint-closure.json",
+      "sha": "f1c4187c07964ec3a23e51ef0380c60ced02fc78"
+    },
+    {
+      "path": "docs/liu-task-2-1-status.md",
+      "sha": "7879cd1d236b69e405c30558ddfdb98be9494631"
+    },
+    {
+      "path": "docs/ol11-flow/prediction.json",
+      "sha": "1a11c0a3b735614f5604df99a5106e8ecb0e2e62"
+    },
+    {
+      "path": "docs/ol11-flow/contact_prediction.json",
+      "sha": "2967335c6c8cf3f7f999f2f2ce33cb160b5d7a8b"
+    },
+    {
+      "path": "docs/ol11-flow/README.md",
+      "sha": "e65d7336bef34c8291d2e596832357ea4b6d27aa"
+    },
+    {
+      "path": "docs/ol11-flow/figure4_scoring.csv",
+      "sha": "4d709aa9bae442b12ab4a45056294576d92b1b72"
+    },
+    {
+      "path": "docs/ol11-flow/ol11-refined.zip",
+      "sha": "84d4d9fa1d00d682c967044a18b9ca588dbadf85"
+    },
+    {
+      "path": "docs/ol11-flow/scores.json",
+      "sha": "8cc942f7bac46c9ac8c72143e2ec3d31e1e311af"
+    },
+    {
+      "path": "docs/ol11-growth/README.md",
+      "sha": "ce1e042169845e8501e3b7f287fc2ea14ca036af"
+    },
+    {
+      "path": "docs/ol11-growth/reactive_active_results.json",
+      "sha": "9769bbf55aeabf2e55a29521cf8890cf567307a1"
+    },
+    {
+      "path": "docs/ol11-growth/growth_results.json",
+      "sha": "47757653c8824a8dd9dbc60fd41ed17f11190d98"
+    },
+    {
+      "path": "docs/liu-assay-and-reversal/paired_curves.csv",
+      "sha": "5d310fb7777728f0c4513de29fc24b860f9d4154"
+    },
+    {
+      "path": "docs/liu-assay-and-reversal/scores.json",
+      "sha": "c8a01970f513f274412b62b03ff06bcff5f70839"
+    },
+    {
+      "path": "docs/liu-assay-and-reversal/solver_checks.json",
+      "sha": "657886f6fcde53586ca5eb7be8233a9d8004b282"
+    },
+    {
+      "path": "docs/liu-assay-and-reversal/protected_metrics.json",
+      "sha": "7e7b5193e97e0b437069480b6a23355b7a177063"
+    },
+    {
+      "path": ".github/workflows/liu-growth.yml",
+      "sha": "c8488dab9389d347240942f11f661a9b5561c43b"
+    },
+    {
+      "path": ".github/workflows/liu-assay-and-reversal.yml",
+      "sha": "054bb170b5963be88c4e537f94974a708f8d2f11"
+    }
+  ]
+}
