@@ -1,0 +1,142 @@
+name: OL11 coupled closure verification
+on:
+  push:
+    branches: [shaikha/ol11-coupled-closure-check]
+    paths: ['.github/workflows/ol11-coupled-closure-check.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  isolated-replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Verify archived benchmark and derive diagnostic parameters
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir baseline evidence
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17405856116/zip" > "$RUNNER_TEMP/baseline.zip"
+          echo "9bcb8da569e12aa980e751010305d3ca5da7fabff24e005bf8e7c8003041dcf0  $RUNNER_TEMP/baseline.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/baseline.zip" -d baseline
+          git rev-parse HEAD > evidence/application-revision.txt
+          python3 - <<'PY'
+          import csv, hashlib, json, math, pathlib
+          base=pathlib.Path("baseline/OL11.i").read_text()
+          assert hashlib.sha256(base.encode()).hexdigest()=="6d76f539a66a2aa7670202439c6fd2042ee8f08fef47ff3c456d0b47b7a58c19"
+          old="exp(-0.033118227017482446*mag)"
+          assert base.count(old)==1
+          rows=list(csv.DictReader(open("baseline/OL11.csv")))
+          times=[float(r["time"]) for r in rows if 0<=float(r["time"])<=218]
+          target=float(next(r["mag_mean"] for r in rows if float(r["time"])==218))
+          assert len(times)==513
+          area=math.pi*.0193**2/4
+          x5=.003673*.1244/(area*.004928*.268*3000)
+          b=math.log(8.7e-17/4.5e-21)/x5**2
+          rate=.002253031880585401
+          def bisect(f,lo,hi):
+              assert f(lo)<=0<=f(hi),(f(lo),f(hi))
+              for _ in range(60):
+                  m=(lo+hi)/2
+                  if f(m)<0:lo=m
+                  else:hi=m
+              return (lo+hi)/2
+          def terminal(kind,param,decay=0):
+              m=0.
+              for t0,t in zip(times,times[1:]):
+                  q=rate*(40000+520000*t/218)
+                  def uptake(v):
+                      d=q*math.exp(-b*(v/756)**2)
+                      if kind=="rational":return d/(1+param*v/756)
+                      if kind=="exp":return d*math.exp(-param*v/756)
+                      cap=math.exp(param-decay*v/756)
+                      return d*cap/(d+cap)
+                  m=bisect(lambda v:v-m-(t-t0)*uptake(v),m,m+(t-t0)*q+1e-6)
+              return m
+          a=bisect(lambda a:target-terminal("rational",a),0,100)
+          ae=bisect(lambda a:target-terminal("exp",a),0,100)
+          c15=math.exp(bisect(lambda c:terminal("capacity",c,15)-target,-20,60))
+          c20=math.exp(bisect(lambda c:terminal("capacity",c,20)-target,-20,60))
+          # Keep the entire mechanics and schedule intact. Couple local
+          # actual pressure gradient with the new mineral-dependent k.
+          block="""  [local_delivery]
+              type = 'ADLocalCarbonDelivery'
+              pressure_gradient = 'grad_p'
+              relative_permeability = 'relative_k'
+              active_dp = 'active_dp'
+              height = 0.0049
+              scale = 0.002253031880585401
+              output = 'delivery'
+            []
+          """
+          local=base.replace("  [capture]",block+"  [capture]")
+          oldcapture="""material_property_names = 'relative_k active_dp'
+              expression = '0.002253031880585401*relative_k*active_dp'"""
+          newcapture="""coupled_variables = 'mag'
+              material_property_names = 'delivery'
+              expression = 'delivery'"""
+          assert local.count(oldcapture)==1
+          local=local.replace(oldcapture,newcapture)
+          quad=local.replace(old,f"exp(-{b:.17g}*(mag/756)^2)")
+          def capture(deck,expression):
+              assert deck.count("expression = 'delivery'")==1
+              return deck.replace("expression = 'delivery'",f"expression = '{expression}'")
+          cases={
+              "gradient_control":local,
+              "quadratic_full":quad,
+              "quadratic_rational":capture(quad,f"delivery/(1+{a:.17g}*max(mag,0)/756)"),
+              "quadratic_exp":capture(quad,f"delivery*exp(-{ae:.17g}*max(mag,0)/756)"),
+              "capacity15":capture(quad,f"delivery/(1+delivery*exp(15*max(mag,0)/756)/{c15:.17g})"),
+              "capacity20":capture(quad,f"delivery/(1+delivery*exp(20*max(mag,0)/756)/{c20:.17g})"),
+          }
+          for name,deck in cases.items():
+              pathlib.Path("evidence/"+name+".i").write_text(deck)
+          pathlib.Path("evidence/inputs.json").write_text(json.dumps(dict(
+              scope="Coupled reduced OL11 transport and finite-deformation mechanics, inverse inventory feasibility; not predictive aqueous chemistry",
+              cases=list(cases),quadratic_coefficient=b,rational_coefficient=a,exponential_coefficient=ae,
+              initial_capacity_15=c15,initial_capacity_20=c20,
+              donor_fraction=x5,baseline_final_inventory=target),indent=2))
+          PY
+      - name: Build pinned MOOSE and run the isolated coupled calculations
+        run: |
+          set -euo pipefail
+          image=ghcr.io/johntfoster/olivine-carbonation-theory@sha256:6350bd312e30c9d591026a9f9b7fc5eecbf9fb0754e63d0ee6eea735f566c48f
+          echo "$image" > evidence/runtime.txt
+          docker pull "$image"
+          build_uid=$(docker run --rm --entrypoint id "$image" -u vscode)
+          sudo chown -R "$build_uid" moose_app evidence
+          docker run --rm --user vscode --entrypoint bash -v "$PWD:/work" -w /work "$image" -ec '
+            export MOOSE_DIR=/opt/moose
+            git config --global --add safe.directory /work
+            with-moose make -C moose_app -j2 MOOSE_DIR=/opt/moose
+            cd /work/evidence
+            failed=0
+            for c in gradient_control quadratic_full quadratic_rational quadratic_exp capacity15 capacity20; do
+              echo "Running $c"
+              with-moose /work/moose_app/olivine_carbonation-opt -i "$c.i" Outputs/file_base="$c" Executioner/nl_abs_tol=1e-5 Executioner/nl_rel_tol=1e-8 Executioner/dtmin=1e-8 > "$c.log" 2>&1 || { tail -40 "$c.log"; failed=1; }
+            done
+            exit "$failed"
+          '
+      - name: Check completed histories
+        if: always()
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" evidence
+          python3 - <<'PY'
+          import csv, json, pathlib
+          def rows(p):
+              with open(p) as f:return [float(r['time']) for r in csv.DictReader(f)]
+          expected=rows('baseline/OL11.csv')
+          for name in json.loads(pathlib.Path('evidence/inputs.json').read_text())['cases']:
+              log=pathlib.Path('evidence/'+name+'.log')
+              assert 'Finished Executing' in log.read_text(), name
+              assert rows('evidence/'+name+'.csv')==expected,name
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ol11-coupled-closure-check
+          path: evidence/
