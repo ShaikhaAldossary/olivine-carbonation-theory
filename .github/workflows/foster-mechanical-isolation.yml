@@ -1,0 +1,109 @@
+name: Benchmark 2.1 mechanical isolation
+on:
+  push:
+    branches: [shaikha/benchmark21-mechanical-isolation]
+    paths: ['.github/workflows/foster-mechanical-isolation.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  controlled:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Prepare controlled input decks from verified existing artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p archive selected evidence
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17405856116/zip" > "$RUNNER_TEMP/base.zip"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/17509862111/zip" > "$RUNNER_TEMP/selected.zip"
+          echo "9bcb8da569e12aa980e751010305d3ca5da7fabff24e005bf8e7c8003041dcf0  $RUNNER_TEMP/base.zip" | sha256sum -c -
+          echo "397d8fe16e4e63e2cae4e965f805b0f469469f2be315e7f842df4247e92b1ab7  $RUNNER_TEMP/selected.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/base.zip" -d archive
+          unzip -q "$RUNNER_TEMP/selected.zip" -d selected
+          git rev-parse HEAD > evidence/application-revision.txt
+          git diff --exit-code 5d85d9c6639873de65213a78e51204989ab98239 -- moose_app scripts data
+          python3 - <<'PY'
+          import pathlib, re, hashlib, json
+          P=pathlib.Path
+          cases={}
+          def remove(s,b):
+              s,n=re.subn(r'^  \['+b+r'\]\n.*?^  \[\]\n','',s,count=1,flags=re.S|re.M)
+              assert n==1,b
+              return s
+          for n,src,checksum,position in [
+              ('OL11','selected/capacity20.i','c5f2e4e571850d6ca5709bc9f1cbbc0976e112222be2097fa44bdfa9a4c06af0','contact_position'),
+              ('OL6','archive/OL6.i','62b6647227cb992c585df339b3fce7eb183600ed174c00c21710271e114bdac6','series_hold')]:
+              raw=P(src).read_bytes()
+              assert hashlib.sha256(raw).hexdigest()==checksum
+              original=raw.decode()
+              fixed=remove(original,position)
+              fixed,count=re.subn(r'^  \[fixed\]\n.*?^  \[\]\n',"  [fixed]\n    type = 'DirichletBC'\n    boundary = 'left'\n    variable = 'u'\n    value = '0'\n  []\n",fixed,count=1,flags=re.S|re.M)
+              assert count==1
+              mechanics=fixed
+              for block in ['axial_lag','contact_progress','axial_contact','hold_progress']:
+                  mechanics=remove(mechanics,block)
+              assert mechanics.count("stress = 'P_cycle'")==1
+              mechanics=mechanics.replace("stress = 'P_cycle'","stress = 'P'")
+              assert 'P_cycle' not in mechanics and 'P_history' not in mechanics
+              for tag,deck in [('control',original),('fixed_only',fixed),('mechanics_only',mechanics)]:
+                  name=n+'_'+tag
+                  P('evidence',name+'.i').write_text(deck)
+                  cases[name]={'source_sha256':checksum,'deck_sha256':hashlib.sha256(deck.encode()).hexdigest(),'case':tag}
+          P('evidence/cases.json').write_text(json.dumps(cases,indent=2)+'\n')
+          PY
+      - name: Compile pinned MOOSE and execute controls and mechanical isolation cases
+        run: |
+          set -euo pipefail
+          image=ghcr.io/johntfoster/olivine-carbonation-theory@sha256:6350bd312e30c9d591026a9f9b7fc5eecbf9fb0754e63d0ee6eea735f566c48f
+          echo "$image" > evidence/runtime.txt
+          docker pull "$image"
+          build_uid=$(docker run --rm --entrypoint id "$image" -u vscode)
+          sudo chown -R "$build_uid" moose_app evidence
+          docker run --rm --user vscode --entrypoint bash -v "$PWD:/work" -w /work "$image" -ec '
+            export MOOSE_DIR=/opt/moose
+            git config --global --add safe.directory /work
+            with-moose make -C moose_app -j2 MOOSE_DIR=/opt/moose
+            cd /work/evidence
+            failed=0
+            for case in OL11_control OL11_fixed_only OL11_mechanics_only OL6_control OL6_fixed_only OL6_mechanics_only; do
+              echo "Running $case"
+              with-moose /work/moose_app/olivine_carbonation-opt -i "$case.i" Outputs/file_base="$case" Executioner/nl_abs_tol=1e-5 Executioner/nl_rel_tol=1e-8 Executioner/dtmin=1e-8 > "$case.log" 2>&1 || { tail -40 "$case.log"; failed=1; }
+            done
+            exit "$failed"
+          '
+      - name: Verify complete histories against archived output times
+        if: always()
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" evidence
+          python3 - <<'PY'
+          import csv, json, pathlib
+          P=pathlib.Path
+          def load(p):
+              with open(p) as f: return list(csv.DictReader(f))
+          archive={'OL11':load('selected/capacity20.csv'),'OL6':load('archive/OL6.csv')}
+          results={}
+          for name in json.loads(P('evidence/cases.json').read_text()):
+              orig=archive[name.split('_')[0]]
+              rows=load(P('evidence',name+'.csv'))
+              t=[float(r['time']) for r in rows]
+              expected=[float(r['time']) for r in orig]
+              assert t==expected,name
+              rec={'verified_rows':len(rows),'start_time':t[0],'end_time':t[-1]}
+              if name.endswith('_control'):
+                  for col in ['top_u','force','pressure_check']:
+                      rec['max_abs_control_difference_'+col]=max(abs(float(a[col])-float(b[col])) for a,b in zip(rows,orig))
+              results[name]=rec
+          P('evidence/history_checks.json').write_text(json.dumps(results,indent=2)+'\n')
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: benchmark21-mechanical-isolation
+          path: evidence/
