@@ -1,0 +1,50 @@
+name: Tarokh hydrostatic MOOSE verification
+on:
+  push:
+    branches: [shaikha/tarokh-21-verification]
+    paths:
+      - '.github/workflows/tarokh-21-verification.yml'
+      - 'benchmarks/tarokh21/**'
+permissions:
+  contents: read
+jobs:
+  equilibrium:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify frozen source and build exact application
+        run: |
+          set -euo pipefail
+          mkdir evidence
+          image=ghcr.io/johntfoster/olivine-carbonation-theory@sha256:6350bd312e30c9d591026a9f9b7fc5eecbf9fb0754e63d0ee6eea735f566c48f
+          git rev-parse HEAD > evidence/run-revision.txt
+          git rev-parse HEAD^ > evidence/base-revision.txt
+          test "$(git rev-parse HEAD^)" = 3df65d3077b024d6d2beda9a127a0157234ab0e7
+          git diff --exit-code HEAD^ HEAD -- moose_app paper data verification
+          test "$(git hash-object moose_app/include/utils/MatchedLogMineralState.h)" = 679b7ef7ee24870dd00292a5123789570d80dfaf
+          test "$(git hash-object moose_app/src/materials/ADLogarithmicMinerals.C)" = 432a2632b4862db55d38110b30d96d99c04877ba
+          echo "$image" > evidence/runtime.txt
+          docker pull "$image"
+          build_uid=$(docker run --rm --entrypoint id "$image" -u vscode)
+          sudo chown -R "$build_uid" moose_app evidence
+          docker run --rm --user vscode --entrypoint bash -v "$PWD:/work" -w /work "$image" -ec '
+            export MOOSE_DIR=/opt/moose
+            with-moose make -C moose_app -j2 MOOSE_DIR=/opt/moose
+            sha256sum moose_app/olivine_carbonation-opt > evidence/executable.sha256
+            with-moose python3 benchmarks/tarokh21/run.py moose_app/olivine_carbonation-opt evidence
+          ' 2>&1 | tee "$RUNNER_TEMP/tarokh-build-run.log"
+      - name: Retain build log
+        if: always()
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" evidence
+          if [ -f "$RUNNER_TEMP/tarokh-build-run.log" ]; then cp "$RUNNER_TEMP/tarokh-build-run.log" evidence/build-run.log; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: tarokh-21-equilibrium-verification
+          path: evidence/
+          retention-days: 14
